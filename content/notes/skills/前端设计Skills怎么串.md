@@ -6,7 +6,7 @@ tags:
   - 前端
   - 综述
 date: 2026-11-17
-updated: 2026-11-17
+updated: 2026-11-28
 status: evergreen
 source_bot: 研究 · 前端设计 Skills
 sources:
@@ -32,7 +32,7 @@ publish: true
 ## 常见来源怎么分工
 
 - **Anthropic 官方 `frontend-design`**：单个 skill，原则短、范围泛，适合作为最小起点。
-- **[impeccable](https://github.com/pbakaus/impeccable)**（Paul Bakaus，Apache-2.0，约 11.2 万星，截至 2026-11-17，太平洋时间）：在官方思路上做了扩展，提供更密的反模式、领域参考和一组转向命令。官网是 [impeccable.style](https://impeccable.style)。推荐的短路径是先审计、再整理、再打磨；改界面之前要先收集设计上下文，而不是直接从代码里推断。
+- **[impeccable](https://github.com/pbakaus/impeccable)**（Paul Bakaus，Apache-2.0，约 11.9 万星，截至 2026-11-28，太平洋时间）：在官方思路上做了扩展，提供更密的反模式、领域参考和一组转向命令。官网是 [impeccable.style](https://impeccable.style)。推荐的短路径是先审计、再整理、再打磨；改界面之前要先收集设计上下文，而不是直接从代码里推断。
 - **Emil Kowalski 的一组 skill**：更偏交互、动效和「小而具体的规则」，刻意不锁定某种视觉风格。文档按「动手前、搭界面、打磨评审、看整个应用」排列，见 [aiforui.dev/skills](https://aiforui.dev/skills)。
 - **组件库官方 skill**（例如 shadcn 一类）：负责把设计标记映射到主题和组件变体，解决的是「和现有系统对齐」，不是单独发明一套审美。
 
@@ -45,4 +45,4 @@ publish: true
 - 不同模型的界面毛病不一样，一个 skill 换到另一个模型上，效果可能明显不同。
 - 星标高的设计 skill 更新很快，安装来源只认官方仓库，不要下来路不明的压缩包。这条和 [[薄技能与重框架]] 里的安全提醒是同一类问题。
 
-相关概念见 [[Skills]]。入口：[[indexes/Skills]]。
+给 agent 读的组件库文档怎么写，见 [[面向Agent的组件文档]]；11 月月榜里这类设计技能的热度，见 [[2026-11-GitHub扫榜]]。相关概念见 [[Skills]]。入口：[[indexes/Skills]]。

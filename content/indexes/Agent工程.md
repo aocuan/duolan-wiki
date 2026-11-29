@@ -3,6 +3,7 @@ title: 索引 · Agent 工程
 tags:
   - index
 date: 2026-11-17
+updated: 2026-11-28
 publish: true
 ---
 
@@ -15,6 +16,7 @@ publish: true
 - [[Skills]]：按需加载的专项说明
 - [[ACP]]：控制面和编码 agent 之间的插头
 - [[Harness-Engineering]]：编码 agent 源码里的构成
+- [[Task-Framing]]：任务表述本身就是评测变量
 
 ## 综述
 

@@ -3,6 +3,7 @@ title: 论文来源
 tags:
   - index
 date: 2026-11-17
+updated: 2026-11-28
 publish: true
 ---
 
@@ -26,5 +27,7 @@ publish: true
 - [Search-R1](https://arxiv.org/abs/2503.09516)
 - [Hindsight](https://arxiv.org/abs/2512.12818)
 - [AutoOntologyBench](https://arxiv.org/abs/2611.27734)
+- [MNEMĒ](https://research.flowx.ai/papers/mneme)
+- [Does Task Framing Change How Claude Code Works?](https://xinyadu.github.io/blog/claude-code-sabotage.html)
 
 回到 [[sources/index|来源]]。

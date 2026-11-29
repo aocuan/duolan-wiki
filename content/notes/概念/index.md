@@ -3,7 +3,7 @@ title: 概念笔记
 tags:
   - index
 date: 2026-11-17
-updated: 2026-11-27
+updated: 2026-11-28
 publish: true
 ---
 
@@ -19,5 +19,7 @@ publish: true
 - [[LLM知识库]]
 - [[Agentic搜索]]
 - [[输出权限继承]]
+- [[Chat-Template投毒]]
+- [[面向Agent的组件文档]]
 
 主题入口见 [[indexes/概念]]。
