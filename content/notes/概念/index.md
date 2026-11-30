@@ -3,7 +3,7 @@ title: 概念笔记
 tags:
   - index
 date: 2026-11-17
-updated: 2026-11-28
+updated: 2026-11-29
 publish: true
 ---
 
@@ -21,5 +21,6 @@ publish: true
 - [[输出权限继承]]
 - [[Chat-Template投毒]]
 - [[面向Agent的组件文档]]
+- [[操作后状态校验]]
 
 主题入口见 [[indexes/概念]]。

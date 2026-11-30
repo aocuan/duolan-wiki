@@ -3,6 +3,7 @@ title: 索引 · RAG 与检索
 tags:
   - index
 date: 2026-11-17
+updated: 2026-11-29
 publish: true
 ---
 
@@ -22,6 +23,7 @@ publish: true
 - [[Harness-Engineering]]
 - [[Context-as-Infrastructure]]
 - [[Search-When-Needed]]
+- [[ScholarCatalyst]]
 
 ## 相邻
 
@@ -29,8 +31,9 @@ publish: true
 - [[Agent记忆与聊天记录工具]]
 - [[LightRAG]]
 - [[PageIndex]]
+- [[EmbeddingNandi]]
 - [[文档解析工具对照]]
 - [[Agent知识库项目地图]]
 - [[Harness]]
 
-按期补充写在 [[notes/趋势/index|趋势]]，例如 [[2026-W46-RAG]]、[[2026-W47-RAG]]。回到 [[indexes/index|索引]]。
+按期补充写在 [[notes/趋势/index|趋势]]，例如 [[2026-W46-RAG]]、[[2026-W47-RAG]]、[[2026-W48-RAG]]。回到 [[indexes/index|索引]]。

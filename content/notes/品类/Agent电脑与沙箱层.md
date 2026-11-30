@@ -5,13 +5,14 @@ tags:
   - 品类
   - 综述
 date: 2026-11-17
-updated: 2026-11-26
+updated: 2026-11-29
 status: evergreen
 source_bot: 研究 · 开源 Agent 项目
 sources:
   - https://github.com/agent-infra/sandbox
   - https://github.com/elie222/rakazo
   - https://github.com/felinics/Memoh
+  - https://x.com/nikitabier/status/2126734812371369984
   - https://github.com/coder/coder
 publish: true
 ---
@@ -36,5 +37,9 @@ publish: true
 - 有集群、自己做平台时，再用调度层把同一份镜像管起来。不要从调度对象直接开始给同事用。
 
 给 agent 的浏览器和桌面工具（不是整台电脑，而是让 agent 一步步操作的命令行）见 [[agent-browser]] 和 [[chrome-devtools-mcp]]。
+
+## 网站的反 bot 检测
+
+2026-11 下旬，有 agent 应用的开发者公开抱怨：托管 agent 的浏览器在购物、旅行、银行网站上经常被拦，因为它们暴露了最基础的自动化信号；此前也有大型电商屏蔽购物 agent 的先例。跑在数据中心 IP 和云虚拟机上的托管 agent 天然更容易被拦，跑在使用者自己的机器和网络上的方案在这一点上有现实优势。伪装成真人可能违反网站条款，长期更可能走「agent 主动表明身份、网站选择放行」的路线。评估 agent 产品时，「能不能用使用者自己已登录的浏览器或自己的网络」值得单独列一项。
 
 相关项目卡见上文。总入口：[[indexes/品类]]。

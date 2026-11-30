@@ -6,7 +6,7 @@ tags:
   - RAG
   - 检索
 date: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-29
 status: evergreen
 source_bot: 监控 · RAG 检索趋势
 sources:
@@ -40,5 +40,7 @@ Agentic 搜索指的是：不再「一次向量检索取 top-k 就交给模型�
 
 - 和 [[决策模型检索]]：Agentic 搜索把判断交给生成式模型的循环；决策模型检索用不生成文字的模型一次给一批候选打分，更快更省。两者常一起用。
 - 和 [[PageIndex]] 这类目录导航：都不依赖向量库，但目录导航需要事先把文档整理成层级结构。
+
+反例：在「找能启发研究的论文」这类任务上，agent 多轮调用检索器反而不如直接 embedding 检索，见 [[ScholarCatalyst]]。
 
 综述见 [[RAG与检索手段]]。入口：[[indexes/概念]]、[[indexes/RAG检索]]。

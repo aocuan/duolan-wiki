@@ -3,6 +3,7 @@ title: 趋势稿
 tags:
   - index
 date: 2026-11-17
+updated: 2026-11-29
 publish: true
 ---
 
@@ -12,5 +13,6 @@ publish: true
 - [[2026-11-GitHub扫榜]]
 - [[2026-W46-RAG]]
 - [[2026-W47-RAG]]
+- [[2026-W48-RAG]]
 
 相关常青综述见各主题索引。

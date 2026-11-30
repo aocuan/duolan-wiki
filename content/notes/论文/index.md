@@ -3,7 +3,7 @@ title: 论文笔记目录
 tags:
   - index
 date: 2026-11-17
-updated: 2026-11-28
+updated: 2026-11-29
 publish: true
 ---
 
@@ -23,5 +23,8 @@ publish: true
 - [[AutoOntologyBench]]
 - [[MNEME]]
 - [[Task-Framing]]
+- [[TrojanMaxxing]]
+- [[ForgetMeNot]]
+- [[ScholarCatalyst]]
 
 总入口见 [[indexes/论文]]。

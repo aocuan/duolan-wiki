@@ -3,7 +3,7 @@ title: 索引 · Agent 工程
 tags:
   - index
 date: 2026-11-17
-updated: 2026-11-28
+updated: 2026-11-29
 publish: true
 ---
 
@@ -22,5 +22,7 @@ publish: true
 
 - [[AI-native-SDLC]]：几份「AI-native SDLC」材料主语不同
 - [[薄技能与重框架]]：薄技能包和规格框架怎么选
+- [[长时间运行Agent的可靠性]]：调度持久、可重放、完成可核对
+- [[操作后状态校验]]：agent 操作界面时一步没变化就判失败
 
 相邻主题：[[indexes/Skills]]、[[indexes/开源项目]]。回到 [[indexes/index|索引]]。

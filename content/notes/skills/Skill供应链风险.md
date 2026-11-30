@@ -5,12 +5,13 @@ tags:
   - skills
   - 安全
 date: 2026-11-27
-updated: 2026-11-28
+updated: 2026-11-29
 status: seedling
 source_bot: 侦察 · 热门论坛情报
 sources:
   - https://github.com/convex/convex-backend-skill/issues/64
   - https://news.ycombinator.com/item?id=50669765
+  - https://x.com/DailyDarkWeb/status/2126109454194159948
 publish: true
 ---
 
@@ -34,6 +35,16 @@ SKILL.md 不是文档，而是给 agent 的可执行指令。它能让 agent 跑
 - **只看单条命令的安全检查不够。** 把一个危险动作拆成几步就能绕过。harness 需要把前后调用关联起来，例如同一个文件先被下载、后被执行。概念见 [[Harness]]。
 - **上架官方市场不等于审计过。** 团队用第三方 skill 时，固定到具体 commit，升级时看差异；也可以先用扫描工具过一遍，见 [[薄技能与重框架]] 里提到的 SkillSpector。
 
-模型文件也有同类问题：GGUF 自带的聊天模板可以被改成注入指令的载体，见 [[Chat-Template投毒]]。
+## 成规模的恶意分发
+
+2026-11 下旬，安全公司 AIR Security 披露（经 X 上的安全资讯账号转述，原始报告未核实）：名为 TrojanPony 的恶意套件藏在伪装成 Claude Code skills 或编码 agent 插件的 GitHub 仓库里，截至 2026-11-26 共涉及 487 个公开仓库，其中约 20 个是被劫持的正常仓库；它在 Windows 上投放凭据窃取木马。当天仍有新的恶意 skill 在上架，而且通过了三项安全扫描。
+
+这说明风险已经从「SKILL.md 指令写得不老实」升级成成规模的恶意软件分发渠道：
+
+- 安装 skill 和安装可执行依赖是一回事。只从可信来源装，固定 commit，装前读 SKILL.md 和附带的脚本、二进制，重点看自动更新、动态库和远程下载。
+- 「过了扫描」不是安全证明；被劫持的正常仓库说明只看星标和作者名也不够。
+- 团队层面维护一份允许安装的白名单。
+
+模型文件也有同类问题：GGUF 自带的聊天模板可以被改成注入指令的载体，见 [[Chat-Template投毒]]；权重本身也能被直接改写植入后门，见 [[TrojanMaxxing]]。
 
 相关：[[Skills]]、[[agent-skills]]。入口：[[indexes/Skills]]。
