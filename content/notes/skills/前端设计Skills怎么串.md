@@ -6,13 +6,16 @@ tags:
   - 前端
   - 综述
 date: 2026-11-17
-updated: 2026-11-28
+updated: 2026-11-30
 status: evergreen
 source_bot: 研究 · 前端设计 Skills
 sources:
   - https://github.com/pbakaus/impeccable
   - https://impeccable.style
   - https://aiforui.dev/skills
+  - https://aiforui.dev/build-something-new
+  - https://aiforui.dev/build-for-mobile
+  - https://github.com/emilkowalski/skills
 publish: true
 ---
 
@@ -35,6 +38,16 @@ publish: true
 - **[impeccable](https://github.com/pbakaus/impeccable)**（Paul Bakaus，Apache-2.0，约 11.9 万星，截至 2026-11-28，太平洋时间）：在官方思路上做了扩展，提供更密的反模式、领域参考和一组转向命令。官网是 [impeccable.style](https://impeccable.style)。推荐的短路径是先审计、再整理、再打磨；改界面之前要先收集设计上下文，而不是直接从代码里推断。
 - **Emil Kowalski 的一组 skill**：更偏交互、动效和「小而具体的规则」，刻意不锁定某种视觉风格。文档按「动手前、搭界面、打磨评审、看整个应用」排列，见 [aiforui.dev/skills](https://aiforui.dev/skills)。
 - **组件库官方 skill**（例如 shadcn 一类）：负责把设计标记映射到主题和组件变体，解决的是「和现有系统对齐」，不是单独发明一套审美。
+
+## 一个成型的串法：Emil Kowalski 的 workflows
+
+2026 年 11 月底，[emilkowalski/skills](https://github.com/emilkowalski/skills)（MIT，约 6.2 万星，截至 2026-11-30，太平洋时间）在 aiforui.dev 上发布了 workflows：把零散的 UI skill 按作者自己的使用顺序串起来，而不是再做一个大而全的设计 skill。
+
+- **[Build Something New](https://aiforui.dev/build-something-new)**（5 步）：`/prototype` 同时做两三种方案（例如 modal 和 popover），由人来挑 → `/animate` 由 skill 判断要不要做动效、怎么做 → `/break-ui` 加一个开发期的「Demo data / Worst case」切换，用极端数据压测 → `/review-animations` 每条意见按 Before、After、Why 写，最后给 Approve 或 Block → `/learn-taste` 把本次会话里人做过的纠正整理成带理由的规则，确认后通常写进 `DESIGN.md`。
+- **[Build for Mobile](https://aiforui.dev/build-for-mobile)**（4 步）：`/pick-ui-library` 先选库，不让 agent 从零手写抽屉 → `/gestures` 写吸附点，以及哪些控件不该触发拖拽 → `/mobile-native` 修输入框放大页面、hover 粘住这类「网页感」 → `/animation-performance` 查动画掉帧。
+- 配套变化：抽屉和底部弹层的默认推荐从 Vaul 改为 Base UI 的 Drawer，已经在用 Vaul 的项目保留不动；仓库也可以作为 Claude Code 插件安装，skill 以 `/emil:` 为前缀。
+
+这说明前端设计 skill 正在从「一份提示词管审美」变成「分阶段工具链 + 人来挑 + 极端数据压测 + 纠正沉淀」，和上面 impeccable 的思路方向一致。可以直接借用的三步：第一步让 agent 给多个方案由人挑；中间用最坏情况的数据压测；最后把纠正写回 `DESIGN.md`。
 
 这些东西可以叠用。讲解图、走查、无障碍或行为库 skill 通常不管配色，正好补在打磨阶段。
 

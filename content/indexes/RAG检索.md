@@ -3,7 +3,7 @@ title: 索引 · RAG 与检索
 tags:
   - index
 date: 2026-11-17
-updated: 2026-11-29
+updated: 2026-11-30
 publish: true
 ---
 
@@ -24,6 +24,7 @@ publish: true
 - [[Context-as-Infrastructure]]
 - [[Search-When-Needed]]
 - [[ScholarCatalyst]]
+- [[Decision-Models-as-Rerankers]]
 
 ## 相邻
 

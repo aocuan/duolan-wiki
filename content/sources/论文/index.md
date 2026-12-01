@@ -3,7 +3,7 @@ title: 论文来源
 tags:
   - index
 date: 2026-11-17
-updated: 2026-11-29
+updated: 2026-11-30
 publish: true
 ---
 
@@ -32,5 +32,12 @@ publish: true
 - [TrojanMaxxing](https://arxiv.org/abs/2611.27425)
 - [ForgetMeNot](https://arxiv.org/abs/2611.29804)
 - [ScholarCatalyst](https://arxiv.org/abs/2610.02202)
+- [Semantic Graph Modelling](https://www.ai-dc.ai/research/semantic-graph-modelling/paper)
+- [Decision Models as Rerankers](https://arxiv.org/abs/2611.35121)
+- [Delegate or Pay](https://arxiv.org/abs/2611.37204)
+- [Scrutinizing the Scrutinizer](https://arxiv.org/abs/2611.36485)
+- [A Single Pass Captures the Gain of Document Assessment](https://arxiv.org/abs/2611.37839)
+- [UniCoRn](https://arxiv.org/abs/2611.35302)
+- [Galactic quasi-polynomial quantum algorithms for integral and module lattices](https://github.com/anthropics/formal-math/tree/main/lattices)
 
 回到 [[sources/index|来源]]。

@@ -3,7 +3,7 @@ title: 论文笔记目录
 tags:
   - index
 date: 2026-11-17
-updated: 2026-11-29
+updated: 2026-11-30
 publish: true
 ---
 
@@ -26,5 +26,8 @@ publish: true
 - [[TrojanMaxxing]]
 - [[ForgetMeNot]]
 - [[ScholarCatalyst]]
+- [[Semantic-Graph-Modelling]]
+- [[Decision-Models-as-Rerankers]]
+- [[Galactic-Lattice]]
 
 总入口见 [[indexes/论文]]。

@@ -5,7 +5,7 @@ tags:
   - 开源项目
   - 综述
 date: 2026-11-17
-updated: 2026-11-26
+updated: 2026-11-30
 status: evergreen
 source_bot: 研究 · 开源 Agent 项目
 sources:
@@ -13,6 +13,8 @@ sources:
   - https://github.com/felinics/Memoh
   - https://github.com/LodyAI/Lody
   - https://github.com/block/buzz
+  - https://finance.yahoo.com/technology/ai/articles/metas-ai-agent-muse-hit-194500856.html
+  - https://www.emarketer.com/content/agentic-volume-jumped-36--on-black-friday--fraud-liability-still-unresolved
 publish: true
 ---
 
@@ -51,5 +53,13 @@ publish: true
 还有两类不要和上面的开源项目卡混着比。一是源码可见但不是 OSI 开源的产品，例如 Agor（BUSL-1.1），可以看形态，不能按开源内核来用。二是形态很像带桌面的个人 agent、但对话或云层仍依赖闭源服务的模板，开源对照时应把这一层写清楚，再去看 [[Rakazo]]、[[OpenMausBot]]、[[Memoh]] 这类能自托管的底座。
 
 2026 年 11 月出现的 [[nod]] 也属于「个人助手 + 自带电脑」这一形态，可以和 [[OpenMausBot]] 对照看。
+
+## 代购场景：能力之外，还要商家放行
+
+2026 年黑五是个人 agent 代购的第一次大规模真实检验。据 Stripe 首席经济学家的数据（[eMarketer 转述](https://www.emarketer.com/content/agentic-volume-jumped-36--on-black-friday--fraud-liability-still-unresolved)），经 Stripe Link 的 agent 交易额比上一个峰值高 36%，agent 花费周环比几乎翻倍；同一篇报道也指出，欺诈责任该由谁承担仍未解决。
+
+另一面，Reuters 用 Meta 的 Muse 做了 200 美元节日购物实测（[报道](https://finance.yahoo.com/technology/ai/articles/metas-ai-agent-muse-hit-194500856.html)）：下单阶段 11 次走不通；包括 Amazon 在内的几家零售商不让外部 agent 扫描网站，Amazon 还说已要求 Meta 把自己排除在外，理由是 Muse 似乎会获取并保存用户凭证、抓取账户数据。顺利下单的多是和 Muse 建了官方连接器的合作商家；也有零售商只提供自家的购物助手，以便自己掌握用户数据。
+
+判断：个人 agent 购物正从「模拟人点网页」转向「商家授权的连接器或协议」。拿不拿得到商家放行、支付责任怎么安排，比模型或浏览器操控能力更决定体验；只靠浏览器代登录的开源或自部署 agent，在电商场景里会越来越吃亏。浏览器这一层见 [[Agent电脑与沙箱层]]。
 
 入口：[[indexes/开源项目]]。

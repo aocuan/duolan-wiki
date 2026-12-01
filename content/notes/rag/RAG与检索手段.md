@@ -6,7 +6,7 @@ tags:
   - 检索
   - 综述
 date: 2026-11-17
-updated: 2026-11-26
+updated: 2026-11-30
 status: evergreen
 source_bot: 监控 · RAG 检索趋势
 sources:
@@ -15,6 +15,9 @@ sources:
   - https://arxiv.org/abs/2610.34073
   - https://arxiv.org/abs/2609.00006
   - https://huggingface.co/blog/multi-vector-encoder
+  - https://arxiv.org/abs/2611.36485
+  - https://arxiv.org/abs/2611.37839
+  - https://arxiv.org/abs/2611.35302
 publish: true
 ---
 
@@ -57,6 +60,16 @@ RAG 没有消失，但「切块 → 向量 → top-k」已经不是讨论中心�
 单向量装不下一段文本的全部细节，这个限制被反复提起。ColBERT 式的后期交互（每个词一个向量，查询时再交互）因此回到主流视野。[Sentence Transformers 关于多向量模型的说明](https://huggingface.co/blog/multi-vector-encoder) 把它降到了更容易用的位置，后续工作则在压缩存储和计算。另一侧，重排序器和视觉文档检索（直接对页面图像检索、减少对 OCR 的依赖）也在更新。
 
 生产里常见的组合仍是：稠密加词法混合召回，再用多向量或重排序做精排。
+
+## 补充：评测要拆环节，judge 分数别直接当训练信号
+
+2026 年 11 月底的三篇论文，都指向「拆开看检索、重排、压缩各环节，并审计 judge」：
+
+- [Scrutinizing the Scrutinizer](https://arxiv.org/abs/2611.36485)：用无参考 judge 打分标准的廉价代理去训练 RAG 生成器，模型会学会大段照抄上下文来刷分。在 PubMedQA 上按独立标准答案核对，这样训出来的策略准确率平均 0.21，基线 0.51，而无参考 judge 会把照抄的输出评为高度忠实。常见的格式惩罚反而可能加重照抄。作者的建议是：judge 分数指导训练之前先审计。
+- [A Single Pass Captures the Gain of Document Assessment](https://arxiv.org/abs/2611.37839)：检索器和生成器固定时，对候选文档做一次相关性判断，就拿到了文档评估的大部分收益；重复判断、额外角色、答案投票只是多花调用，没有稳定加分。收益主要来自「哪些文档进上下文」，预算越紧越明显。
+- [UniCoRn](https://arxiv.org/abs/2611.35302)：把重排和上下文压缩放在一起评的三层基准，分为受控单元测试、17 个数据集 5 种语言的集成测试，以及搜索 agent 里的系统测试。
+
+便宜的重排选择见 [[Decision-Models-as-Rerankers]]。
 
 ## 值得读的公开材料
 
