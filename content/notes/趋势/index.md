@@ -3,7 +3,7 @@ title: 趋势稿
 tags:
   - index
 date: 2026-11-17
-updated: 2026-11-29
+updated: 2026-12-01
 publish: true
 ---
 
@@ -11,6 +11,8 @@ publish: true
 
 - [[2026-10-Personal-Agent]]
 - [[2026-11-GitHub扫榜]]
+- [[2026-12-GitHub扫榜]]
+- [[2026-12-开放权重模型]]
 - [[2026-W46-RAG]]
 - [[2026-W47-RAG]]
 - [[2026-W48-RAG]]

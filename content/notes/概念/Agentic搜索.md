@@ -6,7 +6,7 @@ tags:
   - RAG
   - 检索
 date: 2026-11-26
-updated: 2026-11-29
+updated: 2026-12-01
 status: evergreen
 source_bot: 监控 · RAG 检索趋势
 sources:
@@ -15,6 +15,7 @@ sources:
   - https://arxiv.org/abs/2605.05242
   - https://arxiv.org/abs/2605.15184
   - https://arxiv.org/abs/2609.00006
+  - https://arxiv.org/abs/2611.41869
 publish: true
 ---
 
@@ -42,5 +43,7 @@ Agentic 搜索指的是：不再「一次向量检索取 top-k 就交给模型�
 - 和 [[PageIndex]] 这类目录导航：都不依赖向量库，但目录导航需要事先把文档整理成层级结构。
 
 反例：在「找能启发研究的论文」这类任务上，agent 多轮调用检索器反而不如直接 embedding 检索，见 [[ScholarCatalyst]]。
+
+另一个短板是「找全」：需要把所有相关文档都找出来的穷举式任务上，基于 Codex 和 Claude Code harness 的搜索 agent 最好也只有约 64% F1，而且常常只看了不到一半语料就停下、却不说明结果可能不全，见 [[MExAS]]。法律、医疗这类漏一条就出事的场景，不能只信 agent 自己说「找够了」。
 
 综述见 [[RAG与检索手段]]。入口：[[indexes/概念]]、[[indexes/RAG检索]]。

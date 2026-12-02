@@ -3,7 +3,7 @@ title: 索引 · RAG 与检索
 tags:
   - index
 date: 2026-11-17
-updated: 2026-11-30
+updated: 2026-12-01
 publish: true
 ---
 
@@ -25,6 +25,8 @@ publish: true
 - [[Search-When-Needed]]
 - [[ScholarCatalyst]]
 - [[Decision-Models-as-Rerankers]]
+- [[HeadMem]]
+- [[MExAS]]
 
 ## 相邻
 
@@ -33,6 +35,7 @@ publish: true
 - [[LightRAG]]
 - [[PageIndex]]
 - [[EmbeddingNandi]]
+- [[Clipstral]]
 - [[文档解析工具对照]]
 - [[Agent知识库项目地图]]
 - [[Harness]]

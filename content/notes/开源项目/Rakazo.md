@@ -5,7 +5,7 @@ tags:
   - 开源项目
   - agent电脑
 date: 2026-11-17
-updated: 2026-11-29
+updated: 2026-12-01
 status: evergreen
 source_bot: 研究 · 开源 Agent 项目
 sources:
@@ -13,10 +13,11 @@ sources:
   - https://rakazo.com
   - https://github.com/elie222/rakazo/pull/7107
   - https://github.com/elie222/rakazo/pull/7189
+  - https://github.com/elie222/rakazo/blob/main/CHANGELOG.md
 publish: true
 repo: https://github.com/elie222/rakazo
 license: Apache-2.0
-stars: 10238
+stars: 10702
 verdict: 自托管控制面里最接近「每个 bot 一台可接管电脑」的选择之一；仍在快速迭代，不要按多年稳定的企业平台来预期
 ---
 
@@ -24,7 +25,7 @@ verdict: 自托管控制面里最接近「每个 bot 一台可接管电脑」的
 
 [Rakazo](https://github.com/elie222/rakazo) 是一套可自托管的多端控制面：每个 bot 有自己的对话、记忆、例行任务，以及一台可查看、可接管的电脑。人用浏览器、桌面或手机去连自己拉起的服务，而不是把助手装在某一台笔记本里。官网是 [rakazo.com](https://rakazo.com)。
 
-许可证是 Apache-2.0。星标 10,238，统计截至 2026-11-29（太平洋时间），仓库当天仍有推送。
+许可证是 Apache-2.0。星标 10,702，统计截至 2026-12-01（太平洋时间），仓库当天仍有推送。
 
 ## 开源范围
 
@@ -38,6 +39,18 @@ verdict: 自托管控制面里最接近「每个 bot 一台可接管电脑」的
 - 和 MCP 双向打通：外部 MCP 客户端可以登录 Rakazo，例行任务可以由 MCP 事件触发；命令行工具发布到 npm。
 - 自部署：新增只通过 Tailscale 私网访问的 Compose 配置；可以接自己的沙箱服务商账号来跑 bot 的电脑。
 - 多人共用群聊：几个 bot 分别在等不同成员回答时，没有 @ 人的回复只匹配发言人自己的待答问题，不会串到别人的 bot。这类细节决定「同一会话多人共聊」是否真正可用。
+
+## 0.17.0（2026-12-01）：团队共享与可编程入口
+
+按 [CHANGELOG](https://github.com/elie222/rakazo/blob/main/CHANGELOG.md)：
+
+- **组织级共享**：所有者和管理员可以一次性给所有成员的 bot 配好 MCP 服务器、托管应用（同一个应用可接多个账号）、共享 skill、插件、网站登录和共享模型密钥。
+- **可编程调用**：设置里可以发 API key，bot 能被当成 OpenAI 兼容接口里的一个「模型」来调用，长任务走 task API；另有 MCP 服务器和 npm 上的命令行工具。
+- **页面变应用**：bot 做的页面可以安装成独立应用（桌面、开始菜单或浏览器「添加到主屏幕」）。
+- **例行任务可设结束日期**：到期后最后一次运行会被告知，然后任务自删。
+- **权限边界收紧**：只有 bot 的创建者能给例行任务挂 webhook、GitHub 或邮件触发；群聊里 bot 在等审批、密钥或登录卡片时，普通消息不再送给它。
+
+判断：开源个人 agent 里，Rakazo 是少数把「团队共享能力、可编程入口、权限边界」一起做的项目，路线在向闭源的团队版产品靠近。
 
 ## 和相邻项目的差别
 

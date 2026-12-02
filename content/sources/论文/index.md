@@ -3,7 +3,7 @@ title: 论文来源
 tags:
   - index
 date: 2026-11-17
-updated: 2026-11-30
+updated: 2026-12-01
 publish: true
 ---
 
@@ -38,6 +38,11 @@ publish: true
 - [Scrutinizing the Scrutinizer](https://arxiv.org/abs/2611.36485)
 - [A Single Pass Captures the Gain of Document Assessment](https://arxiv.org/abs/2611.37839)
 - [UniCoRn](https://arxiv.org/abs/2611.35302)
+- [Flowsh](https://arxiv.org/abs/2611.41839)
+- [Conartist](https://arxiv.org/abs/2611.29977)
+- [HeadMem](https://arxiv.org/abs/2611.41395)
+- [MExAS](https://arxiv.org/abs/2611.41869)
+- [Olympia AI Data Infrastructure Summit 2026 联合白皮书](https://arxiv.org/abs/2611.41223)
 - [Galactic quasi-polynomial quantum algorithms for integral and module lattices](https://github.com/anthropics/formal-math/tree/main/lattices)
 
 回到 [[sources/index|来源]]。

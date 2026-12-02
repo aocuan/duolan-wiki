@@ -6,7 +6,7 @@ tags:
   - 检索
   - 综述
 date: 2026-11-17
-updated: 2026-11-30
+updated: 2026-12-01
 status: evergreen
 source_bot: 监控 · RAG 检索趋势
 sources:
@@ -18,6 +18,9 @@ sources:
   - https://arxiv.org/abs/2611.36485
   - https://arxiv.org/abs/2611.37839
   - https://arxiv.org/abs/2611.35302
+  - https://arxiv.org/abs/2611.41869
+  - https://arxiv.org/abs/2611.41395
+  - https://mistral.ai/news/mistral-multimodal-embed/
 publish: true
 ---
 
@@ -70,6 +73,12 @@ RAG 没有消失，但「切块 → 向量 → top-k」已经不是讨论中心�
 - [UniCoRn](https://arxiv.org/abs/2611.35302)：把重排和上下文压缩放在一起评的三层基准，分为受控单元测试、17 个数据集 5 种语言的集成测试，以及搜索 agent 里的系统测试。
 
 便宜的重排选择见 [[Decision-Models-as-Rerankers]]。
+
+## 补充：2026-12 初的三条新证据
+
+- **穷举式检索是 agentic search 的盲区。** [[MExAS]] 测「把相关文档找全」，最好的搜索 agent 只有约 64% F1，还常常不承认结果不全。评测 agentic search 要单独看召回完整性。
+- **检索可以放进模型自己的注意力里。** [[HeadMem]] 只存模型自带检索头的压缩 key，内存约为完整 KV cache 的 1/290，还能和 BM25、稠密检索融合。它是长上下文和外挂 RAG 之间的中间路线，但只适用于能拿到注意力的自部署模型。
+- **多模态 embedding 有了小尺寸的开放权重选项。** [[Clipstral]]（1.24B，Apache-2.0）把图片、短视频和多语言文本放进同一个向量空间，适合媒体库检索；成绩是厂商自报。
 
 ## 值得读的公开材料
 

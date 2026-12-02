@@ -5,7 +5,7 @@ tags:
   - 品类
   - 综述
 date: 2026-11-17
-updated: 2026-11-29
+updated: 2026-12-01
 status: evergreen
 source_bot: 研究 · 开源 Agent 项目
 sources:
@@ -14,6 +14,9 @@ sources:
   - https://github.com/felinics/Memoh
   - https://x.com/nikitabier/status/2126734812371369984
   - https://github.com/coder/coder
+  - https://support.claude.com/en/articles/13947068-assign-tasks-from-anywhere-in-claude-cowork
+  - https://the-decoder.com/codex-gains-browser-and-desktop-control-letting-it-build-and-test-web-apps-autonomously/
+  - https://arxiv.org/abs/2611.41839
 publish: true
 ---
 
@@ -41,5 +44,19 @@ publish: true
 ## 网站的反 bot 检测
 
 2026-11 下旬，有 agent 应用的开发者公开抱怨：托管 agent 的浏览器在购物、旅行、银行网站上经常被拦，因为它们暴露了最基础的自动化信号；此前也有大型电商屏蔽购物 agent 的先例。跑在数据中心 IP 和云虚拟机上的托管 agent 天然更容易被拦，跑在使用者自己的机器和网络上的方案在这一点上有现实优势。伪装成真人可能违反网站条款，长期更可能走「agent 主动表明身份、网站选择放行」的路线。评估 agent 产品时，「能不能用使用者自己已登录的浏览器或自己的网络」值得单独列一项。
+
+## 大厂把 agent 的电脑搬到自己云上
+
+2026 年 12 月初有几条同向信号：
+
+- Anthropic 分批关闭 Claude Dispatch（手机派活、在使用者自己的桌面上执行，需要电脑开着），[帮助文档](https://support.claude.com/en/articles/13947068-assign-tasks-from-anywhere-in-claude-cowork)引导用户改用跑在 Anthropic 服务器上的云端 Cowork，关了电脑任务也能继续。
+- OpenAI 的 Codex Cloud 加入浏览器和桌面控制，任务在 OpenAI 的虚拟机上跑，合上笔记本也不停（[the-decoder 报道](https://the-decoder.com/codex-gains-browser-and-desktop-control-letting-it-build-and-test-web-apps-autonomously/)）。
+- 京东的个人 agent JoyAI 开启公测，定位是在云端 24 小时待命、替用户办事的「分身」（[经济观察网](https://jg-static.eeo.com.cn/article/info?id=8e6d3e41efe77b220f0fee078be182a4)）。
+
+判断：闭源大厂倾向于自己托管 agent 的执行环境，可靠性、计费和风控都更好管，代价是数据和凭证集中到厂商一侧。开源方案（自部署的沙箱电脑、本机的隔离桌面、自建中继）的差异化空间因此变大，卖点是「电脑和数据在你自己手里」。这和上一节的反 bot 检测是一体两面：云端执行更稳，但更容易被网站拦。
+
+## 审批不要只靠人点
+
+给 agent 电脑开 shell 和网络后，「每条命令都问人」会让人疲劳盲批，「全交给沙箱」又要么太紧要么太松。[[Flowsh]] 用信息流标签决定什么时候才需要审批，审批次数比沙箱少 5 到 23 倍。自托管控制面里，[[Cumora]] 允许按电脑关闭沙箱，[[Omnigent]] 则对执行不了的沙箱策略直接拒绝启动，两种取舍可以对照看。
 
 相关项目卡见上文。总入口：[[indexes/品类]]。

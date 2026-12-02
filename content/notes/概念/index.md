@@ -3,7 +3,7 @@ title: 概念笔记
 tags:
   - index
 date: 2026-11-17
-updated: 2026-11-29
+updated: 2026-12-01
 publish: true
 ---
 
@@ -22,5 +22,8 @@ publish: true
 - [[Chat-Template投毒]]
 - [[面向Agent的组件文档]]
 - [[操作后状态校验]]
+- [[布局偏移排查]]
+- [[规则判定与状态登记]]
+- [[Prompt缓存TTL]]
 
 主题入口见 [[indexes/概念]]。

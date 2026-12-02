@@ -3,7 +3,7 @@ title: 论文笔记目录
 tags:
   - index
 date: 2026-11-17
-updated: 2026-11-30
+updated: 2026-12-01
 publish: true
 ---
 
@@ -29,5 +29,8 @@ publish: true
 - [[Semantic-Graph-Modelling]]
 - [[Decision-Models-as-Rerankers]]
 - [[Galactic-Lattice]]
+- [[Flowsh]]
+- [[HeadMem]]
+- [[MExAS]]
 
 总入口见 [[indexes/论文]]。

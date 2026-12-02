@@ -5,7 +5,7 @@ tags:
   - 开源项目
   - 综述
 date: 2026-11-17
-updated: 2026-11-30
+updated: 2026-12-01
 status: evergreen
 source_bot: 研究 · 开源 Agent 项目
 sources:
@@ -53,6 +53,8 @@ publish: true
 还有两类不要和上面的开源项目卡混着比。一是源码可见但不是 OSI 开源的产品，例如 Agor（BUSL-1.1），可以看形态，不能按开源内核来用。二是形态很像带桌面的个人 agent、但对话或云层仍依赖闭源服务的模板，开源对照时应把这一层写清楚，再去看 [[Rakazo]]、[[OpenMausBot]]、[[Memoh]] 这类能自托管的底座。
 
 2026 年 11 月出现的 [[nod]] 也属于「个人助手 + 自带电脑」这一形态，可以和 [[OpenMausBot]] 对照看。
+
+2026 年 12 月初，闭源大厂的个人 agent 明显在把执行环境从使用者本机搬到厂商云端（Claude 关闭 Dispatch 转向云端 Cowork，Codex Cloud 加入浏览器和桌面控制），详见 [[Agent电脑与沙箱层]]。开源侧 [[Rakazo]] 0.17.0 则在补团队共享和可编程入口。
 
 ## 代购场景：能力之外，还要商家放行
 

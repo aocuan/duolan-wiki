@@ -6,7 +6,7 @@ tags:
   - 前端
   - 综述
 date: 2026-11-17
-updated: 2026-11-30
+updated: 2026-12-01
 status: evergreen
 source_bot: 研究 · 前端设计 Skills
 sources:
@@ -16,6 +16,7 @@ sources:
   - https://aiforui.dev/build-something-new
   - https://aiforui.dev/build-for-mobile
   - https://github.com/emilkowalski/skills
+  - https://x.com/emilkowalski/status/2127799873571336547
 publish: true
 ---
 
@@ -48,6 +49,8 @@ publish: true
 - 配套变化：抽屉和底部弹层的默认推荐从 Vaul 改为 Base UI 的 Drawer，已经在用 Vaul 的项目保留不动；仓库也可以作为 Claude Code 插件安装，skill 以 `/emil:` 为前缀。
 
 这说明前端设计 skill 正在从「一份提示词管审美」变成「分阶段工具链 + 人来挑 + 极端数据压测 + 纠正沉淀」，和上面 impeccable 的思路方向一致。可以直接借用的三步：第一步让 agent 给多个方案由人挑；中间用最坏情况的数据压测；最后把纠正写回 `DESIGN.md`。
+
+生成和打磨之后，还可以加一轮独立的验收：在慢网速、禁用缓存、移动和桌面两种宽度下，让 agent 专门查加载和交互中的布局跳动，修根因并录前后对比视频，见 [[布局偏移排查]]。
 
 这些东西可以叠用。讲解图、走查、无障碍或行为库 skill 通常不管配色，正好补在打磨阶段。
 
