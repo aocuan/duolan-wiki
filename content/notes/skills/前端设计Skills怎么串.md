@@ -6,17 +6,23 @@ tags:
   - 前端
   - 综述
 date: 2026-11-17
-updated: 2026-12-01
+updated: 2026-12-04
 status: evergreen
 source_bot: 研究 · 前端设计 Skills
 sources:
   - https://github.com/pbakaus/impeccable
   - https://impeccable.style
+  - https://github.com/pbakaus/impeccable/releases/tag/skill-v4.13.0
   - https://aiforui.dev/skills
   - https://aiforui.dev/build-something-new
   - https://aiforui.dev/build-for-mobile
+  - https://aiforui.dev/polish
   - https://github.com/emilkowalski/skills
   - https://x.com/emilkowalski/status/2127799873571336547
+  - https://x.com/emilkowalski/status/2128512313087201314
+  - https://github.com/shadcn-ui/ui/pull/12942
+  - https://github.com/shadcn-ui/ui/pull/12947
+  - https://x.com/shadcn/status/2128482685714837748
 publish: true
 ---
 
@@ -30,29 +36,44 @@ publish: true
 
 1. **动手前**：先锁定受众、用途和品牌气质，再动视觉。不要让模型从代码里猜品牌。
 2. **搭界面**：用官方或项目自己的组件与设计系统 skill，把圆角、间距、密度写成可检查的约定。
-3. **打磨和评审**：用「更大胆 / 更安静 / 对齐系统 / 加动效」这类互斥或可串的动词，一次只强化一个方向；再用审计和反模式清单抓住套模板的痕迹。
+3. **打磨和评审**：用「更大胆 / 更安静 / 对齐系统 / 加动效」这类互斥或可串的动词，一次只强化一个方向；再用审计和反模式清单抓住套模板的痕迹。已有界面要继续打磨时，先压测数据，再修跳动、移动端和动效，最后才改细节，见 [[UI打磨工作流]]。
 4. **记偏好**：把反复出现的纠正写成规则，能做成检查脚本的，就不要每次口头提醒。
 
 ## 常见来源怎么分工
 
 - **Anthropic 官方 `frontend-design`**：单个 skill，原则短、范围泛，适合作为最小起点。
-- **[impeccable](https://github.com/pbakaus/impeccable)**（Paul Bakaus，Apache-2.0，约 11.9 万星，截至 2026-11-28，太平洋时间）：在官方思路上做了扩展，提供更密的反模式、领域参考和一组转向命令。官网是 [impeccable.style](https://impeccable.style)。推荐的短路径是先审计、再整理、再打磨；改界面之前要先收集设计上下文，而不是直接从代码里推断。
+- **[impeccable](https://github.com/pbakaus/impeccable)**（Paul Bakaus，Apache-2.0，约 12.2 万星，截至 2026-12-04，太平洋时间）：在官方思路上做了扩展，提供更密的反模式、领域参考和一组转向命令。官网是 [impeccable.style](https://impeccable.style)。推荐的短路径是先审计、再整理、再打磨；改界面之前要先收集设计上下文，而不是直接从代码里推断。2026-12-01 发布的 4.13.0 把 foundations 对 npm 依赖、以及上线站点的 HTTPS、安全响应头、邮件 DNS 和 `security.txt` 的检查发进了正式版；同一页面再跑 critique 会列出和上次相比的变化；audit 和 critique 的细节改为写入文件，页面正文不再经过 shell。
 - **Emil Kowalski 的一组 skill**：更偏交互、动效和「小而具体的规则」，刻意不锁定某种视觉风格。文档按「动手前、搭界面、打磨评审、看整个应用」排列，见 [aiforui.dev/skills](https://aiforui.dev/skills)。
-- **组件库官方 skill**（例如 shadcn 一类）：负责把设计标记映射到主题和组件变体，解决的是「和现有系统对齐」，不是单独发明一套审美。
+- **组件库官方 skill**（例如 shadcn 一类）：负责把设计标记映射到主题和组件变体，解决的是「和现有系统对齐」，不是单独发明一套审美。样式层和交互行为层可以分开选，项目的首次安装也越来越多地交给一段给 agent 的提示，见下面 shadcn/ui 一节。
 
 ## 一个成型的串法：Emil Kowalski 的 workflows
 
-2026 年 11 月底，[emilkowalski/skills](https://github.com/emilkowalski/skills)（MIT，约 6.2 万星，截至 2026-11-30，太平洋时间）在 aiforui.dev 上发布了 workflows：把零散的 UI skill 按作者自己的使用顺序串起来，而不是再做一个大而全的设计 skill。
+2026 年 11 月底，[emilkowalski/skills](https://github.com/emilkowalski/skills)（MIT，约 6.3 万星，截至 2026-12-04，太平洋时间）在 aiforui.dev 上发布了 workflows：把零散的 UI skill 按作者自己的使用顺序串起来，而不是再做一个大而全的设计 skill。
 
 - **[Build Something New](https://aiforui.dev/build-something-new)**（5 步）：`/prototype` 同时做两三种方案（例如 modal 和 popover），由人来挑 → `/animate` 由 skill 判断要不要做动效、怎么做 → `/break-ui` 加一个开发期的「Demo data / Worst case」切换，用极端数据压测 → `/review-animations` 每条意见按 Before、After、Why 写，最后给 Approve 或 Block → `/learn-taste` 把本次会话里人做过的纠正整理成带理由的规则，确认后通常写进 `DESIGN.md`。
 - **[Build for Mobile](https://aiforui.dev/build-for-mobile)**（4 步）：`/pick-ui-library` 先选库，不让 agent 从零手写抽屉 → `/gestures` 写吸附点，以及哪些控件不该触发拖拽 → `/mobile-native` 修输入框放大页面、hover 粘住这类「网页感」 → `/animation-performance` 查动画掉帧。
+- **[Polish Your Product](https://aiforui.dev/polish)**（5 步，2026-12-03 公开）：针对已经在用的界面，按 `/break-ui` → `/fix-layout-shift` → `/mobile-native` → `/review-animations` → `/emil-design-eng` 的顺序打磨，也可以设成每周循环。详见 [[UI打磨工作流]]。
 - 配套变化：抽屉和底部弹层的默认推荐从 Vaul 改为 Base UI 的 Drawer，已经在用 Vaul 的项目保留不动；仓库也可以作为 Claude Code 插件安装，skill 以 `/emil:` 为前缀。
 
-这说明前端设计 skill 正在从「一份提示词管审美」变成「分阶段工具链 + 人来挑 + 极端数据压测 + 纠正沉淀」，和上面 impeccable 的思路方向一致。可以直接借用的三步：第一步让 agent 给多个方案由人挑；中间用最坏情况的数据压测；最后把纠正写回 `DESIGN.md`。
+这说明前端设计 skill 正在从「一份提示词管审美」变成「分阶段工具链 + 人来挑 + 极端数据压测 + 纠正沉淀」，和上面 impeccable 的思路方向一致。可以直接借用的三步：第一步让 agent 给多个方案由人挑；中间用最坏情况的数据压测；最后把纠正写回 `DESIGN.md`。已有产品要继续打磨时，再加一条：先保证极端数据下布局不坏，再做视觉细节。
 
-生成和打磨之后，还可以加一轮独立的验收：在慢网速、禁用缓存、移动和桌面两种宽度下，让 agent 专门查加载和交互中的布局跳动，修根因并录前后对比视频，见 [[布局偏移排查]]。
+生成和打磨之后，还可以加一轮独立的验收：在慢网速、禁用缓存、移动和桌面两种宽度下，让 agent 专门查加载和交互中的布局跳动，修根因并录前后对比视频。2026-12-02 起，这已经是正式 skill `/fix-layout-shift`，见 [[布局偏移排查]]。
 
 这些东西可以叠用。讲解图、走查、无障碍或行为库 skill 通常不管配色，正好补在打磨阶段。
+
+## shadcn/ui：样式层和交互层可以换，安装入口在转向 prompt
+
+2026-12-03，[shadcn-ui/ui](https://github.com/shadcn-ui/ui)（MIT，约 13.0 万星，截至 2026-12-04 太平洋时间）在 Base UI、Radix、React Aria 之外，把 [UI SDK](https://ui-sdk.dev)（[vercel-labs/ui](https://github.com/vercel-labs/ui)，Apache-2.0，约 8,562 星，截至同一天，目前仍是 beta）加为第四个 base（[PR #12942](https://github.com/shadcn-ui/ui/pull/12942)）：
+
+- 8 套 style 都提供 `ui-sdk` 版本；CLI 的 `init`、`add` 和 preset 支持 `--base ui-sdk`。
+- 选用这套 base 时，全局 CSS 第一行写 `@layer ui-sdk;`，让 UI SDK 的运行时样式排在项目自己的 utilities 之下。
+- 官方 shadcn skill 增加了 `rules/ui-sdk.md`，`SKILL.md` 等也认识 `--base ui-sdk`。
+
+同一天，`/create` 里 New Project 对话框默认改为「Copy Prompt」，而不再默认给安装命令（[PR #12947](https://github.com/shadcn-ui/ui/pull/12947)）：这段提示会让 agent 先安装 shadcn/ui skill，选 UI SDK 时再加装 ui-sdk skill，然后再初始化项目。`/create` 的默认 style 同时改成了 Rhea。
+
+分层已经比较清楚：shadcn 负责样式和 registry，交互行为层可以在 Radix、Base UI、React Aria 和 UI SDK 之间更换。UI SDK 的定位是「人能做的交互，agent 也能驱动」。项目首次安装的入口，正在从复制命令变成交给 agent 的一段提示。选 UI SDK 时要注意它还在 beta。
+
+给 agent 读的组件库文档怎么写，见 [[面向Agent的组件文档]]。
 
 ## 使用上的硬约束
 
@@ -61,4 +82,4 @@ publish: true
 - 不同模型的界面毛病不一样，一个 skill 换到另一个模型上，效果可能明显不同。
 - 星标高的设计 skill 更新很快，安装来源只认官方仓库，不要下来路不明的压缩包。这条和 [[薄技能与重框架]] 里的安全提醒是同一类问题。
 
-给 agent 读的组件库文档怎么写，见 [[面向Agent的组件文档]]；11 月月榜里这类设计技能的热度，见 [[2026-11-GitHub扫榜]]。相关概念见 [[Skills]]。入口：[[indexes/Skills]]。
+11 月月榜里这类设计技能的热度，见 [[2026-11-GitHub扫榜]]。相关概念见 [[Skills]]。入口：[[indexes/Skills]]。
