@@ -3,7 +3,7 @@ title: 概念笔记
 tags:
   - index
 date: 2026-11-17
-updated: 2026-12-01
+updated: 2026-12-04
 publish: true
 ---
 
@@ -25,5 +25,6 @@ publish: true
 - [[布局偏移排查]]
 - [[规则判定与状态登记]]
 - [[Prompt缓存TTL]]
+- [[双时态]]
 
 主题入口见 [[indexes/概念]]。

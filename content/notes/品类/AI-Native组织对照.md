@@ -5,7 +5,7 @@ tags:
   - 品类
   - 综述
 date: 2026-11-17
-updated: 2026-12-01
+updated: 2026-12-04
 status: evergreen
 source_bot: 监控 · AI Native 组织
 sources:
@@ -14,6 +14,7 @@ sources:
   - https://github.com/paperclipai/paperclip
   - https://github.com/humanlayer/humanlayer
   - https://github.com/omnigent-ai/omnigent/releases/tag/v0.24.0
+  - https://github.com/yc-software/qm
 publish: true
 ---
 
@@ -36,6 +37,6 @@ publish: true
 
 2026-12-01 的 [[Omnigent]] v0.24.0 让保存的 workflow 按日程自动跑、按权限分享给同事，「数字同事进现有工作流」从手动触发走向组织内共享的定时自动化；[[Cumora]] 同期加了按电脑关闭沙箱的开关，自托管时要当作风险开关看。
 
-派活和审阅这两层还有两个补充样本：[[LoopForge]] 把沙箱、角色和人工审批关卡做成可复用的交付流程；[[Plannotator]] 让人在浏览器里批注 agent 的计划和改动，再把意见回传。面向公司的自托管 agent 平台可看 [[AgenticOS]]。
+派活和审阅这两层还有两个补充样本：[[LoopForge]] 把沙箱、角色和人工审批关卡做成可复用的交付流程；[[Plannotator]] 让人在浏览器里批注 agent 的计划和改动，再把意见回传。面向公司的自托管 agent 平台可看 [[AgenticOS]]。2026 年 12 月初上榜的 [[QM]] 是另一条路：不是让所有人进同一个房间，而是每人先有隔离的工作区，再在频道和项目里协作，记忆、文件、权限按人和房间分作用域。
 
 入口：[[indexes/品类]]。
