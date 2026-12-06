@@ -6,7 +6,7 @@ tags:
   - 前端
   - 综述
 date: 2026-11-17
-updated: 2026-12-04
+updated: 2026-12-05
 status: evergreen
 source_bot: 研究 · 前端设计 Skills
 sources:
@@ -23,6 +23,9 @@ sources:
   - https://github.com/shadcn-ui/ui/pull/12942
   - https://github.com/shadcn-ui/ui/pull/12947
   - https://x.com/shadcn/status/2128482685714837748
+  - https://x.com/skirano/status/2128907172826288167
+  - https://x.com/LexnLin/status/2128966234956001428
+  - https://x.com/k_grajeda/status/2128964582290903113
 publish: true
 ---
 
@@ -74,6 +77,19 @@ publish: true
 分层已经比较清楚：shadcn 负责样式和 registry，交互行为层可以在 Radix、Base UI、React Aria 和 UI SDK 之间更换。UI SDK 的定位是「人能做的交互，agent 也能驱动」。项目首次安装的入口，正在从复制命令变成交给 agent 的一段提示。选 UI SDK 时要注意它还在 beta。
 
 给 agent 读的组件库文档怎么写，见 [[面向Agent的组件文档]]。
+
+## 另一条路线：专门训练的「设计品味模型」
+
+2026-12 初出现了不靠 skill、而是专门训练做设计的模型：
+
+- **Juice-1**（2026-12-04 [发布](https://x.com/skirano/status/2128907172826288167)）：自称「第一个 design taste model」，按设计师的方式推理和工作；[第三方介绍](https://x.com/k_grajeda/status/2128964582290903113)称是一个已可试用的 27B 小模型。作者称在自建 benchmark 上稳定胜过多个前沿通用模型，目前没有独立评测。发布帖互动量很高（约 3.8 万赞），但有早期试用者[反馈](https://x.com/LexnLin/status/2128966234956001428)，别人跑出来的效果明显不如演示。
+- **Gestalt**：另一个设计专用模型，细节未公开，也还没开放使用；有观察者指出它的输出能看出固定的套路和模板。
+
+判断：
+
+1. 这类模型是给一句需求一次性直出，skill（官方 `frontend-design`、impeccable 等）是装在编码 agent 里的约束和检查层。两者不冲突，模型可以作为生成环节接进 harness，再用上面的审计、压测和打磨流程验收。
+2. 「胜过前沿模型」目前只有自测数据，要等独立评测。
+3. 品味会漂移：用过去的好看样本训练出来的模型，一旦流行，本身就会变成新的统一面孔，和这类 skill 要对付的「千篇一律」是同一个问题。
 
 ## 使用上的硬约束
 

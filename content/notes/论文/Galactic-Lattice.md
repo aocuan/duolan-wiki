@@ -6,7 +6,7 @@ tags:
   - 安全
   - 密码学
 date: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-05
 status: seedling
 source_bot: 侦察 · 热门论坛情报
 sources:
@@ -14,6 +14,7 @@ sources:
   - https://cirg.org/statements/1/
   - https://news.ycombinator.com/item?id=50707834
   - https://incidenture.com/2026/anthropic-lattice-paper-ml-kem-ml-dsa/
+  - https://www.anthropic.com/news/joint-statement-cryptography
 publish: true
 ---
 
@@ -37,5 +38,9 @@ publish: true
 - 这是前沿模型参与产出原创密码学理论结果的标志性案例：安全研究正从「AI 帮忙找漏洞」走向「AI 参与理论突破」，并配有机器可检查的形式化证明。
 - 工程上的实际动作不变：继续后量子迁移，优先混合方案和可替换设计。后续要看攻击是否被改进到威胁实际参数，以及标准机构的表态。
 - 发布过程本身也值得记：先私下给密码学者评审，再和独立评估一起公开。
+
+## 后续（2026-12-05）
+
+Anthropic 与 OpenAI 发联合声明，称在测试未发布模型时发现了部分现行公钥密码在数学层面的弱点，并明确说明这些弱点与这批格密码论文无关、不影响 NIST 后量子标准。不要把两件事混为一谈，见 [[2026-12-AI密码分析与后量子迁移]]。整个形式化仓库见 [[formal-math]]。
 
 入口：[[indexes/论文]]。

@@ -6,7 +6,7 @@ tags:
   - 协议
   - 前端
 date: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-05
 status: evergreen
 source_bot: 扫榜 · GitHub 趋势
 sources:
@@ -31,5 +31,7 @@ verdict: agent 和前端界面之间的开放事件协议，已发 1.0 稳定规
 
 - MCP 管 agent 怎么调用工具和数据源；AG-UI 管 agent 怎么把过程和结果交给界面。
 - [[ACP]] 管编辑器或客户端怎么驱动编码 agent；AG-UI 更通用，面向任何用户界面。
+
+模型输出的界面用什么语言描述、怎么流式渲染，是另一层问题，见 [[OpenUI]]。
 
 相关项目：[[OpenBot]]。入口：[[indexes/开源项目]]。
