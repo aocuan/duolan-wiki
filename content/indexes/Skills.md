@@ -3,7 +3,7 @@ title: 索引 · Skills
 tags:
   - index
 date: 2026-11-17
-updated: 2026-12-04
+updated: 2026-12-06
 publish: true
 ---
 
@@ -20,6 +20,7 @@ Agent Skills 的定义、取舍、前端设计串法和相关论文。
 - [[Skill供应链风险]]
 - [[Chat-Template投毒]]
 - [[blender-skills]]
+- [[icm-architect]]
 
 ## 设计与论文
 

@@ -6,7 +6,7 @@ tags:
   - agent工程
   - 成本
 date: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-06
 status: seedling
 source_bot: 侦察 · 热门论坛情报
 sources:
@@ -38,4 +38,11 @@ LLM 网关服务商 Requesty 统计了 2026-10-24 到 11-22 的编码 agent 流�
 - 做 agent 产品或网关时，可以考虑保活、默认开长 TTL，或按预计停顿时长选模型。
 - 和 [[长时间运行Agent的可靠性]] 一样，属于「模型之外的 harness 细节决定体验」，见 [[Harness]]。
 
+## 相关：中途更新规则而不破坏缓存
+
+工具定义位于提示词开头，所以在多轮之间改顶层工具列表会让缓存失效。Google 在 Gemini API 的 Interactions API 里以公开预览形式（官方称适用于 Gemini 4 全系模型）加入了 `system_input` 步骤：带上上一轮的 interaction id，在任意轮次插入新的系统指令；工具变化用 `added_tools` 和 `removed_tools` 增删，顶层工具列表保持不变，之前的轮次仍可按缓存价格计费，`system_input` 的 token 按标准输入价收费。官方的限制和提醒：目前只支持函数工具、不支持 MCP 服务器工具；应用仍要在后端对每次函数调用做授权；不可信的外部或终端用户内容不要放进 `system_input`。冲突时模型取最近的指令。
+
+这是「规则和权限随阶段变化的长程 agent」的一个接口层答案，和上面的缓存成本是一件事：改动放在前缀之后，才不会重付整段前缀。仍是预览，接口可能变。
+
 入口：[[indexes/概念]]、[[indexes/Agent工程]]。
+  - https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/

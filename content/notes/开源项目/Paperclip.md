@@ -5,7 +5,7 @@ tags:
   - 开源项目
   - 组织工作区
 date: 2026-11-17
-updated: 2026-11-17
+updated: 2026-12-06
 status: evergreen
 source_bot: 监控 · AI Native 组织
 sources:
@@ -14,17 +14,26 @@ sources:
 publish: true
 repo: https://github.com/paperclipai/paperclip
 license: MIT
-stars: 114442
+stars: 120027
 verdict: 开源的工作场所 agent 管理应用，体量很大；把它当组织工作区来看，而不是个人网关
 ---
 
 # Paperclip
 
-[Paperclip](https://github.com/paperclipai/paperclip) 把自己写成工作中管理 agent 的开源应用。官网是 [paperclip.ing](https://paperclip.ing)。许可证是 MIT。星标 114,442，统计截至 2026-11-17（太平洋时间），仓库当天仍有推送。
+[Paperclip](https://github.com/paperclipai/paperclip) 把自己写成工作中管理 agent 的开源应用。官网是 [paperclip.ing](https://paperclip.ing)。许可证是 MIT。星标 120,027，统计截至 2026-12-06（太平洋时间），仓库当天仍有推送。
 
 ## 开源范围
 
 主仓按 MIT 开源，定位是组织里如何管一批 agent，而不是再做一个个人聊天助手。和早期一些同名、偏「组织架构式编排」的讨论可能不是同一条产品线，引用时以当前主仓为准。
+
+## v2026.1202.0：从 beta 晋升正式版
+
+2026-12-02 打出正式版 v2026.1202.0，从 2026.1120.0-beta.0 晋升，带 1,222 个提交，是一次正式通道升级，不只是小版本修补。
+
+- **执行连续性**：任务运行被切断又不能原样续上时，会从上次保存的工作开一轮新 run；重启和发布不再消耗失败配额；Retry、队列位置和新增的 Move it forward now 会说明实际会怎样。
+- **协作层**：Inbox 请求可以认领和转交，并有按 agent 的交互权限；任务聊天里，已连接应用变成一等公民（可交互的 MCP App 组件、在聊天里回答应用提问、实时工具进度、应用发布的 skills）。
+- **网络**：SSH 环境可以走 Tailscale 网络。
+- **破坏性变更（官方列出）**：助理连接（MCP）端点默认常开且没有实例级开关，想关要在入口网关处限制该路径；带 pull request 交付物的任务，只有 PR 经核实已合并才算完成；本地受信模式下，agent 进程不再隐式获得看板权限。升级自托管实例前要读这几条。
 
 ## 和相邻项目的差别
 
@@ -33,3 +42,4 @@ verdict: 开源的工作场所 agent 管理应用，体量很大；把它当组�
 - 对照 [[Agent-Orchestrator]]：都在「计划、监督一队 agent 直到合并变更」，具体界面和许可不同。
 
 品类见 [[AI-Native组织对照]]。入口：[[indexes/开源项目]]。
+  - https://github.com/paperclipai/paperclip/releases/tag/v2026.1202.0

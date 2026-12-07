@@ -5,7 +5,7 @@ tags:
   - 开源项目
   - 综述
 date: 2026-11-17
-updated: 2026-12-01
+updated: 2026-12-06
 status: evergreen
 source_bot: 研究 · 开源 Agent 项目
 sources:
@@ -64,4 +64,19 @@ publish: true
 
 判断：个人 agent 购物正从「模拟人点网页」转向「商家授权的连接器或协议」。拿不拿得到商家放行、支付责任怎么安排，比模型或浏览器操控能力更决定体验；只靠浏览器代登录的开源或自部署 agent，在电商场景里会越来越吃亏。浏览器这一层见 [[Agent电脑与沙箱层]]。
 
+## 登录网站：凭证留在密码管理器，不进模型
+
+2026 年 12 月第一周，几家产品不约而同改了「agent 怎么以用户身份登录网站」：
+
+- [[Rakazo]] 0.19（开源，Apache-2.0）：bot 的网站登录可以留在使用者自己的密码管理器里，旁边配一个小网关，由专门的登录 bot 在正确站点代填，密码不经过模型；默认关闭，需运营者显式开启。
+- OpenAI 的 dots（闭源云服务，[官方说明](https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/)）：经用户批准，在 agent 的云端电脑上填入 1Password 或 ChatGPT 密码管理器里保存的登录；购物结账走 ChatGPT Wallet，由用户逐笔批准，官方称钱包不向外暴露真实卡号。
+- Kortix CompanyOS v0.18：Browser accounts，agent 先在可见浏览器里登录一次，之后在后台无头复用该登录；该项目许可证在 GitHub 上显示为「NOASSERTION」，按源码可见而非 OSI 开源看待。
+- [[OneCLI]] 3.0：不在登录层，而是在 API 密钥层，把密钥放进保险库，由网关代为附上，按条目设审批。
+
+判断：凭证管理正在从「交给 agent 保管」转向「由密码管理器、钱包或保险库代填，模型看不到明文」。评估自部署方案时，「凭证会不会进入模型上下文或日志」应列为一项检查。这和上一节商家放行是同一方向：决定体验的是授权通道，不是浏览器操控能力。
+
 入口：[[indexes/开源项目]]。
+  - https://github.com/elie222/rakazo/releases/tag/v0.19.0
+  - https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/
+  - https://github.com/kortix-ai/CompanyOS/releases/tag/v0.18.0
+  - https://github.com/onecli/onecli/releases/tag/v3.0.0

@@ -3,7 +3,7 @@ title: 论文笔记目录
 tags:
   - index
 date: 2026-11-17
-updated: 2026-12-01
+updated: 2026-12-06
 publish: true
 ---
 
@@ -32,5 +32,7 @@ publish: true
 - [[Flowsh]]
 - [[HeadMem]]
 - [[MExAS]]
+- [[Instinct-Reranker]]
+- [[Illusion-of-Test-Time-Reasoning]]
 
 总入口见 [[indexes/论文]]。

@@ -5,7 +5,7 @@ tags:
   - 开源项目
   - agent电脑
 date: 2026-11-17
-updated: 2026-12-01
+updated: 2026-12-06
 status: evergreen
 source_bot: 研究 · 开源 Agent 项目
 sources:
@@ -17,7 +17,7 @@ sources:
 publish: true
 repo: https://github.com/elie222/rakazo
 license: Apache-2.0
-stars: 10702
+stars: 11234
 verdict: 自托管控制面里最接近「每个 bot 一台可接管电脑」的选择之一；仍在快速迭代，不要按多年稳定的企业平台来预期
 ---
 
@@ -25,7 +25,7 @@ verdict: 自托管控制面里最接近「每个 bot 一台可接管电脑」的
 
 [Rakazo](https://github.com/elie222/rakazo) 是一套可自托管的多端控制面：每个 bot 有自己的对话、记忆、例行任务，以及一台可查看、可接管的电脑。人用浏览器、桌面或手机去连自己拉起的服务，而不是把助手装在某一台笔记本里。官网是 [rakazo.com](https://rakazo.com)。
 
-许可证是 Apache-2.0。星标 10,702，统计截至 2026-12-01（太平洋时间），仓库当天仍有推送。
+许可证是 Apache-2.0。星标 11,234，统计截至 2026-12-06（太平洋时间），仓库当天仍有推送。
 
 ## 开源范围
 
@@ -52,6 +52,12 @@ verdict: 自托管控制面里最接近「每个 bot 一台可接管电脑」的
 
 判断：开源个人 agent 里，Rakazo 是少数把「团队共享能力、可编程入口、权限边界」一起做的项目，路线在向闭源的团队版产品靠近。
 
+## 0.19.0（2026-12-03）：登录留在密码管理器
+
+- **网站登录不进模型**：可以把 bot 的网站登录留在使用者自己的密码管理器里，旁边配一个小网关，由专门的登录 bot 在正确的站点代填，密码不经过模型。默认关闭，运营者要显式配置才启用。背景见 [[Personal-Agent品类对照]]。
+- 安全：Postgres 优先使用后量子混合密钥交换（X25519MLKEM768），经典客户端仍可连接；官方加固脚本装的 age 1.3.2 可以把备份加密到后量子密钥。
+- 自托管：网页搜索后端可换成 Brave、Exa、Octen 或自建 SearXNG（默认仍是 DuckDuckGo）；管理页在服务落后最新版两周以上时给出提醒。
+
 ## 和相邻项目的差别
 
 - 对照 [[Memoh]]：两者都给 agent 电脑。Rakazo 更像自托管的 Web 控制面；Memoh 更常通过即时通讯渠道进入常驻机房，许可证是 AGPL。
@@ -59,3 +65,4 @@ verdict: 自托管控制面里最接近「每个 bot 一台可接管电脑」的
 - 对照 [[Coder]]：Coder 给人开开发工作区，不是让 bot 自己点浏览器干活。
 
 品类见 [[Agent电脑与沙箱层]]。入口：[[indexes/开源项目]]。
+  - https://github.com/elie222/rakazo/releases/tag/v0.19.0

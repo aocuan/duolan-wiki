@@ -3,7 +3,7 @@ title: 概念笔记
 tags:
   - index
 date: 2026-11-17
-updated: 2026-12-05
+updated: 2026-12-06
 publish: true
 ---
 
@@ -28,5 +28,7 @@ publish: true
 - [[Prompt缓存TTL]]
 - [[双时态]]
 - [[源同步与用户编辑合并]]
+- [[动作日志与编辑历史]]
+- [[事件日志即记忆]]
 
 主题入口见 [[indexes/概念]]。

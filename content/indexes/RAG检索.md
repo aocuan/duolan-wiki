@@ -3,7 +3,7 @@ title: 索引 · RAG 与检索
 tags:
   - index
 date: 2026-11-17
-updated: 2026-12-01
+updated: 2026-12-06
 publish: true
 ---
 
@@ -12,6 +12,7 @@ publish: true
 ## 概念与综述
 
 - [[决策模型检索]]
+- [[事件日志即记忆]]
 - [[RAG与检索手段]]
 - [[Agentic搜索]]
 
@@ -27,6 +28,8 @@ publish: true
 - [[Decision-Models-as-Rerankers]]
 - [[HeadMem]]
 - [[MExAS]]
+- [[Instinct-Reranker]]
+- [[Illusion-of-Test-Time-Reasoning]]
 
 ## 相邻
 
@@ -36,8 +39,11 @@ publish: true
 - [[PageIndex]]
 - [[EmbeddingNandi]]
 - [[Clipstral]]
+- [[OpenEmbed]]
+- [[Nemotron-3.5-Retriever]]
+- [[DR-Tulu2]]
 - [[文档解析工具对照]]
 - [[Agent知识库项目地图]]
 - [[Harness]]
 
-按期补充写在 [[notes/趋势/index|趋势]]，例如 [[2026-W46-RAG]]、[[2026-W47-RAG]]、[[2026-W48-RAG]]。回到 [[indexes/index|索引]]。
+按期补充写在 [[notes/趋势/index|趋势]]，例如 [[2026-W46-RAG]]、[[2026-W47-RAG]]、[[2026-W48-RAG]]、[[2026-W49-RAG]]。回到 [[indexes/index|索引]]。
