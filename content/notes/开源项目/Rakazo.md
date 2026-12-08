@@ -14,6 +14,7 @@ sources:
   - https://github.com/elie222/rakazo/pull/7107
   - https://github.com/elie222/rakazo/pull/7189
   - https://github.com/elie222/rakazo/blob/main/CHANGELOG.md
+  - https://github.com/elie222/rakazo/releases/tag/v0.19.0
 publish: true
 repo: https://github.com/elie222/rakazo
 license: Apache-2.0
@@ -65,4 +66,3 @@ verdict: 自托管控制面里最接近「每个 bot 一台可接管电脑」的
 - 对照 [[Coder]]：Coder 给人开开发工作区，不是让 bot 自己点浏览器干活。
 
 品类见 [[Agent电脑与沙箱层]]。入口：[[indexes/开源项目]]。
-  - https://github.com/elie222/rakazo/releases/tag/v0.19.0

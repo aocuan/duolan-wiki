@@ -12,6 +12,7 @@ source_bot: 侦察 · 热门论坛情报
 sources:
   - https://www.requesty.ai/blog/claude-5-minute-prompt-cache
   - https://news.ycombinator.com/item?id=50717029
+  - https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/
 publish: true
 ---
 
@@ -45,4 +46,3 @@ LLM 网关服务商 Requesty 统计了 2026-10-24 到 11-22 的编码 agent 流�
 这是「规则和权限随阶段变化的长程 agent」的一个接口层答案，和上面的缓存成本是一件事：改动放在前缀之后，才不会重付整段前缀。仍是预览，接口可能变。
 
 入口：[[indexes/概念]]、[[indexes/Agent工程]]。
-  - https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/

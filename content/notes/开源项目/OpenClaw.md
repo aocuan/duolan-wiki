@@ -5,16 +5,20 @@ tags:
   - 开源项目
   - 个人网关
 date: 2026-11-17
-updated: 2026-12-06
+updated: 2026-12-07
 status: evergreen
 source_bot: 研究 · OpenClaw 生态
 sources:
   - https://github.com/openclaw/openclaw
   - https://openclaw.ai
+  - https://github.com/openclaw/openclaw/releases/tag/v2026.12.6-beta.1
+  - https://raw.githubusercontent.com/openclaw/openclaw/main/CHANGELOG/2026.12.1.md
+  - https://openclaw.ai/blog/tencent-openclaw-foundation-partnership
+  - https://github.com/openclaw/openclaw/pull/213437
 publish: true
 repo: https://github.com/openclaw/openclaw
 license: MIT
-stars: 395747
+stars: 395824
 verdict: 本地自托管个人助手网关的标杆；不要把它当成团队云或 agent 电脑来选
 ---
 
@@ -22,7 +26,7 @@ verdict: 本地自托管个人助手网关的标杆；不要把它当成团队�
 
 [OpenClaw](https://github.com/openclaw/openclaw) 是本地优先的开源个人 AI 助手。自己运行 Gateway，把它接到已经在用的聊天渠道，并连接浏览器、文件和工具；模型可以换成不同的云模型或本地模型。官网是 [openclaw.ai](https://openclaw.ai)。
 
-许可证是 MIT。星标 395,747，统计截至 2026-12-06（太平洋时间），仓库当天仍有推送。这个星标量说明它是当前开源个人助手里的事实底座之一，但不等于「什么场景都该用它」。
+许可证是 MIT。星标 395,824，统计截至 2026-12-07（太平洋时间），仓库当天仍有推送。这个星标量说明它是当前开源个人助手里的事实底座之一，但不等于「什么场景都该用它」。
 
 ## 开源范围
 
@@ -34,6 +38,7 @@ verdict: 本地自托管个人助手网关的标杆；不要把它当成团队�
 - **v2026.12.4**：共享聊天重启恢复时，如果没有记录原请求者，且已有别人加入，中断的工作不再沿用会话所有者的权限；agent 可以在配对设备或云端 worker 上按指定分支、标签或提交起仓库任务；定时任务按调用者权限运行，只读对话里排的自动化保持只读。
 - **v2026.12.6-beta.1**（预发布）：可以邀请他人进入单个 session，分只读、可建议、可发送三档，受角色上限约束，在控制台或 iPhone 上管理。多人共用同一个 agent 会话开始进入主流开源实现，见 [[AI-Native组织对照]]。
 - **2026-12-06**：腾讯在深圳 ClawCon 宣布加入 OpenClaw 基金会的捐赠方，官方称其有全职维护者，且上传到 ClawHub 的 skill 和插件会经腾讯的 AI-Infra-Guard 接入 ClawScan 扫描。仓库仍是 MIT。
+- **2026-12-06，压缩（compaction）重写合入 main**（[PR #213437](https://github.com/openclaw/openclaw/pull/213437)，截至 2026-12-07 的 v2026.12.4 发布说明里还没有这一项）。PR 列出的旧问题：摘要写完后被截到 16,000 字符，而截掉的恰好是最新的决定和待办；约一半内容是代码贴进去的遥测、ID 片段和重复的用户消息；每次压缩都是对上一次摘要再摘要，按维护者回放真实会话，第一窗口里的事实经过三次压缩后只有约 17% 还答得出；另有多条互相竞争的压缩路径。新做法：统一成固定九节的结构化检查点，保留当前目标、待办、决定、约束和精确标识符；被压缩部分里用户自己的消息原文保留；检查点末尾告诉 agent 去会话历史里查漏掉的细节；摘要写完不再截断，超预算就重生成一次，保不住时标记质量降级。代价是每次压缩约多 15 秒。启示：长期在线的 agent 里，压缩是记忆系统的隐性一环，「摘要的摘要」会让损失越滚越大，见 [[长时间运行Agent的可靠性]]。
 
 ## 和相邻项目的差别
 
@@ -42,6 +47,3 @@ verdict: 本地自托管个人助手网关的标杆；不要把它当成团队�
 - 对照 [[Buzz]]：Buzz 是人和 agent 同处的团队房间；OpenClaw 可以被接进这类房间，但本身不是房间产品。
 
 实践和版本追踪适合另外写成趋势稿，不必全部堆在项目卡里。品类背景见 [[Personal-Agent品类对照]]。入口：[[indexes/开源项目]]。
-  - https://github.com/openclaw/openclaw/releases/tag/v2026.12.6-beta.1
-  - https://raw.githubusercontent.com/openclaw/openclaw/main/CHANGELOG/2026.12.1.md
-  - https://openclaw.ai/blog/tencent-openclaw-foundation-partnership

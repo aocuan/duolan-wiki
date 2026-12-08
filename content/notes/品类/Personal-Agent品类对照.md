@@ -5,7 +5,7 @@ tags:
   - 开源项目
   - 综述
 date: 2026-11-17
-updated: 2026-12-06
+updated: 2026-12-07
 status: evergreen
 source_bot: 研究 · 开源 Agent 项目
 sources:
@@ -15,6 +15,12 @@ sources:
   - https://github.com/block/buzz
   - https://finance.yahoo.com/technology/ai/articles/metas-ai-agent-muse-hit-194500856.html
   - https://www.emarketer.com/content/agentic-volume-jumped-36--on-black-friday--fraud-liability-still-unresolved
+  - https://github.com/elie222/rakazo/releases/tag/v0.19.0
+  - https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/
+  - https://github.com/kortix-ai/CompanyOS/releases/tag/v0.18.0
+  - https://github.com/onecli/onecli/releases/tag/v3.0.0
+  - https://thenextweb.com/news/interoperable-context-letter-ai-agent-memories-private
+  - https://arxiv.org/abs/2612.07857
 publish: true
 ---
 
@@ -75,8 +81,12 @@ publish: true
 
 判断：凭证管理正在从「交给 agent 保管」转向「由密码管理器、钱包或保险库代填，模型看不到明文」。评估自部署方案时，「凭证会不会进入模型上下文或日志」应列为一项检查。这和上一节商家放行是同一方向：决定体验的是授权通道，不是浏览器操控能力。
 
+## 可迁移的上下文：文档和 skill 能带走，记忆不一定
+
+2026-12-07，OpenAI、微软、英伟达和 Notion 发布「interoperable context」联合信（[TNW 报道](https://thenextweb.com/news/interoperable-context-letter-ai-agent-memories-private)），承诺使用并扩展 MCP、[[AGENTS-md|AGENTS.md]]、Agent Skills、Agent Plugins 等标准，让知识库、可复用的 skill 和指令、agent 之间交接的文件能在不同 agent 之间迁移，没有标准的地方一起制定。但信里写明，对话历史、记忆、个性化和其他内部状态可以留在各家 agent 内部。MCP 的发起方 Anthropic 不在这四家里。
+
+判断：用户换 agent 能带走文档和 skill，不一定能带走 agent 学到的关于自己的东西，锁定点正从「工具接入」转向「记忆与个人上下文」。对开源和自部署方案，记忆可导出、格式开放会成为更明确的差异点。
+
+记忆本身也有权限问题：[[Learned-Behavior-Ambient-Authority]] 显示，自进化 agent 学到的经验如果不按授权上下文限定，会把数据泄露给不该看的人，修法是在检索层按来源标签过滤。共享给多人或多个场景的 agent，记忆要先分区再谈迁移。
+
 入口：[[indexes/开源项目]]。
-  - https://github.com/elie222/rakazo/releases/tag/v0.19.0
-  - https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/
-  - https://github.com/kortix-ai/CompanyOS/releases/tag/v0.18.0
-  - https://github.com/onecli/onecli/releases/tag/v3.0.0

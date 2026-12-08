@@ -3,7 +3,7 @@ title: 索引 · RAG 与检索
 tags:
   - index
 date: 2026-11-17
-updated: 2026-12-06
+updated: 2026-12-07
 publish: true
 ---
 
@@ -38,6 +38,7 @@ publish: true
 - [[LightRAG]]
 - [[PageIndex]]
 - [[EmbeddingNandi]]
+- [[Shimmer]]
 - [[Clipstral]]
 - [[OpenEmbed]]
 - [[Nemotron-3.5-Retriever]]

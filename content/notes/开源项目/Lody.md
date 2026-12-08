@@ -12,6 +12,9 @@ sources:
   - https://github.com/LodyAI/Lody
   - https://lody.ai
   - https://github.com/LodyAI/Lody/releases
+  - https://github.com/LodyAI/Lody/releases/tag/lody-cli-v0.119.0
+  - https://github.com/LodyAI/Lody/releases/tag/lody-electron-v0.119.0
+  - https://github.com/LodyAI/Lody/releases/tag/lody-mobile-v0.119.0
 publish: true
 repo: https://github.com/LodyAI/Lody
 license: Apache-2.0
@@ -51,6 +54,3 @@ verdict: 本地调度已有编码 agent 可用；团队和跨设备同步不要�
 - 对照 [[Buzz]]：Buzz 的房间是团队聊天加 agent 入室；Lody 更接近「打开同一个编码会话接着下指令」。
 
 品类背景见 [[Personal-Agent品类对照]]。入口：[[indexes/开源项目]]。
-  - https://github.com/LodyAI/Lody/releases/tag/lody-cli-v0.119.0
-  - https://github.com/LodyAI/Lody/releases/tag/lody-electron-v0.119.0
-  - https://github.com/LodyAI/Lody/releases/tag/lody-mobile-v0.119.0

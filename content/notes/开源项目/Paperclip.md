@@ -11,6 +11,7 @@ source_bot: 监控 · AI Native 组织
 sources:
   - https://github.com/paperclipai/paperclip
   - https://paperclip.ing
+  - https://github.com/paperclipai/paperclip/releases/tag/v2026.1202.0
 publish: true
 repo: https://github.com/paperclipai/paperclip
 license: MIT
@@ -42,4 +43,3 @@ verdict: 开源的工作场所 agent 管理应用，体量很大；把它当组�
 - 对照 [[Agent-Orchestrator]]：都在「计划、监督一队 agent 直到合并变更」，具体界面和许可不同。
 
 品类见 [[AI-Native组织对照]]。入口：[[indexes/开源项目]]。
-  - https://github.com/paperclipai/paperclip/releases/tag/v2026.1202.0

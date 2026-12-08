@@ -6,7 +6,7 @@ tags:
   - 前端
   - 综述
 date: 2026-11-17
-updated: 2026-12-06
+updated: 2026-12-07
 status: evergreen
 source_bot: 研究 · 前端设计 Skills
 sources:
@@ -26,6 +26,12 @@ sources:
   - https://x.com/skirano/status/2128907172826288167
   - https://x.com/LexnLin/status/2128966234956001428
   - https://x.com/k_grajeda/status/2128964582290903113
+  - https://github.com/pbakaus/impeccable/pull/1882
+  - https://github.com/pbakaus/impeccable/pull/1886
+  - https://github.com/pbakaus/impeccable/pull/1880
+  - https://github.com/oil-oil/oil-ui/releases/tag/v0.35.0
+  - https://github.com/oil-oil/oil-ui/releases/tag/v0.35.1
+  - https://github.com/oil-oil/oil-ui/releases/tag/v0.35.2
 publish: true
 ---
 
@@ -93,6 +99,16 @@ publish: true
 2. 「胜过前沿模型」目前只有自测数据，要等独立评测。
 3. 品味会漂移：用过去的好看样本训练出来的模型，一旦流行，本身就会变成新的统一面孔，和这类 skill 要对付的「千篇一律」是同一个问题。
 
+## 反 slop 从提示词下沉到检查脚本：oil-ui v0.35
+
+[oil-ui](https://github.com/oil-oil/oil-ui) 是中文作者维护的 UI 设计 skill（MIT，星标 4,422，截至 2026-12-07，太平洋时间），面向 Claude Code、Codex 等编码 agent。2026-12-06 到 12-07 的 v0.35.0–v0.35.2 有三处方法变化：
+
+1. **用块不用框**：视觉层次按「留白 > 明度色块 > 极少结构线」排序，减少描边和嵌套框，明确反对浅灰画布上铺满白卡片的「卡片墙」。
+2. **规范变成截图脚本里的程序化检查**：`shoot.mjs` 新增零误报的 AI 味儿与字重层级检查；v0.35.2 又加了 `filledCardWall`（拦灰底无框白卡墙），并收紧状态胶囊的告警色豁免（琥珀、黄色不再豁免，重复的饱和红胶囊设上限）。
+3. **配图与界面气质互补**：优先纪实摄影、有画种性格的插画、工程剖面图解，避开塑料感 3D 玻璃球、悬浮亚克力块这类生成图套路。
+
+判断：反 slop 正在从「提示词里的禁令清单」转向「能跑、能拦的视觉检查」，卡片墙、状态胶囊滥用这类模式已经被写成具体检测规则。这和上面「能变成检查项的就写成检查项」是同一条路。
+
 ## 使用上的硬约束
 
 - 先有设计上下文，再改界面。项目里如果已经有设计说明，不要悄悄覆盖。
@@ -101,6 +117,3 @@ publish: true
 - 星标高的设计 skill 更新很快，安装来源只认官方仓库，不要下来路不明的压缩包。这条和 [[薄技能与重框架]] 里的安全提醒是同一类问题。
 
 11 月月榜里这类设计技能的热度，见 [[2026-11-GitHub扫榜]]。相关概念见 [[Skills]]。入口：[[indexes/Skills]]。
-  - https://github.com/pbakaus/impeccable/pull/1882
-  - https://github.com/pbakaus/impeccable/pull/1886
-  - https://github.com/pbakaus/impeccable/pull/1880

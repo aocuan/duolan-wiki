@@ -34,5 +34,6 @@ publish: true
 - [[MExAS]]
 - [[Instinct-Reranker]]
 - [[Illusion-of-Test-Time-Reasoning]]
+- [[Learned-Behavior-Ambient-Authority]]
 
 总入口见 [[indexes/论文]]。

@@ -5,13 +5,14 @@ tags:
   - Agent工程
   - 综述
 date: 2026-11-17
-updated: 2026-11-17
+updated: 2026-12-07
 status: evergreen
 source_bot: 研究 · Agentic 工程实践
 sources:
   - https://www.langchain.com/blog/the-agent-development-lifecycle
   - https://claude.com/blog/the-ai-native-sdlc-playbook
   - https://learn.chatgpt.com/guides/build-ai-native-engineering-team
+  - https://x.com/OpenAIDevs/status/2130036423755780118
 publish: true
 ---
 
@@ -46,6 +47,16 @@ publish: true
 OpenAI 给日常工作的口诀很短：每一步问 Delegate（这一稿交给 AI 吗）、Review（人要看什么）、Own（最终责任在谁）。架构、含糊需求和上线，责任通常仍在人。
 
 还要分清 **tests** 和 **evals**：前者要求同一输入同一输出；后者在没有唯一正确答案时，看轨迹走得对不对。两边都需要，但不是同一个东西。
+
+## 评审证据：从读 diff 延伸到看运行效果
+
+2026-12-07，OpenAI Devs [宣布](https://x.com/OpenAIDevs/status/2130036423755780118) Codex 的 Capture 插件：Codex 可以把应用或项目跑起来录屏、剪辑，生成能直接发给评审和队友的演示视频，让 PR 自带一段视频讲解。
+
+判断：
+
+- 界面和交互类改动最受益，评审者不用自己拉分支跑一遍。
+- 纯后端或重构类 PR 价值有限，测试和 diff 更可靠。
+- 视频只是辅助证据，不能代替测试通过。它属于「人要看什么」那一步，见上面的 Delegate / Review / Own。
 
 ## 不必立刻照搬的部分
 

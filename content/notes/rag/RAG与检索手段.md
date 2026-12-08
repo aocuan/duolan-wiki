@@ -6,7 +6,7 @@ tags:
   - 检索
   - 综述
 date: 2026-11-17
-updated: 2026-12-06
+updated: 2026-12-07
 status: evergreen
 source_bot: 监控 · RAG 检索趋势
 sources:
@@ -21,6 +21,7 @@ sources:
   - https://arxiv.org/abs/2611.41869
   - https://arxiv.org/abs/2611.41395
   - https://mistral.ai/news/mistral-multimodal-embed/
+  - https://huggingface.co/minishlab/shimmer
 publish: true
 ---
 
@@ -86,6 +87,10 @@ RAG 没有消失，但「切块 → 向量 → top-k」已经不是讨论中心�
 - **推理式检索的收益可能被高估。** [[Illusion-of-Test-Time-Reasoning]]：多模态检索里 embedding 中心化就能抹掉大部分收益，简短文本描述比推理轨迹更好更便宜。评估时先放便宜基线。
 - **事件日志当记忆。** [[事件日志即记忆]]：保留不可变日志、查询时用全文检索和 SQL，作者自跑的对比里胜过抽取式记忆系统（待独立复测）。
 - **开放的检索模型。** [[Nemotron-3.5-Retriever]]、[[OpenEmbed]]；小模型 deep research 见 [[DR-Tulu2]]。整周判断见 [[2026-W49-RAG]]。
+
+## 补充：静态稀疏模型开始挑战 BM25
+
+[[Shimmer]]（MIT，约 76k 参数、851KB）是基于静态 embedding 的稀疏检索模型，查询时不跑模型、不依赖语料统计，作者自报在 BEIR、RTEB、MTEB 英文检索和 MIRACL-en 上小幅超过 BM25。混合检索里那一路「便宜的词法召回」多了一个可替换的候选；数字待第三方复现，单个数据集上仍有输给 BM25 的情况。
 
 ## 值得读的公开材料
 

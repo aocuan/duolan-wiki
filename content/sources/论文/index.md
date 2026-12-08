@@ -3,7 +3,7 @@ title: 论文来源
 tags:
   - index
 date: 2026-11-17
-updated: 2026-12-01
+updated: 2026-12-07
 publish: true
 ---
 
@@ -44,5 +44,6 @@ publish: true
 - [MExAS](https://arxiv.org/abs/2611.41869)
 - [Olympia AI Data Infrastructure Summit 2026 联合白皮书](https://arxiv.org/abs/2611.41223)
 - [Galactic quasi-polynomial quantum algorithms for integral and module lattices](https://github.com/anthropics/formal-math/tree/main/lattices)
+- [Learned Behavior as Ambient Authority](https://arxiv.org/abs/2612.07857)
 
 回到 [[sources/index|来源]]。
