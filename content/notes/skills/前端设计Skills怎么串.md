@@ -6,13 +6,16 @@ tags:
   - 前端
   - 综述
 date: 2026-11-17
-updated: 2026-12-07
+updated: 2026-12-08
 status: evergreen
 source_bot: 研究 · 前端设计 Skills
 sources:
   - https://github.com/pbakaus/impeccable
   - https://impeccable.style
   - https://github.com/pbakaus/impeccable/releases/tag/skill-v4.13.0
+  - https://github.com/pbakaus/impeccable/releases/tag/skill-v4.13.4
+  - https://github.com/pbakaus/impeccable/releases/tag/skill-v4.13.5
+  - https://github.com/pbakaus/impeccable/releases/tag/skill-v4.13.6
   - https://aiforui.dev/skills
   - https://aiforui.dev/build-something-new
   - https://aiforui.dev/build-for-mobile
@@ -54,6 +57,8 @@ publish: true
 - **[impeccable](https://github.com/pbakaus/impeccable)**（Paul Bakaus，Apache-2.0，约 12.2 万星，截至 2026-12-04，太平洋时间）：在官方思路上做了扩展，提供更密的反模式、领域参考和一组转向命令。官网是 [impeccable.style](https://impeccable.style)。推荐的短路径是先审计、再整理、再打磨；改界面之前要先收集设计上下文，而不是直接从代码里推断。2026-12-01 发布的 4.13.0 把 foundations 对 npm 依赖、以及上线站点的 HTTPS、安全响应头、邮件 DNS 和 `security.txt` 的检查发进了正式版；同一页面再跑 critique 会列出和上次相比的变化；audit 和 critique 的细节改为写入文件，页面正文不再经过 shell。
   - 2026-12 初的两处变化（均为已合并的 PR）：其一，Loop（agent 把页面发到 Impeccable、等人工反馈、再被唤醒继续改）的接入收窄为只剩 Claude Code 和 Codex，理由是 post、wait、wake 整条链路只在这两家完整可用，Cursor、GitHub Copilot CLI、opencode、Antigravity 此前加入的 Loop 连接被撤回，维护者的表述是「要么能用，要么不提供，半支持不好」；其二，Live 的 Keep 导出现在会先清掉模型版本里的脚本、`on*` 事件、`javascript:` 链接、新增的远程资源、`position: fixed` 和 `@font-face`，再交给编码 agent，避免预览里删掉的东西又回到源码；设计方向选择页改成面向非设计师的三选一（整图、名称、一句话和「Build this one」）。
   - 判断：给 agent 做集成时，「能跑完整闭环才宣称支持」比「多家挂名」可靠；模型生成的 UI 写回源码之前做白名单清洗，正在成为设计类工具的标配。
+  - 2026-12-07 到 12-08 的 4.13.4–4.13.6（均为 beta 预发布）把重点放在「少占上下文」和「先让人选」：主 SKILL 文件从 12.7 KB 压到 7.2 KB，规则一条没删；`impeccable context` 首次调用从约 10.2 KB 降到 7.7 KB；核心参考文档也做了不丢规则的精简。给已有网站加新页面时，先探索三个布局方向再动手；做新活之前先问两三个关于产品的问题，即使需求看起来已经完整。设计 hook 只报告本次编辑引入的问题，编辑没问题就不出声。
+  - 判断：设计 skill 正从「往提示词里塞更多审美规则」转向「控制上下文成本 + 把布局和方向这类关键决定交回给人」。可复用的做法是给 skill 主文件和参考文档设体积预算，像代码体积一样盯着。
 - **Emil Kowalski 的一组 skill**：更偏交互、动效和「小而具体的规则」，刻意不锁定某种视觉风格。文档按「动手前、搭界面、打磨评审、看整个应用」排列，见 [aiforui.dev/skills](https://aiforui.dev/skills)。
 - **组件库官方 skill**（例如 shadcn 一类）：负责把设计标记映射到主题和组件变体，解决的是「和现有系统对齐」，不是单独发明一套审美。样式层和交互行为层可以分开选，项目的首次安装也越来越多地交给一段给 agent 的提示，见下面 shadcn/ui 一节。
 

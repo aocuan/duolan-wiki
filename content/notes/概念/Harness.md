@@ -5,11 +5,12 @@ tags:
   - 概念
   - Agent工程
 date: 2026-11-17
-updated: 2026-11-17
+updated: 2026-12-08
 status: evergreen
 source_bot: 研究 · Agentic 工程实践
 sources:
   - https://claude.com/blog/the-ai-native-sdlc-playbook
+  - https://github.com/microsoft/FreeHand
   - https://www.langchain.com/blog/the-agent-development-lifecycle
 publish: true
 ---
@@ -35,5 +36,9 @@ Agent 出错，多数时候不是模型笨，而是套件没配好：缺工具�
 - 和「提示词技巧」不同：harness 是可检查的工程配置，不是把一句话写得更花。
 - 和重型流程框架不同：先把上述薄层做好，再考虑要不要上规格驱动的整套仪式。取舍见 [[薄技能与重框架]]。
 - 和「把 agent 当产品来运」也不同。LangChain 谈的 ADLC 主语是面向用户的 agent 应用；这里的 harness 主语是「编码 agent 在一个代码仓库里怎么干活」。对照见 [[AI-native-SDLC]]。
+
+## 越薄越好？
+
+2026-12 微软开源的 [[FreeHand]] 给出一份对照：只给前沿模型一个 bash 工具、约 200 词说明、自管上下文和成本计量器，作者自测在 11 组设置里都胜过各家官方 harness；换成弱模型则官方 harness 更好。可以把 harness 里的预设流程看成按模型强弱配的脚手架，而不是越多越好。另一种方向是把「每一轮用哪个模型」交给外部策略，见 [[逐轮模型路由]]。
 
 相关入口：[[indexes/Agent工程]]。

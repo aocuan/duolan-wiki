@@ -3,7 +3,7 @@ title: 论文笔记目录
 tags:
   - index
 date: 2026-11-17
-updated: 2026-12-06
+updated: 2026-12-08
 publish: true
 ---
 
@@ -35,5 +35,6 @@ publish: true
 - [[Instinct-Reranker]]
 - [[Illusion-of-Test-Time-Reasoning]]
 - [[Learned-Behavior-Ambient-Authority]]
+- [[OntologyBench]]
 
 总入口见 [[indexes/论文]]。

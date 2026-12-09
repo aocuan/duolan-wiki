@@ -6,7 +6,7 @@ tags:
   - 检索
   - 综述
 date: 2026-11-17
-updated: 2026-12-07
+updated: 2026-12-08
 status: evergreen
 source_bot: 监控 · RAG 检索趋势
 sources:
@@ -22,6 +22,8 @@ sources:
   - https://arxiv.org/abs/2611.41395
   - https://mistral.ai/news/mistral-multimodal-embed/
   - https://huggingface.co/minishlab/shimmer
+  - https://github.com/weaviate/weaviate/releases/tag/v1.40.0
+  - https://github.com/tusKANNy/tuskanny
 publish: true
 ---
 
@@ -91,6 +93,11 @@ RAG 没有消失，但「切块 → 向量 → top-k」已经不是讨论中心�
 ## 补充：静态稀疏模型开始挑战 BM25
 
 [[Shimmer]]（MIT，约 76k 参数、851KB）是基于静态 embedding 的稀疏检索模型，查询时不跑模型、不依赖语料统计，作者自报在 BEIR、RTEB、MTEB 英文检索和 MIRACL-en 上小幅超过 BM25。混合检索里那一路「便宜的词法召回」多了一个可替换的候选；数字待第三方复现，单个数据集上仍有输给 BM25 的情况。
+
+## 补充：多向量检索进入主流向量库和嵌入式库
+
+- Weaviate 1.40（[发布说明](https://github.com/weaviate/weaviate/releases/tag/v1.40.0)，2026-10-07）里，磁盘向量索引 HFresh 加入了 MUVERA 支持（把多向量压成定长向量做召回，再精排），并加入 4-bit 旋转量化（RQ4）和 Search REST API。说明后期交互的多向量检索正在从「效果好但太贵」变成主流向量库的标准能力，关键手段是 MUVERA 这类定长编码加磁盘索引。
+- [[tuskanny]]（MIT，2026-12 刚发布）把稠密、学习型稀疏、多向量三种 Rust 检索库包成一个 Python 包，支持「一种表示召回、另一种表示重打分」的两阶段组合，适合做实验或自己拼管线。
 
 ## 值得读的公开材料
 

@@ -3,7 +3,7 @@ title: 概念笔记
 tags:
   - index
 date: 2026-11-17
-updated: 2026-12-06
+updated: 2026-12-08
 publish: true
 ---
 
@@ -31,5 +31,6 @@ publish: true
 - [[动作日志与编辑历史]]
 - [[事件日志即记忆]]
 - [[动作回写与副作用]]
+- [[逐轮模型路由]]
 
 主题入口见 [[indexes/概念]]。

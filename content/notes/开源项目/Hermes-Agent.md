@@ -7,26 +7,40 @@ tags:
   - 开源项目
   - 个人网关
 date: 2026-11-17
-updated: 2026-11-17
+updated: 2026-12-08
 status: evergreen
 source_bot: 监控 · Personal Agent
 sources:
   - https://github.com/NousResearch/hermes-agent
   - https://hermes-agent.nousresearch.com
+  - https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.0
 publish: true
 repo: https://github.com/NousResearch/hermes-agent
-license: MIT
-stars: 264044
+license: MIT（LICENSE 追加第三方凭证说明，GitHub 识别为 NOASSERTION）
+stars: 269409
 verdict: 开源个人助手里的另一块事实底座，可完全自部署；官方托管层是另外的产品，不要默认等于开源云
 ---
 
 # Hermes Agent
 
-[Hermes Agent](https://github.com/NousResearch/hermes-agent) 是 Nous Research 的开源个人助手。官网是 [hermes-agent.nousresearch.com](https://hermes-agent.nousresearch.com)。许可证是 MIT。星标 264,044，统计截至 2026-11-17（太平洋时间），仓库当天仍有推送。
+[Hermes Agent](https://github.com/NousResearch/hermes-agent) 是 Nous Research 的开源个人助手。官网是 [hermes-agent.nousresearch.com](https://hermes-agent.nousresearch.com)。许可证正文是 MIT。星标 269,409，统计截至 2026-12-08（太平洋时间），仓库当天仍有推送。
 
 ## 开源范围
 
 主仓库按可自部署的助手来开源。官方另有付费托管（Hermes Cloud 一类）：每个 agent 一个容器、按天计费，模型费用另算。助手本身仍可完全自托管；托管层不要默认看成已经开源。
+
+## 1.0 版（2026-12-08）
+
+2026-12-08 发布 [v1.0.0](https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.0)，结束 beta，定位从「本机 CLI」转向「可以一直开着的 agent」：
+
+- **本地与云端一体**：重新设计的 Desktop 和 Webapp 默认启用；登录后，账号下的 Hermes Cloud 机器自动出现在机器列表里；整个 agent 可以导出成一个文件，或两步迁移到云端 agent。
+- **远端 agent 操作本机，需要许可**：跑在云端、SSH 主机或远程地址上的 agent，可以在打开 Desktop 的那台电脑上执行命令、读写文件和操作屏幕。默认关闭，开启时可选每次询问或始终允许，危险命令审批仍然生效。
+- **常驻能力**：登录即启动、加消息渠道不用重启、等手头任务做完再重启、子 agent 崩溃后续跑；prompt 缓存只在划算时保温（人工对话默认 1 小时，子 agent 和定时任务 5 分钟）。
+- **跨机器群聊**：群聊可以拉其他机器上的 bot，并且能在对话中途调整成员。
+- **无人值守的安全默认值**：agent 自己发起的回合（定时任务、唤醒、后台任务）一律不能合并、发版或推送到 `main`，默认开启。
+- **许可证说明**：LICENSE 在 MIT 正文后追加了「第三方凭证与 fork 说明」：fork 和再分发必须自备 Google Cloud OAuth client，不能沿用 Nous Research 的；GitHub 因此把许可证识别为 NOASSERTION。二次开发时注意凭证不能照搬。
+
+判断：开源部分仍可完全自部署，云端机器是官方托管服务，发布说明没有说云端部分开源。和 [[OpenClaw]] 相比，Hermes 更强调本地、SSH、云端一体的机器管理和跨机器群聊；「无人值守回合不能推 main」这条默认值，可作为常驻 agent 的通用护栏，见 [[长时间运行Agent的可靠性]]。
 
 ## 和相邻项目的差别
 
