@@ -6,7 +6,7 @@ tags:
   - 前端
   - 综述
 date: 2026-11-17
-updated: 2026-12-08
+updated: 2026-12-09
 status: evergreen
 source_bot: 研究 · 前端设计 Skills
 sources:
@@ -35,6 +35,8 @@ sources:
   - https://github.com/oil-oil/oil-ui/releases/tag/v0.35.0
   - https://github.com/oil-oil/oil-ui/releases/tag/v0.35.1
   - https://github.com/oil-oil/oil-ui/releases/tag/v0.35.2
+  - https://github.com/pbakaus/impeccable/pull/1933
+  - https://github.com/emilkowalski/skills/pull/62
 publish: true
 ---
 
@@ -54,10 +56,11 @@ publish: true
 ## 常见来源怎么分工
 
 - **Anthropic 官方 `frontend-design`**：单个 skill，原则短、范围泛，适合作为最小起点。
-- **[impeccable](https://github.com/pbakaus/impeccable)**（Paul Bakaus，Apache-2.0，约 12.2 万星，截至 2026-12-04，太平洋时间）：在官方思路上做了扩展，提供更密的反模式、领域参考和一组转向命令。官网是 [impeccable.style](https://impeccable.style)。推荐的短路径是先审计、再整理、再打磨；改界面之前要先收集设计上下文，而不是直接从代码里推断。2026-12-01 发布的 4.13.0 把 foundations 对 npm 依赖、以及上线站点的 HTTPS、安全响应头、邮件 DNS 和 `security.txt` 的检查发进了正式版；同一页面再跑 critique 会列出和上次相比的变化；audit 和 critique 的细节改为写入文件，页面正文不再经过 shell。
+- **[impeccable](https://github.com/pbakaus/impeccable)**（Paul Bakaus，Apache-2.0，约 12.5 万星，截至 2026-12-09，太平洋时间）：在官方思路上做了扩展，提供更密的反模式、领域参考和一组转向命令。官网是 [impeccable.style](https://impeccable.style)。推荐的短路径是先审计、再整理、再打磨；改界面之前要先收集设计上下文，而不是直接从代码里推断。2026-12-01 发布的 4.13.0 把 foundations 对 npm 依赖、以及上线站点的 HTTPS、安全响应头、邮件 DNS 和 `security.txt` 的检查发进了正式版；同一页面再跑 critique 会列出和上次相比的变化；audit 和 critique 的细节改为写入文件，页面正文不再经过 shell。
   - 2026-12 初的两处变化（均为已合并的 PR）：其一，Loop（agent 把页面发到 Impeccable、等人工反馈、再被唤醒继续改）的接入收窄为只剩 Claude Code 和 Codex，理由是 post、wait、wake 整条链路只在这两家完整可用，Cursor、GitHub Copilot CLI、opencode、Antigravity 此前加入的 Loop 连接被撤回，维护者的表述是「要么能用，要么不提供，半支持不好」；其二，Live 的 Keep 导出现在会先清掉模型版本里的脚本、`on*` 事件、`javascript:` 链接、新增的远程资源、`position: fixed` 和 `@font-face`，再交给编码 agent，避免预览里删掉的东西又回到源码；设计方向选择页改成面向非设计师的三选一（整图、名称、一句话和「Build this one」）。
   - 判断：给 agent 做集成时，「能跑完整闭环才宣称支持」比「多家挂名」可靠；模型生成的 UI 写回源码之前做白名单清洗，正在成为设计类工具的标配。
   - 2026-12-07 到 12-08 的 4.13.4–4.13.6（均为 beta 预发布）把重点放在「少占上下文」和「先让人选」：主 SKILL 文件从 12.7 KB 压到 7.2 KB，规则一条没删；`impeccable context` 首次调用从约 10.2 KB 降到 7.7 KB；核心参考文档也做了不丢规则的精简。给已有网站加新页面时，先探索三个布局方向再动手；做新活之前先问两三个关于产品的问题，即使需求看起来已经完整。设计 hook 只报告本次编辑引入的问题，编辑没问题就不出声。
+  - 4.13.6 还改了 `context` 怎么把 DESIGN.md 交给 agent（[PR #1933](https://github.com/pbakaus/impeccable/pull/1933)）：摘要里多列一行组件清单和字号，`design-lookup` 能按名字找到 DESIGN.md 里写的组件并给出文件和行号，并明确提示「写新控件前先查」。PR 引用的研究（5 个仓库、300 次样本内运行，Claude Sonnet 5.5）：改之前，给了 DESIGN.md 摘要的 agent 复用已有组件的比例和不给差不多（+3.6pp，不显著），且从不调用查询；改之后复用率提高 9.5–10.2pp（显著），单次会话成本低 14–19%。可复用的判断：只把 DESIGN.md 放进上下文，不等于 agent 会用里面的组件，要点名有哪些组件、并说清什么时候去查。
   - 判断：设计 skill 正从「往提示词里塞更多审美规则」转向「控制上下文成本 + 把布局和方向这类关键决定交回给人」。可复用的做法是给 skill 主文件和参考文档设体积预算，像代码体积一样盯着。
 - **Emil Kowalski 的一组 skill**：更偏交互、动效和「小而具体的规则」，刻意不锁定某种视觉风格。文档按「动手前、搭界面、打磨评审、看整个应用」排列，见 [aiforui.dev/skills](https://aiforui.dev/skills)。
 - **组件库官方 skill**（例如 shadcn 一类）：负责把设计标记映射到主题和组件变体，解决的是「和现有系统对齐」，不是单独发明一套审美。样式层和交互行为层可以分开选，项目的首次安装也越来越多地交给一段给 agent 的提示，见下面 shadcn/ui 一节。
@@ -68,7 +71,7 @@ publish: true
 
 - **[Build Something New](https://aiforui.dev/build-something-new)**（5 步）：`/prototype` 同时做两三种方案（例如 modal 和 popover），由人来挑 → `/animate` 由 skill 判断要不要做动效、怎么做 → `/break-ui` 加一个开发期的「Demo data / Worst case」切换，用极端数据压测 → `/review-animations` 每条意见按 Before、After、Why 写，最后给 Approve 或 Block → `/learn-taste` 把本次会话里人做过的纠正整理成带理由的规则，确认后通常写进 `DESIGN.md`。
 - **[Build for Mobile](https://aiforui.dev/build-for-mobile)**（4 步）：`/pick-ui-library` 先选库，不让 agent 从零手写抽屉 → `/gestures` 写吸附点，以及哪些控件不该触发拖拽 → `/mobile-native` 修输入框放大页面、hover 粘住这类「网页感」 → `/animation-performance` 查动画掉帧。
-- **[Polish Your Product](https://aiforui.dev/polish)**（5 步，2026-12-03 公开）：针对已经在用的界面，按 `/break-ui` → `/fix-layout-shift` → `/mobile-native` → `/review-animations` → `/emil-design-eng` 的顺序打磨，也可以设成每周循环。详见 [[UI打磨工作流]]。
+- **[Polish Your Product](https://aiforui.dev/polish)**（5 步，2026-12-03 公开）：针对已经在用的界面，按 `/break-ui` → `/fix-layout-shift` → `/mobile-native` → `/review-animations` → `/emil-design-eng` 的顺序打磨，也可以设成每周循环。详见 [[UI打磨工作流]]。2026-12-08 又加了检查型的 `/interrupt-ui`，专查动画被中途打断时的跳变和卡死，见 [[可打断动画]]。
 - 配套变化：抽屉和底部弹层的默认推荐从 Vaul 改为 Base UI 的 Drawer，已经在用 Vaul 的项目保留不动；仓库也可以作为 Claude Code 插件安装，skill 以 `/emil:` 为前缀。
 
 这说明前端设计 skill 正在从「一份提示词管审美」变成「分阶段工具链 + 人来挑 + 极端数据压测 + 纠正沉淀」，和上面 impeccable 的思路方向一致。可以直接借用的三步：第一步让 agent 给多个方案由人挑；中间用最坏情况的数据压测；最后把纠正写回 `DESIGN.md`。已有产品要继续打磨时，再加一条：先保证极端数据下布局不坏，再做视觉细节。

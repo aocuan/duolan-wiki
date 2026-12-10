@@ -5,7 +5,7 @@ tags:
   - 开源项目
   - 综述
 date: 2026-11-17
-updated: 2026-12-07
+updated: 2026-12-09
 status: evergreen
 source_bot: 研究 · 开源 Agent 项目
 sources:
@@ -21,6 +21,8 @@ sources:
   - https://github.com/onecli/onecli/releases/tag/v3.0.0
   - https://thenextweb.com/news/interoperable-context-letter-ai-agent-memories-private
   - https://arxiv.org/abs/2612.07857
+  - https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace
+  - https://docs.openclaw.ai/releases/2026.12.6
 publish: true
 ---
 
@@ -88,5 +90,14 @@ publish: true
 判断：用户换 agent 能带走文档和 skill，不一定能带走 agent 学到的关于自己的东西，锁定点正从「工具接入」转向「记忆与个人上下文」。对开源和自部署方案，记忆可导出、格式开放会成为更明确的差异点。
 
 记忆本身也有权限问题：[[Learned-Behavior-Ambient-Authority]] 显示，自进化 agent 学到的经验如果不按授权上下文限定，会把数据泄露给不该看的人，修法是在检索层按来源标签过滤。共享给多人或多个场景的 agent，记忆要先分区再谈迁移。
+
+## 按身份分层：个人 agent 用本人身份，团队 agent 拿独立账号
+
+2026-12-09 Google 在 Workspace 里推出 Gemini agent 和 minis（[官方博客](https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace)），明确采用「双 agent 模型」：
+
+- **个人 agent 和个人 mini** 用你本人的 Workspace 身份，有持久记忆，只能用你授权的工具和文件，对外发东西必须先经你批准。
+- **团队 mini** 是「同事型」agent，有自己的已验证账号、专用子域邮箱、Drive、日历和云电脑；新建时对你的私有数据零权限，像新同事入职一样逐个分享文件夹、转发邮件、拉进群。企业版里创建团队 mini 默认关闭，由管理员按组开启。
+
+判断：继 dots 给 agent 专属邮箱之后，「给 agent 独立身份 + 默认零权限 + 外发审批」正在成为大厂标配，权限边界从「提示词里约束」变成「账号体系里约束」。开源侧多数仍让 agent 借用主人身份，这是值得跟的差距。另一条防线在记忆层：[[OpenClaw]] 2026.12.6 给来自网络等不可信来源之后的长期记忆写入打标记，人工改过才重新进入上下文。
 
 入口：[[indexes/开源项目]]。

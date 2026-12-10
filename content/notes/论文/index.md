@@ -3,7 +3,7 @@ title: 论文笔记目录
 tags:
   - index
 date: 2026-11-17
-updated: 2026-12-08
+updated: 2026-12-09
 publish: true
 ---
 
@@ -36,5 +36,6 @@ publish: true
 - [[Illusion-of-Test-Time-Reasoning]]
 - [[Learned-Behavior-Ambient-Authority]]
 - [[OntologyBench]]
+- [[VerbaOnto]]
 
 总入口见 [[indexes/论文]]。

@@ -3,7 +3,7 @@ title: 趋势稿
 tags:
   - index
 date: 2026-11-17
-updated: 2026-12-06
+updated: 2026-12-09
 publish: true
 ---
 
@@ -19,5 +19,6 @@ publish: true
 - [[2026-W47-RAG]]
 - [[2026-W48-RAG]]
 - [[2026-W49-RAG]]
+- [[2026-W50-RAG]]
 
 相关常青综述见各主题索引。

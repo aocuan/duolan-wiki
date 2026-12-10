@@ -5,13 +5,15 @@ tags:
   - 概念
   - Agent工程
 date: 2026-11-17
-updated: 2026-12-08
+updated: 2026-12-09
 status: evergreen
 source_bot: 研究 · Agentic 工程实践
 sources:
   - https://claude.com/blog/the-ai-native-sdlc-playbook
   - https://github.com/microsoft/FreeHand
   - https://www.langchain.com/blog/the-agent-development-lifecycle
+  - https://arxiv.org/abs/2612.13801
+  - https://github.com/MiniMax-AI/minimax-code
 publish: true
 ---
 
@@ -40,5 +42,11 @@ Agent 出错，多数时候不是模型笨，而是套件没配好：缺工具�
 ## 越薄越好？
 
 2026-12 微软开源的 [[FreeHand]] 给出一份对照：只给前沿模型一个 bash 工具、约 200 词说明、自管上下文和成本计量器，作者自测在 11 组设置里都胜过各家官方 harness；换成弱模型则官方 harness 更好。可以把 harness 里的预设流程看成按模型强弱配的脚手架，而不是越多越好。另一种方向是把「每一轮用哪个模型」交给外部策略，见 [[逐轮模型路由]]。
+
+## 同一个模型，换 harness 账单差近三倍
+
+2026-12-08 MiniMax 发布 MiniMax Code 技术报告（[arXiv 2612.13801](https://arxiv.org/abs/2612.13801)，代码 [MiniMax-AI/minimax-code](https://github.com/MiniMax-AI/minimax-code)，MIT）：用同一个模型检查点跑 8 个主流编码 harness、230 道题，前六名得分只差 1.31 个百分点（Claude Code 58.18%，MiniMax Code 57.59%，差距不显著），但每题 token 消耗相差近三倍；MiniMax Code 比 Claude Code 少用 57.1% 的原始 token。全部是厂商自己的测试环境，单次运行。
+
+判断：分数接近时，harness 层比拼的是单任务 token 和成本。三种可借鉴的做法：模型路由（便宜模型起草、强模型兜底，见 [[逐轮模型路由]]）、跨模型评审、精简上下文和工具（见上文 FreeHand）。对 skills 流水线来说，review 这一环可能被 harness 内置的跨模型评审吸收，「每步都要人工仪式」的重型流程性价比在下降，见 [[薄技能与重框架]]。
 
 相关入口：[[indexes/Agent工程]]。

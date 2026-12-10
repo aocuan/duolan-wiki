@@ -3,7 +3,7 @@ title: 索引 · Skills
 tags:
   - index
 date: 2026-11-17
-updated: 2026-12-06
+updated: 2026-12-09
 publish: true
 ---
 
@@ -30,6 +30,7 @@ Agent Skills 的定义、取舍、前端设计串法和相关论文。
 - [[面向Agent的组件文档]]
 - [[布局偏移排查]]
 - [[UI打磨工作流]]
+- [[可打断动画]]
 - [[WikiSkill]]
 
 相邻主题：[[indexes/Agent工程]]、[[indexes/论文]]。回到 [[indexes/index|索引]]。
