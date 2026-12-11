@@ -3,7 +3,7 @@ title: 索引 · Skills
 tags:
   - index
 date: 2026-11-17
-updated: 2026-12-09
+updated: 2026-12-10
 publish: true
 ---
 
@@ -21,6 +21,8 @@ Agent Skills 的定义、取舍、前端设计串法和相关论文。
 - [[Chat-Template投毒]]
 - [[blender-skills]]
 - [[icm-architect]]
+- [[Skills团队治理]]：skill 分层发布、默认开启集要小、升级靠评测
+- [[Skill评测]]：用触发和开关对照测出 skill 哪些段落还有用
 
 ## 设计与论文
 

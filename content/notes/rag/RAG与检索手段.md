@@ -6,7 +6,7 @@ tags:
   - 检索
   - 综述
 date: 2026-11-17
-updated: 2026-12-08
+updated: 2026-12-10
 status: evergreen
 source_bot: 监控 · RAG 检索趋势
 sources:
@@ -24,6 +24,7 @@ sources:
   - https://huggingface.co/minishlab/shimmer
   - https://github.com/weaviate/weaviate/releases/tag/v1.40.0
   - https://github.com/tusKANNy/tuskanny
+  - https://github.com/Tencent/WeMM-Embedding
 publish: true
 ---
 
@@ -98,6 +99,10 @@ RAG 没有消失，但「切块 → 向量 → top-k」已经不是讨论中心�
 
 - Weaviate 1.40（[发布说明](https://github.com/weaviate/weaviate/releases/tag/v1.40.0)，2026-10-07）里，磁盘向量索引 HFresh 加入了 MUVERA 支持（把多向量压成定长向量做召回，再精排），并加入 4-bit 旋转量化（RQ4）和 Search REST API。说明后期交互的多向量检索正在从「效果好但太贵」变成主流向量库的标准能力，关键手段是 MUVERA 这类定长编码加磁盘索引。
 - [[tuskanny]]（MIT，2026-12 刚发布）把稠密、学习型稀疏、多向量三种 Rust 检索库包成一个 Python 包，支持「一种表示召回、另一种表示重打分」的两阶段组合，适合做实验或自己拼管线。
+
+## 补充：开放权重多模态 embedding 加入音频和音视频
+
+[[WeMM-Embedding]] 的 Omni 系列（2026-12-08，0.9B 到 35B-A3B）把文本、图像、文档截图、音频和带原声的视频编码进同一个向量空间，延续 2026 年底开放权重多模态 embedding 扎堆发布的势头（另见 [[Clipstral]]、[[OpenEmbed]]）。分数是自报，文本分项不突出，纯文本检索仍应先看专门模型。
 
 ## 值得读的公开材料
 

@@ -6,7 +6,7 @@ tags:
   - 前端
   - 综述
 date: 2026-11-17
-updated: 2026-12-09
+updated: 2026-12-10
 status: evergreen
 source_bot: 研究 · 前端设计 Skills
 sources:
@@ -37,6 +37,9 @@ sources:
   - https://github.com/oil-oil/oil-ui/releases/tag/v0.35.2
   - https://github.com/pbakaus/impeccable/pull/1933
   - https://github.com/emilkowalski/skills/pull/62
+  - https://github.com/emilkowalski/skills/pull/63
+  - https://github.com/emilkowalski/skills/pull/64
+  - https://github.com/emilkowalski/skills/pull/65
 publish: true
 ---
 
@@ -116,6 +119,10 @@ publish: true
 3. **配图与界面气质互补**：优先纪实摄影、有画种性格的插画、工程剖面图解，避开塑料感 3D 玻璃球、悬浮亚克力块这类生成图套路。
 
 判断：反 slop 正在从「提示词里的禁令清单」转向「能跑、能拦的视觉检查」，卡片墙、状态胶囊滥用这类模式已经被写成具体检测规则。这和上面「能变成检查项的就写成检查项」是同一条路。
+
+## 给 UI skill 做评测，再按新模型瘦身
+
+2026-12 上旬，emilkowalski/skills 跟进 Anthropic 的 prompt-audit：去掉 MUST / NEVER 和强制子 agent 分工，修掉「自动加载时只回一句问候就停下」的坑，并加了 trigger、behavior、taste 等五类评测。首轮数据显示，不开 skill 时 agent 已经能做对按钮按下、弹窗、toast 等动效，只在 ⌘K 面板动画、下拉菜单缓动这类任务上出错，所以后几块 skill 可以写短。UI skill 正从「越写越长的规则集」转向「用评测证明每一段还有用」，细节见 [[Skill评测]]。
 
 ## 使用上的硬约束
 

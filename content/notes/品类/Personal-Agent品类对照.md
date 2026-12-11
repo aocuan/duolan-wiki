@@ -5,7 +5,7 @@ tags:
   - 开源项目
   - 综述
 date: 2026-11-17
-updated: 2026-12-09
+updated: 2026-12-10
 status: evergreen
 source_bot: 研究 · 开源 Agent 项目
 sources:
@@ -23,6 +23,9 @@ sources:
   - https://arxiv.org/abs/2612.07857
   - https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace
   - https://docs.openclaw.ai/releases/2026.12.6
+  - https://about.fb.com/ko/news/2026/12/meta-muse-launch-in-korea/
+  - https://claude.com/changelog/claude-duet-out-of-research-preview
+  - https://siliconangle.com/2026/12/10/anthropics-claude-duet-ai-agent-for-work-leaves-research-preview-and-drops-its-waitlist/
 publish: true
 ---
 
@@ -99,5 +102,14 @@ publish: true
 - **团队 mini** 是「同事型」agent，有自己的已验证账号、专用子域邮箱、Drive、日历和云电脑；新建时对你的私有数据零权限，像新同事入职一样逐个分享文件夹、转发邮件、拉进群。企业版里创建团队 mini 默认关闭，由管理员按组开启。
 
 判断：继 dots 给 agent 专属邮箱之后，「给 agent 独立身份 + 默认零权限 + 外发审批」正在成为大厂标配，权限边界从「提示词里约束」变成「账号体系里约束」。开源侧多数仍让 agent 借用主人身份，这是值得跟的差距。另一条防线在记忆层：[[OpenClaw]] 2026.12.6 给来自网络等不可信来源之后的长期记忆写入打标记，人工改过才重新进入上下文。
+
+## 模型外的第二道检查：闭源个人 agent 的安全标配
+
+2026-12-10 前后，大厂个人 agent 的安全设计趋同：
+
+- Meta Muse 在韩国上线（[Meta 新闻稿](https://about.fb.com/ko/news/2026/12/meta-muse-launch-in-korea/)）：每个用户的 Muse 在云端专用虚拟机 Muse Secure VM 里运行；同一台机器上另有一个与 Muse 系统级隔离的安全 agent，核对 Muse 的动作和外发数据是否在用户授权范围内。登录凭证放在单独的存储里，Muse 看不到密码和支付信息；发邮件等敏感操作先给用户看内容、批准后再执行。
+- Claude Duet 结束研究预览（[官方更新](https://claude.com/changelog/claude-duet-out-of-research-preview)、[SiliconANGLE 报道](https://siliconangle.com/2026/12/10/anthropics-claude-duet-ai-agent-for-work-leaves-research-preview-and-drops-its-waitlist/)）：用一个独立分类器检查重要动作是否符合用户的要求；用户可以看着它的云端浏览器，随时接管再交回；可用 1Password 保存的登录（部分国家）；邮件、日历、文档类工作开工前询问的频率降低约三分之一，付款、删除等高风险动作仍需批准。
+
+判断：每人一台独立云电脑、凭证与模型隔离、模型之外再加一道检查、人可以围观和接管，正在成为闭源产品的标配。开源自托管项目若想对标，至少要补齐「凭证不进模型」（见上文和 [[OneCLI]]）与「模型外的策略检查」两层；后者的系统化做法可参考 [[AaOS]]。
 
 入口：[[indexes/开源项目]]。

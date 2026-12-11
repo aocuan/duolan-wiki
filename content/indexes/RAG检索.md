@@ -3,7 +3,7 @@ title: 索引 · RAG 与检索
 tags:
   - index
 date: 2026-11-17
-updated: 2026-12-09
+updated: 2026-12-10
 publish: true
 ---
 
@@ -14,6 +14,7 @@ publish: true
 - [[决策模型检索]]
 - [[事件日志即记忆]]
 - [[RAG与检索手段]]
+- [[WeMM-Embedding]]：全模态开放权重 embedding（项目卡）
 - [[Agentic搜索]]
 
 ## 论文

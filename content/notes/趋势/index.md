@@ -3,7 +3,7 @@ title: 趋势稿
 tags:
   - index
 date: 2026-11-17
-updated: 2026-12-09
+updated: 2026-12-10
 publish: true
 ---
 
@@ -14,6 +14,7 @@ publish: true
 - [[2026-11-GitHub扫榜]]
 - [[2026-12-DSH插件]]
 - [[2026-12-GitHub扫榜]]
+- [[2026-12-自主渗透测试Agent]]
 - [[2026-12-开放权重模型]]
 - [[2026-W46-RAG]]
 - [[2026-W47-RAG]]

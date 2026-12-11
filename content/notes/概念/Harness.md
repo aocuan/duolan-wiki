@@ -5,7 +5,7 @@ tags:
   - 概念
   - Agent工程
 date: 2026-11-17
-updated: 2026-12-09
+updated: 2026-12-10
 status: evergreen
 source_bot: 研究 · Agentic 工程实践
 sources:
@@ -14,6 +14,7 @@ sources:
   - https://www.langchain.com/blog/the-agent-development-lifecycle
   - https://arxiv.org/abs/2612.13801
   - https://github.com/MiniMax-AI/minimax-code
+  - https://claude.dev/blog/unhobbling-agent-harnesses/
 publish: true
 ---
 
@@ -45,8 +46,12 @@ Agent 出错，多数时候不是模型笨，而是套件没配好：缺工具�
 
 ## 同一个模型，换 harness 账单差近三倍
 
-2026-12-08 MiniMax 发布 MiniMax Code 技术报告（[arXiv 2612.13801](https://arxiv.org/abs/2612.13801)，代码 [MiniMax-AI/minimax-code](https://github.com/MiniMax-AI/minimax-code)，MIT）：用同一个模型检查点跑 8 个主流编码 harness、230 道题，前六名得分只差 1.31 个百分点（Claude Code 58.18%，MiniMax Code 57.59%，差距不显著），但每题 token 消耗相差近三倍；MiniMax Code 比 Claude Code 少用 57.1% 的原始 token。全部是厂商自己的测试环境，单次运行。
+2026-12-08 MiniMax 发布 [[MiniMax-Code|MiniMax Code]] 技术报告（[arXiv 2612.13801](https://arxiv.org/abs/2612.13801)，代码 [MiniMax-AI/minimax-code](https://github.com/MiniMax-AI/minimax-code)，MIT）：用同一个模型检查点跑 8 个主流编码 harness、230 道题，前六名得分只差 1.31 个百分点（Claude Code 58.18%，MiniMax Code 57.59%，差距不显著），但每题 token 消耗相差近三倍；MiniMax Code 比 Claude Code 少用 57.1% 的原始 token。全部是厂商自己的测试环境，单次运行。
 
 判断：分数接近时，harness 层比拼的是单任务 token 和成本。三种可借鉴的做法：模型路由（便宜模型起草、强模型兜底，见 [[逐轮模型路由]]）、跨模型评审、精简上下文和工具（见上文 FreeHand）。对 skills 流水线来说，review 这一环可能被 harness 内置的跨模型评审吸收，「每步都要人工仪式」的重型流程性价比在下降，见 [[薄技能与重框架]]。
+
+## 旧补丁会变成成本
+
+Anthropic 2026-12-08 的《[Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/)》列了一批为老模型加、在新模型上只加成本的结构：验证仪式、每一步都评审、强制分派子 agent、写死步骤顺序、IMPORTANT / MUST 这类加重语气。规则文件里同样的问题见 [[规则文件腐烂]]，skill 层面怎么用评测找出没用的段落见 [[Skill评测]]。
 
 相关入口：[[indexes/Agent工程]]。
