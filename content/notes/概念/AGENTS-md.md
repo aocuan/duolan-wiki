@@ -7,13 +7,14 @@ tags:
   - 概念
   - Agent工程
 date: 2026-11-17
-updated: 2026-12-10
+updated: 2026-12-11
 status: evergreen
 source_bot: 研究 · Agentic 工程实践
 sources:
   - https://agents.md/
   - https://github.com/agentsmd/agents.md
   - https://arxiv.org/abs/2610.30571
+  - https://github.com/vercel-labs/agent-skills/pull/388
 publish: true
 ---
 
@@ -38,5 +39,7 @@ publish: true
 - 和 `README.md`：一个对人，一个对 agent，不必合成一篇。
 - 和 [[Skills]]：`AGENTS.md` 是每次都可能用到的短手册；Skills 是按任务加载的专项说明。
 - 和 Spec Kit、OpenSpec、BMAD 这类框架：那些在管「先规格后实现」的整条流水线，和这份入职手册不是同一层。见 [[薄技能与重框架]]。
+
+因为会被自动发现、整份读进上下文，分发出去的 skill 里不要再放名叫 AGENTS.md 的长参考文档，改名 REFERENCE.md 再显式引用，见 [[Skill打包注意事项]]。
 
 相关入口：[[indexes/Agent工程]]。

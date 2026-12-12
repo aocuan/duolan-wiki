@@ -34,5 +34,6 @@ Agent Skills 的定义、取舍、前端设计串法和相关论文。
 - [[UI打磨工作流]]
 - [[可打断动画]]
 - [[WikiSkill]]
+- [[Skill打包注意事项]]：别放 AGENTS.md、插件目录只收纯文本
 
 相邻主题：[[indexes/Agent工程]]、[[indexes/论文]]。回到 [[indexes/index|索引]]。

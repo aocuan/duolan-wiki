@@ -6,7 +6,7 @@ tags:
   - 前端
   - 综述
 date: 2026-11-17
-updated: 2026-12-10
+updated: 2026-12-11
 status: evergreen
 source_bot: 研究 · 前端设计 Skills
 sources:
@@ -40,6 +40,8 @@ sources:
   - https://github.com/emilkowalski/skills/pull/63
   - https://github.com/emilkowalski/skills/pull/64
   - https://github.com/emilkowalski/skills/pull/65
+  - https://github.com/pbakaus/impeccable/releases/tag/loop-v0.2.8
+  - https://x.com/pbakaus/status/2131166792148210148
 publish: true
 ---
 
@@ -123,6 +125,12 @@ publish: true
 ## 给 UI skill 做评测，再按新模型瘦身
 
 2026-12 上旬，emilkowalski/skills 跟进 Anthropic 的 prompt-audit：去掉 MUST / NEVER 和强制子 agent 分工，修掉「自动加载时只回一句问候就停下」的坑，并加了 trigger、behavior、taste 等五类评测。首轮数据显示，不开 skill 时 agent 已经能做对按钮按下、弹窗、toast 等动效，只在 ⌘K 面板动画、下拉菜单缓动这类任务上出错，所以后几块 skill 可以写短。UI skill 正从「越写越长的规则集」转向「用评测证明每一段还有用」，细节见 [[Skill评测]]。
+
+## 开源 skill + 付费人机决策台：Impeccable Loop
+
+2026-12-10，Impeccable 作者在 X 上发布 Impeccable Loop，放进付费的 Impeccable Pro（Mac app 和 web app）；作者称 Impeccable skill 本身继续免费开源。Loop 是给多 agent 并行开发用的「人类决策台」：agent 把只有人能拍板的事做成卡片推给人，人一次看一张，拍板后再唤醒对应的 agent。同日发布的 [Loop 0.2.8](https://github.com/pbakaus/impeccable/releases/tag/loop-v0.2.8) 能唤醒 Claude desktop、Codex app 和 [[t3code|T3 Code]] 会话。
+
+判断：Impeccable 由此分成两层，开源的设计词汇和检查（skill、CLI、扩展）负责拉新，付费的人机协作编排负责变现。设计类 skill 开始从「提示词包」转向「agent 工作流产品」。值得观察的是开源 skill 后面会不会越来越多地预设 Loop 存在。
 
 ## 使用上的硬约束
 
