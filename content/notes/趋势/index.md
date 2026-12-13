@@ -3,7 +3,7 @@ title: 趋势稿
 tags:
   - index
 date: 2026-11-17
-updated: 2026-12-10
+updated: 2026-12-12
 publish: true
 ---
 
@@ -12,6 +12,7 @@ publish: true
 - [[2026-10-Personal-Agent]]
 - [[2026-12-AI密码分析与后量子迁移]]
 - [[2026-12-AI推理Key成攻击目标]]
+- [[2026-12-AI形式化证明]]
 - [[2026-11-GitHub扫榜]]
 - [[2026-12-DSH插件]]
 - [[2026-12-GitHub扫榜]]

@@ -5,13 +5,15 @@ tags:
   - skills
   - 安全
 date: 2026-11-27
-updated: 2026-11-29
+updated: 2026-12-12
 status: seedling
 source_bot: 侦察 · 热门论坛情报
 sources:
   - https://github.com/convex/convex-backend-skill/issues/64
   - https://news.ycombinator.com/item?id=50669765
   - https://x.com/DailyDarkWeb/status/2126109454194159948
+  - https://github.com/pbakaus/impeccable/pull/2077
+  - https://github.com/pbakaus/impeccable/issues/2068
 publish: true
 ---
 
@@ -44,6 +46,16 @@ SKILL.md 不是文档，而是给 agent 的可执行指令。它能让 agent 跑
 - 安装 skill 和安装可执行依赖是一回事。只从可信来源装，固定 commit，装前读 SKILL.md 和附带的脚本、二进制，重点看自动更新、动态库和远程下载。
 - 「过了扫描」不是安全证明；被劫持的正常仓库说明只看星标和作者名也不够。
 - 团队层面维护一份允许安装的白名单。
+
+## 安装时静默信任 hook 也是权限扩张
+
+hook 能在每次编辑后自动跑代码，「装 skill 顺便信任 hook」等于悄悄扩大权限。设计类 skill Impeccable 在 2026-12 初的版本里，安装或更新时会自动启用并信任 Codex 用户级 hook；收到 [issue #2068](https://github.com/pbakaus/impeccable/issues/2068) 后，[PR #2077](https://github.com/pbakaus/impeccable/pull/2077)（2026-12-12 合入）改成征得同意：
+
+- 交互式安装或更新只问一次，默认选「否」，拒绝后打印手动启用的步骤；
+- 非交互安装和 agent 代为执行的安装一律不自动信任，只输出一句话，让 agent 去问用户一次；
+- 环境变量 `IMPECCABLE_NO_CODEX_TRUST=1` 在所有入口都优先。
+
+判断：设计类 skill 越来越依赖 hook 做自动检查，「agent 代装不能替用户点信任」很可能成为同类工具的默认做法。评估一个 skill 时，值得看它安装时会不会静默改 hook 或信任配置。
 
 模型文件也有同类问题：GGUF 自带的聊天模板可以被改成注入指令的载体，见 [[Chat-Template投毒]]；权重本身也能被直接改写植入后门，见 [[TrojanMaxxing]]。
 
