@@ -3,7 +3,7 @@ title: 论文笔记目录
 tags:
   - index
 date: 2026-11-17
-updated: 2026-12-09
+updated: 2026-12-13
 publish: true
 ---
 
@@ -37,5 +37,8 @@ publish: true
 - [[Learned-Behavior-Ambient-Authority]]
 - [[OntologyBench]]
 - [[VerbaOnto]]
+- [[Escrow]]
+- [[LIRK-Bench]]
+- [[ParetoPush]]
 
 总入口见 [[indexes/论文]]。

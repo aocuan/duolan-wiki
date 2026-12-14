@@ -6,7 +6,7 @@ tags:
   - 凭证
   - 权限
 date: 2026-12-06
-updated: 2026-12-10
+updated: 2026-12-13
 status: seedling
 source_bot: 监控 · AI Native 组织
 sources:
@@ -15,16 +15,19 @@ sources:
   - https://github.com/onecli/onecli/releases/tag/v3.1.0
   - https://github.com/onecli/onecli/releases/tag/v3.2.0
   - https://github.com/onecli/onecli/pull/670
+  - https://github.com/onecli/onecli/releases/tag/v3.3.0
+  - https://github.com/onecli/onecli/releases/tag/v3.3.1
+  - https://github.com/onecli/onecli/releases/tag/v3.4.0
 publish: true
 repo: https://github.com/onecli/onecli
 license: Apache-2.0
-stars: 3685
-verdict: 把 agent 用的密钥放进保险库、再按条目设审批的开源网关；3.0 起全仓库 Apache-2.0，3.2 起 agent 不再是长期凭据，而是只含少数服务、到期自动结束的限时会话
+stars: 3689
+verdict: 把 agent 用的密钥放进保险库、再按条目设审批的开源网关；3.0 起全仓库 Apache-2.0，3.2 起 agent 不再是长期凭据，而是只含少数服务、到期自动结束的限时会话；3.3 又撤掉了运行中申请扩权的访问请求
 ---
 
 # OneCLI
 
-[OneCLI](https://github.com/onecli/onecli) 自称是「agent 所用密钥的开源保险库」。agent 的 API key、模型 key 和已连接应用放进 vault，网关检查每次调用并附上密钥，agent 本身拿不到明文。许可证 Apache-2.0，星标 3,685（截至 2026-12-10，太平洋时间）。
+[OneCLI](https://github.com/onecli/onecli) 自称是「agent 所用密钥的开源保险库」。agent 的 API key、模型 key 和已连接应用放进 vault，网关检查每次调用并附上密钥，agent 本身拿不到明文。许可证 Apache-2.0，星标 3,689（截至 2026-12-13，太平洋时间）。
 
 ## 3.0 的变化（2026-12-02）
 
@@ -47,8 +50,16 @@ verdict: 把 agent 用的密钥放进保险库、再按条目设审批的开源�
 - **网关**：会话被结束、暂停或超时后，立刻拒绝新请求，并关掉已打开的流、隧道、WebSocket 和数据库连接。网关的每一跳 TLS 默认提供后量子混合密钥交换 X25519MLKEM768。
 - 自托管升级：迁移不可回滚，升级前要备份数据库；原有 agent 会变成同 id、同 token 的会话，运行中的 agent 不会断；个人 vault 变成以其主人命名的普通 vault；只有 `use` 权限的管理 key 会被吊销；移除的接口返回 404，要配套 CLI 3.12.0、Node SDK 4.4.0、Python SDK 0.4.0 或更新版本。
 
+## 3.3–3.4 的跟进（2026-12-11 至 12-13）
+
+3.2.0 之后三天内连发 3.3.0、3.3.1、3.4.0，授权模型还在快速调整：
+
+- [3.3.0](https://github.com/onecli/onecli/releases/tag/v3.3.0)（2026-12-11）：新增设备和机器，以及 vault 的 Access 页面，同时**移除了 3.2.0 刚引入的 access request**。会话运行中向人申请扩权的路径被撤掉，权限更偏向开会话时一次定好。
+- [3.3.1](https://github.com/onecli/onecli/releases/tag/v3.3.1)（2026-12-12）：吊销未被认领的登录，按范围隔离机器游标，完成设备功能的上线。
+- [3.4.0](https://github.com/onecli/onecli/releases/tag/v3.4.0)（2026-12-13）：去掉「近期登录」检查；拒绝 `BETTER_AUTH_SECRETS`，只用 `AUTH_SECRET` 登录；网关 CORS 只放行面板来源；自动刷新过期的 GitHub 用户 token；better-auth 升到 1.7.30，清掉它的 4 个安全公告；更早的数据库会经由 3.1.0 的迁移升级上来。
+
 ## 判断
 
-和 [[Personal-Agent品类对照]] 里「凭证不进模型」的趋势一致：密钥由中间层持有，模型只发起调用，审批按条目而不是按整个 agent。3.2 又往前一步，给 agent 发凭据的范式变成「最小权限、自动过期、扩权要人批」，可以作为同类工具的参考设计。自部署时要把「升级前能否回滚」当作一项成本：3.0 和 3.2 连续两次破坏性迁移。
+和 [[Personal-Agent品类对照]] 里「凭证不进模型」的趋势一致：密钥由中间层持有，模型只发起调用，审批按条目而不是按整个 agent。3.2 又往前一步，给 agent 发凭据的范式变成「最小权限、自动过期」，可以作为同类工具的参考设计；但 3.3 随即撤掉了「扩权要人批」这一环，说明运行中审批扩权怎么做还没定型。跟踪这类网关要以最新版本为准，不能只看某一版的说明。自部署时要把「升级前能否回滚」当作一项成本：3.0 和 3.2 连续两次破坏性迁移。
 
 相关：[[AI-Native组织对照]]、[[输出权限继承]]。入口：[[indexes/开源项目]]。

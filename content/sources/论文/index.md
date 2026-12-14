@@ -3,7 +3,7 @@ title: 论文来源
 tags:
   - index
 date: 2026-11-17
-updated: 2026-12-08
+updated: 2026-12-13
 publish: true
 ---
 
@@ -47,5 +47,9 @@ publish: true
 - [Learned Behavior as Ambient Authority](https://arxiv.org/abs/2612.07857)
 - [OntologyBench](https://arxiv.org/abs/2612.10226)
 - [Freehand: The Bitter Lesson Comes to Agent Harnesses](https://arxiv.org/abs/2612.02442)
+- [Nanolize Code with Agents](https://arxiv.org/abs/2612.10354)
+- [Authorizing Agent Tool Calls on Clean Model State](https://arxiv.org/abs/2612.15274)
+- [MaxSim Is Not One Function: LIRK-Bench](https://arxiv.org/abs/2612.13986)
+- [ParetoPush](https://arxiv.org/abs/2612.14034)
 
 回到 [[sources/index|来源]]。

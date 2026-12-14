@@ -6,7 +6,7 @@ tags:
   - 检索
   - 综述
 date: 2026-11-17
-updated: 2026-12-10
+updated: 2026-12-13
 status: evergreen
 source_bot: 监控 · RAG 检索趋势
 sources:
@@ -23,6 +23,9 @@ sources:
   - https://mistral.ai/news/mistral-multimodal-embed/
   - https://huggingface.co/minishlab/shimmer
   - https://github.com/weaviate/weaviate/releases/tag/v1.40.0
+  - https://arxiv.org/abs/2612.13986
+  - https://x.com/i/status/2131470432423280710
+  - https://arxiv.org/abs/2612.14034
   - https://github.com/tusKANNy/tuskanny
   - https://github.com/Tencent/WeMM-Embedding
 publish: true
@@ -99,6 +102,11 @@ RAG 没有消失，但「切块 → 向量 → top-k」已经不是讨论中心�
 
 - Weaviate 1.40（[发布说明](https://github.com/weaviate/weaviate/releases/tag/v1.40.0)，2026-10-07）里，磁盘向量索引 HFresh 加入了 MUVERA 支持（把多向量压成定长向量做召回，再精排），并加入 4-bit 旋转量化（RQ4）和 Search REST API。说明后期交互的多向量检索正在从「效果好但太贵」变成主流向量库的标准能力，关键手段是 MUVERA 这类定长编码加磁盘索引。
 - [[tuskanny]]（MIT，2026-12 刚发布）把稠密、学习型稀疏、多向量三种 Rust 检索库包成一个 Python 包，支持「一种表示召回、另一种表示重打分」的两阶段组合，适合做实验或自己拼管线。
+- **落地开始暴露工程坑（2026-W50）**：[[LIRK-Bench]] 发现不同库的 MaxSim 实现在归一化、截断、padding 上并不一致，还查出输出无效分数的缺陷；在候选分数挤得很近的小模型上，int4 量化最多损失约 21% 的 nDCG@10。[[MUVERA均值中心化]] 说明新一代 ColBERT 类模型高度各向异性，会让 MUVERA 的 SimHash 分桶塌缩、粗召回接近随机，减去语料均值能救回来，但对 colbertv2.0 反而有害。结论：换模型或换 kernel 时先做正确性和召回对照，再比速度。
+
+## 补充：搜索 agent 学「何时停」
+
+[[ParetoPush]] 发现，沿同一条搜索路径，模型对正确答案的置信度常在中途见顶再下降；只惩罚最可靠停点之后的调用，就能让 agent 用更少调用拿到更高准确率。和 [[Search-When-Needed]]、[[MExAS]] 一起看：检索轮数不是越多越好，「何时检索、何时停」正在变成可训练的目标。
 
 ## 补充：开放权重多模态 embedding 加入音频和音视频
 

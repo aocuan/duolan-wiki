@@ -3,7 +3,7 @@ title: 概念笔记
 tags:
   - index
 date: 2026-11-17
-updated: 2026-12-09
+updated: 2026-12-13
 publish: true
 ---
 
@@ -33,5 +33,6 @@ publish: true
 - [[动作回写与副作用]]
 - [[逐轮模型路由]]
 - [[可打断动画]]
+- [[MUVERA均值中心化]]
 
 主题入口见 [[indexes/概念]]。

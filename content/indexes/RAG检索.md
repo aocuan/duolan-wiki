@@ -3,7 +3,7 @@ title: 索引 · RAG 与检索
 tags:
   - index
 date: 2026-11-17
-updated: 2026-12-10
+updated: 2026-12-13
 publish: true
 ---
 
@@ -16,6 +16,7 @@ publish: true
 - [[RAG与检索手段]]
 - [[WeMM-Embedding]]：全模态开放权重 embedding（项目卡）
 - [[Agentic搜索]]
+- [[MUVERA均值中心化]]
 
 ## 论文
 
@@ -31,6 +32,8 @@ publish: true
 - [[MExAS]]
 - [[Instinct-Reranker]]
 - [[Illusion-of-Test-Time-Reasoning]]
+- [[LIRK-Bench]]
+- [[ParetoPush]]
 
 ## 相邻
 
