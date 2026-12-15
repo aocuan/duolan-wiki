@@ -3,7 +3,7 @@ title: 概念笔记
 tags:
   - index
 date: 2026-11-17
-updated: 2026-12-13
+updated: 2026-12-14
 publish: true
 ---
 
@@ -34,5 +34,6 @@ publish: true
 - [[逐轮模型路由]]
 - [[可打断动画]]
 - [[MUVERA均值中心化]]
+- [[关系实体Relator]]
 
 主题入口见 [[indexes/概念]]。

@@ -3,7 +3,7 @@ title: 索引 · RAG 与检索
 tags:
   - index
 date: 2026-11-17
-updated: 2026-12-13
+updated: 2026-12-14
 publish: true
 ---
 
@@ -34,6 +34,8 @@ publish: true
 - [[Illusion-of-Test-Time-Reasoning]]
 - [[LIRK-Bench]]
 - [[ParetoPush]]
+- [[RDR]]
+- [[MemCtrl]]
 
 ## 相邻
 

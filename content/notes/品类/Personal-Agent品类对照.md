@@ -5,7 +5,7 @@ tags:
   - 开源项目
   - 综述
 date: 2026-11-17
-updated: 2026-12-10
+updated: 2026-12-14
 status: evergreen
 source_bot: 研究 · 开源 Agent 项目
 sources:
@@ -26,6 +26,8 @@ sources:
   - https://about.fb.com/ko/news/2026/12/meta-muse-launch-in-korea/
   - https://claude.com/changelog/claude-duet-out-of-research-preview
   - https://siliconangle.com/2026/12/10/anthropics-claude-duet-ai-agent-for-work-leaves-research-preview-and-drops-its-waitlist/
+  - https://openai.com/index/meet-skydive/
+  - https://mbjinx.github.io/blog/pa-world/en/
 publish: true
 ---
 
@@ -112,4 +114,14 @@ publish: true
 
 判断：每人一台独立云电脑、凭证与模型隔离、模型之外再加一道检查、人可以围观和接管，正在成为闭源产品的标配。开源自托管项目若想对标，至少要补齐「凭证不进模型」（见上文和 [[OneCLI]]）与「模型外的策略检查」两层；后者的系统化做法可参考 [[AaOS]]。
 
+
+## Computer use 从截图循环转向实时视频流
+
+2026-12-14，OpenAI 在 ChatGPT macOS 桌面端推出 [Skydive](https://openai.com/index/meet-skydive/)：不再走「截图 → 思考 → 操作 → 再截图」的回合制循环，而是把整个桌面的实时视频流和语音（音频 token）持续送给模型，用户还在说话时它就开始执行第一步；用户动鼠标即可随时接管，发消息、永久删除文件这类动作前会停下来等确认。
+
+- 官方数据：在 OSWorld 2.1 上，和旧版 ChatGPT computer use 用同一模型时准确率相近，单任务耗时从约 11 分钟降到约 2 分钟。说明当前桌面操作的主要瓶颈是延迟，而不是准确率。
+- 安全栈也改成实时：动作执行前做检查，可拦截；官方称不保存屏幕画面、视频和麦克风音频，只在安全检查标记时保留文字记录、屏幕内容的文字摘要和动作记录。
+- 同日 DeepSeek 发布开放权重（MIT）的 V4.1-Flash-1214，主打 computer use 和并行工具调用，开源自部署的个人 agent 也有了可用的桌面操作底座，但仍是回合制，见 [[2026-12-开放权重模型]]。
+
+判断：个人 agent 的 computer use 竞争从「能不能做成」转到「多快、多便宜、能不能边看边改」，开源侧短期难复制实时流式推理栈。训练侧的对应问题是世界会变：工具调用分高的模型，在会中途变故的模拟世界里照样漏报和过度打扰，见 [[PA-World]]。
 入口：[[indexes/开源项目]]。

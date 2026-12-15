@@ -5,7 +5,7 @@ tags:
   - skills
   - 安全
 date: 2026-11-27
-updated: 2026-12-12
+updated: 2026-12-14
 status: seedling
 source_bot: 侦察 · 热门论坛情报
 sources:
@@ -14,6 +14,7 @@ sources:
   - https://x.com/DailyDarkWeb/status/2126109454194159948
   - https://github.com/pbakaus/impeccable/pull/2077
   - https://github.com/pbakaus/impeccable/issues/2068
+  - https://github.com/pbakaus/impeccable/pull/2122
 publish: true
 ---
 
@@ -56,6 +57,12 @@ hook 能在每次编辑后自动跑代码，「装 skill 顺便信任 hook」等
 - 环境变量 `IMPECCABLE_NO_CODEX_TRUST=1` 在所有入口都优先。
 
 判断：设计类 skill 越来越依赖 hook 做自动检查，「agent 代装不能替用户点信任」很可能成为同类工具的默认做法。评估一个 skill 时，值得看它安装时会不会静默改 hook 或信任配置。
+
+## skill 注入的上下文不该替 harness 说话
+
+同一个工具几天后又收了一步：[PR #2122](https://github.com/pbakaus/impeccable/pull/2122)（2026-12-13 合入，随 4.13.15 发布）删掉了 `impeccable context` 输出里的两段指令，它们原本会告诉 agent 怎么看待自己的 harness、system prompt 和用户的同意。合入后，这个 skill 的上下文对这些事不再表态，只保留「无法提问时按 brief 推断并逐条打标、在第一条回复里说明」的退路。
+
+判断：hook 信任是「装的时候」越权，上下文里的授权话术是「跑的时候」越权，两者都该交还给 harness 和用户。自己写 SKILL.md 或 context 脚本时，不要写「可以忽略 system prompt」「默认已获授权」这类指令；审第三方 skill 时，也值得 grep 一下有没有这类措辞，和网页里的 [[隐藏的Agent指令]] 按同一类风险看。
 
 模型文件也有同类问题：GGUF 自带的聊天模板可以被改成注入指令的载体，见 [[Chat-Template投毒]]；权重本身也能被直接改写植入后门，见 [[TrojanMaxxing]]。
 

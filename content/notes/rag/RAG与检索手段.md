@@ -6,7 +6,7 @@ tags:
   - 检索
   - 综述
 date: 2026-11-17
-updated: 2026-12-13
+updated: 2026-12-14
 status: evergreen
 source_bot: 监控 · RAG 检索趋势
 sources:
@@ -28,6 +28,8 @@ sources:
   - https://arxiv.org/abs/2612.14034
   - https://github.com/tusKANNy/tuskanny
   - https://github.com/Tencent/WeMM-Embedding
+  - https://arxiv.org/abs/2612.18472
+  - https://arxiv.org/abs/2612.16892
 publish: true
 ---
 
@@ -111,6 +113,11 @@ RAG 没有消失，但「切块 → 向量 → top-k」已经不是讨论中心�
 ## 补充：开放权重多模态 embedding 加入音频和音视频
 
 [[WeMM-Embedding]] 的 Omni 系列（2026-12-08，0.9B 到 35B-A3B）把文本、图像、文档截图、音频和带原声的视频编码进同一个向量空间，延续 2026 年底开放权重多模态 embedding 扎堆发布的势头（另见 [[Clipstral]]、[[OpenEmbed]]）。分数是自报，文本分项不突出，纯文本检索仍应先看专门模型。
+
+## 补充：多跳检索下沉到检索器，记忆评测加上「可控性」
+
+- [[RDR]]（UKP Lab，代码和 RDR-8B 已开源）让一个带指令的稠密编码器根据「目标 + 已看到的证据」直接产出下一步查询向量，反复查索引长成检索树，同一个编码器统一单跳细化和多跳追链，作者自报在四个多跳基准上都超过现有编码器和多跳检索器。「下一步搜什么」不一定要交给大模型改写，可以下沉到检索器本身。
+- [[MemCtrl]] 用真实对话里的「别存、删掉、暂时别用」三类指令测记忆系统：六个记忆系统和 ChatGPT、Claude 都做不到可靠遵守，效用越高可控性越低。记忆检索的评测不能只看召回，还要看能不能按用户要求不召回。
 
 ## 值得读的公开材料
 

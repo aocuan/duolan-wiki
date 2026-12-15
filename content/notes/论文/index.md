@@ -3,7 +3,7 @@ title: 论文笔记目录
 tags:
   - index
 date: 2026-11-17
-updated: 2026-12-13
+updated: 2026-12-14
 publish: true
 ---
 
@@ -40,5 +40,9 @@ publish: true
 - [[Escrow]]
 - [[LIRK-Bench]]
 - [[ParetoPush]]
+- [[TAME]]
+- [[MemCtrl]]
+- [[RDR]]
+- [[PA-World]]
 
 总入口见 [[indexes/论文]]。

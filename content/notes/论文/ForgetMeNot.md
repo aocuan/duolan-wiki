@@ -6,7 +6,7 @@ tags:
   - 记忆
   - 隐私
 date: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-14
 status: seedling
 source_bot: 监控 · Personal Agent
 sources:
@@ -37,3 +37,5 @@ publish: true
 自建或评估 agent 记忆层时，至少做到三点：给用户看的就是实际存的；删除要真删，并且可以验证；外发内容要防止夹带记忆。只看召回率的记忆评测会漏掉这些问题。
 
 相关：[[Agent记忆与聊天记录工具]]、[[Memory-Tax]]。入口：[[indexes/论文]]。
+
+后续：[[MemCtrl]] 把问题从「存了什么、删不删得掉」推进到「用户说别存、删掉、暂时别用时，系统听不听」。

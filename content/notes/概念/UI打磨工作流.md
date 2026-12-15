@@ -6,13 +6,14 @@ tags:
   - 前端
   - Skills
 date: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-14
 status: seedling
 source_bot: 研究 · 前端设计 Skills
 sources:
   - https://aiforui.dev/polish
   - https://x.com/emilkowalski/status/2128512313087201314
   - https://github.com/emilkowalski/skills/pull/58
+  - https://aiforui.dev/prompts
 publish: true
 ---
 
@@ -31,6 +32,12 @@ Emil Kowalski 在 2026-12-03 公开了 [Polish Your Product](https://aiforui.dev
 5. **`/emil-design-eng`**：收尾按下态、tooltip 延迟、对齐等细节，每条改动用 Before、After、Why 表交出，方便核对。
 
 仓库是 [emilkowalski/skills](https://github.com/emilkowalski/skills)（MIT，约 6.3 万星，截至 2026-12-04 太平洋时间）。其中 `/fix-layout-shift` 由 2026-12-01 公开的那段提示词收成正式 skill，于 2026-12-02 合入（[PR #58](https://github.com/emilkowalski/skills/pull/58)）：在节流加载、关闭缓存的条件下，用 Playwright 记录偏移，并把移动的元素在录像里标红，再用 ffmpeg 拼出左右对比视频。
+
+## 按「用户抱怨原话」索引的 prompt 库
+
+2026-12-14，Emil Kowalski 在 aiforui.dev 上线了 [Prompts](https://aiforui.dev/prompts) 页，收录 16 条常发给 agent 的 UI prompt，每条链回原作者的帖子。值得借鉴的是入口：不是技术名词，而是用户或测试者的原话。例如「按钮在我点之前移了一下」对应 Fix layout shift，「骨架屏比它变成的卡片高」对应 Size skeletons to the real UI，「这屏东西太多不知道看哪」对应 Remove the slop，「应该好了，但我还没试」对应 Make it verifiable。覆盖布局偏移、间距和灰度统一成刻度、首屏体积与字体加载、键盘可达性、隐式状态机、删减文案，以及「新模型出来后全项目再过一遍」。页面自己的建议是：常用的 prompt 再收成 skill。
+
+用法：团队可以把常见 UI 反馈整理成「症状 → 固定 prompt」表，放进 [[AGENTS-md|AGENTS.md]] 或 skill 的参考文档。非设计师也能按症状直接触发对应的修复流程，比让 agent 从头诊断更稳定。
 
 ## 和相近做法的差别
 

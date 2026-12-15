@@ -3,7 +3,7 @@ title: 论文来源
 tags:
   - index
 date: 2026-11-17
-updated: 2026-12-13
+updated: 2026-12-14
 publish: true
 ---
 
@@ -51,5 +51,9 @@ publish: true
 - [Authorizing Agent Tool Calls on Clean Model State](https://arxiv.org/abs/2612.15274)
 - [MaxSim Is Not One Function: LIRK-Bench](https://arxiv.org/abs/2612.13986)
 - [ParetoPush](https://arxiv.org/abs/2612.14034)
+- [How Humans Could Tame AI Agents (TAME)](https://arxiv.org/abs/2612.18321)
+- [MemCtrl: Do users have control over their agent's memory?](https://arxiv.org/abs/2612.16892)
+- [Recursive Dense Retrieval](https://arxiv.org/abs/2612.18472)
+- [PA-World: Training Personal Agents in Living Worlds](https://mbjinx.github.io/blog/pa-world/en/)（博客技术报告）
 
 回到 [[sources/index|来源]]。
