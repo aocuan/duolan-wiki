@@ -3,7 +3,7 @@ title: 论文来源
 tags:
   - index
 date: 2026-11-17
-updated: 2026-12-14
+updated: 2026-12-15
 publish: true
 ---
 
@@ -55,5 +55,7 @@ publish: true
 - [MemCtrl: Do users have control over their agent's memory?](https://arxiv.org/abs/2612.16892)
 - [Recursive Dense Retrieval](https://arxiv.org/abs/2612.18472)
 - [PA-World: Training Personal Agents in Living Worlds](https://mbjinx.github.io/blog/pa-world/en/)（博客技术报告）
+- [Kustodian: Discovering Cloud Telemetry Semantics for Agentic Querying](https://arxiv.org/abs/2612.20169)
+- [BlitzRank++ with Decision Models: Effective Reranking at Lower Cost](https://arxiv.org/abs/2612.22833)
 
 回到 [[sources/index|来源]]。

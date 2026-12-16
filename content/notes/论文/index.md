@@ -3,7 +3,7 @@ title: 论文笔记目录
 tags:
   - index
 date: 2026-11-17
-updated: 2026-12-14
+updated: 2026-12-15
 publish: true
 ---
 
@@ -44,5 +44,7 @@ publish: true
 - [[MemCtrl]]
 - [[RDR]]
 - [[PA-World]]
+- [[Kustodian]]
+- [[BlitzRank-PP]]
 
 总入口见 [[indexes/论文]]。

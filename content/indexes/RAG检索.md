@@ -3,7 +3,7 @@ title: 索引 · RAG 与检索
 tags:
   - index
 date: 2026-11-17
-updated: 2026-12-14
+updated: 2026-12-15
 publish: true
 ---
 
@@ -36,6 +36,7 @@ publish: true
 - [[ParetoPush]]
 - [[RDR]]
 - [[MemCtrl]]
+- [[BlitzRank-PP]]
 
 ## 相邻
 

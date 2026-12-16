@@ -5,7 +5,7 @@ tags:
   - 开源项目
   - 综述
 date: 2026-11-17
-updated: 2026-12-14
+updated: 2026-12-15
 status: evergreen
 source_bot: 研究 · 开源 Agent 项目
 sources:
@@ -18,6 +18,8 @@ sources:
   - https://github.com/elie222/rakazo/releases/tag/v0.19.0
   - https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/
   - https://github.com/kortix-ai/CompanyOS/releases/tag/v0.18.0
+  - https://github.com/walidboulanouar/freefall
+  - https://www.nbd.com.cn/articles/2026-12-15/4679168.html
   - https://github.com/onecli/onecli/releases/tag/v3.0.0
   - https://thenextweb.com/news/interoperable-context-letter-ai-agent-memories-private
   - https://arxiv.org/abs/2612.07857
@@ -123,5 +125,19 @@ publish: true
 - 安全栈也改成实时：动作执行前做检查，可拦截；官方称不保存屏幕画面、视频和麦克风音频，只在安全检查标记时保留文字记录、屏幕内容的文字摘要和动作记录。
 - 同日 DeepSeek 发布开放权重（MIT）的 V4.1-Flash-1214，主打 computer use 和并行工具调用，开源自部署的个人 agent 也有了可用的桌面操作底座，但仍是回合制，见 [[2026-12-开放权重模型]]。
 
-判断：个人 agent 的 computer use 竞争从「能不能做成」转到「多快、多便宜、能不能边看边改」，开源侧短期难复制实时流式推理栈。训练侧的对应问题是世界会变：工具调用分高的模型，在会中途变故的模拟世界里照样漏报和过度打扰，见 [[PA-World]]。
+判断：个人 agent 的 computer use 竞争从「能不能做成」转到「多快、多便宜、能不能边看边改」，开源侧短期难复制实时流式推理栈（这一判断次日即需修正，见下节）。训练侧的对应问题是世界会变：工具调用分高的模型，在会中途变故的模拟世界里照样漏报和过度打扰，见 [[PA-World]]。
+### 修正：开源本机替代一天就出来了
+
+Skydive 发布后约一天，GitHub 上出现一批自称开源替代的本机应用，最快的是 [[Freefall]]（MIT，截至 2026-12-15 太平洋时间 8,888 星）和 opensky（MIT，1,083 星）。它们不自研实时推理栈，而是接现成的实时模型（OpenAI Realtime、Gemini Live），再把「规划」和「这一步做完没、危险吗」这类有界判断拆给大模型和快速[[决策模型检索|决策模型]]，每条命令过一道本机安全门。
+
+判断修正：开源侧复制的门槛比预想低，靠的是现成实时模型加快慢分工；但速度和可靠性能否达到官方水平，还没有独立评测。
+
+## 手机系统级「替你点」受阻，转回应用层
+
+2026-12-14 22 时，豆包手机助手下线系统级智能体（识别屏幕、模拟点击、跨应用自动操作），涉及努比亚 M153 与 NaviX Ultra 两款机型；豆包 App、语音助手等基础功能不受影响（[每日经济新闻实测报道](https://www.nbd.com.cn/articles/2026-12-15/4679168.html)）。报道 12-15 复测：跨应用自动操作已失效，只能打开 App、应用内要用户自己操作；屏幕问答仍可用。
+
+背景：上线后微信、淘宝、支付宝等头部应用相继触发风控；NaviX Ultra 推出屏幕自动化操作声明协议（SAEP）把是否允许 AI 操作交给第三方开发者，30 天公示期结束后超过 150 款主流应用明确拒绝。字节随后把路径从操作系统层转到应用层：办公场景由「豆包工作」承载，公测中的 AI 助理「小豆」在用户授权的单一入口里承接部分生活服务。
+
+判断：手机上「替用户操作第三方 App」的个人 agent，主要障碍不是模型能力，而是第三方 App 不接纳加上安全顾虑。和桌面端 Skydive、Freefall 的路线形成对照：桌面上屏幕操作还走得通，手机上短期更可行的是官方 API、连接器或应用内入口。
+
 入口：[[indexes/开源项目]]。

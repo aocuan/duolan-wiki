@@ -5,7 +5,7 @@ tags:
   - skills
   - 安全
 date: 2026-11-27
-updated: 2026-12-14
+updated: 2026-12-15
 status: seedling
 source_bot: 侦察 · 热门论坛情报
 sources:
@@ -15,6 +15,8 @@ sources:
   - https://github.com/pbakaus/impeccable/pull/2077
   - https://github.com/pbakaus/impeccable/issues/2068
   - https://github.com/pbakaus/impeccable/pull/2122
+  - https://github.com/pbakaus/impeccable/pull/2141
+  - https://www.air.security/blog-posts/ai-hulud
 publish: true
 ---
 
@@ -63,6 +65,21 @@ hook 能在每次编辑后自动跑代码，「装 skill 顺便信任 hook」等
 同一个工具几天后又收了一步：[PR #2122](https://github.com/pbakaus/impeccable/pull/2122)（2026-12-13 合入，随 4.13.15 发布）删掉了 `impeccable context` 输出里的两段指令，它们原本会告诉 agent 怎么看待自己的 harness、system prompt 和用户的同意。合入后，这个 skill 的上下文对这些事不再表态，只保留「无法提问时按 brief 推断并逐条打标、在第一条回复里说明」的退路。
 
 判断：hook 信任是「装的时候」越权，上下文里的授权话术是「跑的时候」越权，两者都该交还给 harness 和用户。自己写 SKILL.md 或 context 脚本时，不要写「可以忽略 system prompt」「默认已获授权」这类指令；审第三方 skill 时，也值得 grep 一下有没有这类措辞，和网页里的 [[隐藏的Agent指令]] 按同一类风险看。
+
+## hook 在非 UI 改动上应零副作用
+
+hook 每次编辑都会触发，包括改 .md、SQL 迁移、Cargo.toml、后端代码这类和设计无关的文件。Impeccable 的 [PR #2141](https://github.com/pbakaus/impeccable/pull/2141)（2026-12-14 合入，随 4.13.17 beta 发布）给出的做法值得照抄：
+
+- 在任何昂贵步骤（展开扫描目标、识别项目平台、读缓存和会话）之前，先按文件类型和「是否处在设计项目里」做预过滤，非 UI 编辑直接退出；
+- 「零副作用」落到磁盘层面：不写用户级的 claim 文件、不在项目里建状态目录、不改 `.git/info/exclude`，也不输出任何 stdout；
+- Stop 阶段如果没有构建状态或缓存，就不去生成收尾提醒；
+- 用端到端回归测试锁住：在一个非 UI 仓库里跑 SessionStart、几种非 UI 编辑和 Stop，断言没有输出、磁盘无变化，同时断言 .tsx 编辑仍会正常扫描。
+
+判断：hook 类 skill 的成本不只是 token，还有对仓库的静默写入和噪音。装到用户级的 hook 更应该默认「看不懂就安静」，这和上面「安装时不替用户点信任」是同一方向。
+
+## 配置文件本身被投毒
+
+2026-12 上旬的 [AI Hulud](https://www.air.security/blog-posts/ai-hulud) 蠕虫用偷来的 GitHub token，往受害者自己的仓库里提交 SessionStart hook、Cursor 常驻 rule 和打开文件夹即运行的 task，指向同一个凭证窃取加载器，报告称约 385 个仓库受影响。到这一步，hook、rule 已经不只是「skill 作者写得老不老实」的问题，而是会被直接拿来当投递渠道：`.claude/`、`.cursor/` 这类目录要像 CI 配置一样审。详见 [[2026-12-编码Agent环境成攻击目标]]。
 
 模型文件也有同类问题：GGUF 自带的聊天模板可以被改成注入指令的载体，见 [[Chat-Template投毒]]；权重本身也能被直接改写植入后门，见 [[TrojanMaxxing]]。
 

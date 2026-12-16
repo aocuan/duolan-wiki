@@ -3,7 +3,7 @@ title: 索引 · Agent 工程
 tags:
   - index
 date: 2026-11-17
-updated: 2026-12-10
+updated: 2026-12-15
 publish: true
 ---
 
@@ -19,6 +19,7 @@ publish: true
 - [[Task-Framing]]：任务表述本身就是评测变量
 - [[逐轮模型路由]]：每一轮按需选工作流、模型和推理强度，并保住 prompt 缓存
 - [[隐藏的Agent指令]]：网页里只写给 agent 看的隐藏文字，按不可信输入处理
+- [[审查回放评测]]：用历史 bug PR 回放测 AI 代码审查的召回和噪音，审查规则要在自家 bug 上证明有用
 
 ## 综述
 
@@ -32,5 +33,6 @@ publish: true
 - [[规则文件腐烂]]：规则只增不删、过期了还压过代码，以及怎么治
 - [[MiniMax-Code]]：厂商开源的完整编码 harness，主打省 token
 - [[AaOS]]：把 agent 当不可信进程，副作用在模型外裁决
+- [[2026-12-编码Agent环境成攻击目标]]：蠕虫投毒 agent 配置、暴露的 dev server 被用来偷 AI 编码工具凭证
 
 相邻主题：[[indexes/Skills]]、[[indexes/开源项目]]。回到 [[indexes/index|索引]]。
