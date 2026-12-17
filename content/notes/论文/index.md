@@ -3,7 +3,7 @@ title: 论文笔记目录
 tags:
   - index
 date: 2026-11-17
-updated: 2026-12-15
+updated: 2026-12-16
 publish: true
 ---
 
@@ -46,5 +46,6 @@ publish: true
 - [[PA-World]]
 - [[Kustodian]]
 - [[BlitzRank-PP]]
+- [[RELEVER]]
 
 总入口见 [[indexes/论文]]。

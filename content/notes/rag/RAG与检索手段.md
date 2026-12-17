@@ -6,7 +6,7 @@ tags:
   - 检索
   - 综述
 date: 2026-11-17
-updated: 2026-12-14
+updated: 2026-12-16
 status: evergreen
 source_bot: 监控 · RAG 检索趋势
 sources:
@@ -30,6 +30,7 @@ sources:
   - https://github.com/Tencent/WeMM-Embedding
   - https://arxiv.org/abs/2612.18472
   - https://arxiv.org/abs/2612.16892
+  - https://arxiv.org/abs/2612.19826
 publish: true
 ---
 
@@ -118,6 +119,10 @@ RAG 没有消失，但「切块 → 向量 → top-k」已经不是讨论中心�
 
 - [[RDR]]（UKP Lab，代码和 RDR-8B 已开源）让一个带指令的稠密编码器根据「目标 + 已看到的证据」直接产出下一步查询向量，反复查索引长成检索树，同一个编码器统一单跳细化和多跳追链，作者自报在四个多跳基准上都超过现有编码器和多跳检索器。「下一步搜什么」不一定要交给大模型改写，可以下沉到检索器本身。
 - [[MemCtrl]] 用真实对话里的「别存、删掉、暂时别用」三类指令测记忆系统：六个记忆系统和 ChatGPT、Claude 都做不到可靠遵守，效用越高可控性越低。记忆检索的评测不能只看召回，还要看能不能按用户要求不召回。
+
+## 补充：关系证据检索上 late interaction 明显领先
+
+[[RELEVER]]（EACL 2027）专测「找明确陈述了某个实体关系的段落」：18 个检索器里最好的是 2021 年的 ColBERTv2，第二名也是 late interaction 模型；RTEB 排第一的 dense 模型只排第 11，通用榜单预测不了这类任务。需要「证据确实断言了某件事」的场景，优先试多向量，并用自家任务的小样本验证，不要只看榜单选模型。
 
 ## 值得读的公开材料
 

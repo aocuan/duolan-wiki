@@ -6,7 +6,7 @@ tags:
   - 前端
   - Skills
 date: 2026-12-04
-updated: 2026-12-14
+updated: 2026-12-16
 status: seedling
 source_bot: 研究 · 前端设计 Skills
 sources:
@@ -14,6 +14,7 @@ sources:
   - https://x.com/emilkowalski/status/2128512313087201314
   - https://github.com/emilkowalski/skills/pull/58
   - https://aiforui.dev/prompts
+  - https://github.com/pbakaus/impeccable/pull/2220
 publish: true
 ---
 
@@ -38,6 +39,16 @@ Emil Kowalski 在 2026-12-03 公开了 [Polish Your Product](https://aiforui.dev
 2026-12-14，Emil Kowalski 在 aiforui.dev 上线了 [Prompts](https://aiforui.dev/prompts) 页，收录 16 条常发给 agent 的 UI prompt，每条链回原作者的帖子。值得借鉴的是入口：不是技术名词，而是用户或测试者的原话。例如「按钮在我点之前移了一下」对应 Fix layout shift，「骨架屏比它变成的卡片高」对应 Size skeletons to the real UI，「这屏东西太多不知道看哪」对应 Remove the slop，「应该好了，但我还没试」对应 Make it verifiable。覆盖布局偏移、间距和灰度统一成刻度、首屏体积与字体加载、键盘可达性、隐式状态机、删减文案，以及「新模型出来后全项目再过一遍」。页面自己的建议是：常用的 prompt 再收成 skill。
 
 用法：团队可以把常见 UI 反馈整理成「症状 → 固定 prompt」表，放进 [[AGENTS-md|AGENTS.md]] 或 skill 的参考文档。非设计师也能按症状直接触发对应的修复流程，比让 agent 从头诊断更稳定。
+
+## 修完立刻复测：单元素量化审计
+
+「每一步要有证据」可以做得更细：针对一个元素给出数字和通过 / 不通过，agent 改完对同一个选择器再测一次。impeccable 主分支 2026-12-15 合入的 [PR #2220](https://github.com/pbakaus/impeccable/pull/2220) 加了 `impeccable detect --element <selector>`（合入时还没发版），一条命令量一个已渲染元素的三类无障碍数据，agent 不用自己操作浏览器：
+
+- **点击区**：元素本身和其中每个可见、可交互子元素的 CSS 像素尺寸，分别标出是否达到 24px 和 44px。
+- **对比度**：逐段文字沿祖先背景和 opacity 层叠合成后，算 WCAG 2.1 对比度，给出前景 / 背景色、字号字重、AA 门槛和是否通过。
+- **焦点**：通过 CDP 强制 `:focus-visible`、`:focus` 伪类，比较 outline、box-shadow、边框、背景等计算样式的变化，测完恢复原状。
+
+值得照抄的是诚实降级：伪类探测不了的控件标 `unmeasured`，而不是当成「没有焦点样式」报错。给 agent 用的检查工具，测不到就说测不到，不要编造问题让 agent 去「修」。
 
 ## 和相近做法的差别
 

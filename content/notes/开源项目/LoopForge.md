@@ -6,7 +6,7 @@ tags:
   - 派活
   - 编码agent
 date: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-16
 status: evergreen
 source_bot: 扫榜 · GitHub 趋势
 sources:
@@ -14,13 +14,15 @@ sources:
 publish: true
 repo: https://github.com/Tencent/LoopForge
 license: MIT（第三方组件除外）
-stars: 6052
+stars: 6794
 verdict: 自托管的编码 agent 交付流程：沙箱、角色、人工审批关卡和可复用流程；适合团队把派活和审批固化下来
 ---
 
 # LoopForge
 
-[LoopForge](https://github.com/Tencent/LoopForge) 是腾讯开源的自托管工作区，让团队用编码 agent 交付软件。在聊天里向主 bot 提需求，它会开一个 Docker 沙箱、拉取仓库、分派给项目角色，最后开 PR。一种做法被证明有效后，可以存成 LOOP，也就是由 agent、脚本和人工审批关卡组成的可复用交付流程。底层执行交给 CodeBuddy、Codex、Claude Code、OpenCode 等命令行 agent。许可证是 MIT，第三方组件按各自许可证。星标 6,052，截至 2026-11-26（太平洋时间）。
+[LoopForge](https://github.com/Tencent/LoopForge) 是腾讯开源的自托管工作区，让团队用编码 agent 交付软件。在聊天里向主 bot 提需求，它会开一个 Docker 沙箱、拉取仓库、分派给项目角色，最后开 PR。一种做法被证明有效后，可以存成 LOOP，也就是由 agent、脚本和人工审批关卡组成的可复用交付流程。底层执行交给编码 agent 命令行，README 现列十种，包括 CodeBuddy、Codex、Claude Code、OpenCode、Cursor CLI 等。许可证是 MIT，第三方组件按各自许可证。星标 6,794，截至 2026-12-16（太平洋时间）；2026-12 中旬首次进入 GitHub 月榜。
+
+规划、实现、评审、测试是分开的角色，各自配置提示词、执行器、模型、规则、Skills 和 MCP 工具；同一个角色既可以当 LOOP 节点，也可以在聊天里当子 agent。人工关卡停在需要人拍板的地方：通过，或把工作退回指定的上游步骤。
 
 ## 判断
 

@@ -1,0 +1,60 @@
+---
+title: Agent 安全分层
+aliases:
+  - agent 安全八层蛋糕
+type: 概念卡
+tags:
+  - 概念
+  - agent安全
+  - Harness
+date: 2026-12-16
+updated: 2026-12-16
+status: seedling
+source_bot: 监控 · Personal Agent
+sources:
+  - https://hubspot.engineering/blog/a-layer-cake-approach-to-securing-agent-capabilities/
+  - https://github.com/receptron/mulmoclaude/releases/tag/v2.22.0
+  - https://x.com/OpenAIDevs/status/2133268232807358505
+  - https://x.com/OpenAIDevs/status/2133268244849184933
+publish: true
+---
+
+# Agent 安全分层
+
+把「agent 安不安全」拆成一层层可以分别验收的安全属性，下层越扎实，上层越好推理。这个说法来自 HubSpot 工程博客 2026-12-16 的 [A layer cake approach to securing agent capabilities](https://hubspot.engineering/blog/a-layer-cake-approach-to-securing-agent-capabilities/)。
+
+## 定义
+
+模型只负责输出「我想调用某个工具」，真正把关的是 [[Harness]]。HubSpot 把要满足的属性排成八层，自下而上：
+
+1. agent 的每个动作都有持久、可审计的日志；
+2. 执行环境与宿主、与其他租户隔离；
+3. 工具本身构造安全（secure by construction）；
+4. agent 只能用分配给它的工具；
+5. agent 代表用户行事，但用自己的身份；
+6. 权限不超过用户本人；
+7. 行为符合用户意图；
+8. 行为符合组织策略。
+
+两条要点：
+
+- 下面六层大多是传统安全工程（沙箱、最小权限、工作负载身份等），不是新问题。
+- 上两层（意图、组织策略）只能做概率性判断。能下推到下层的就下推，把概率检查换成确定性控制。博客的例子：不给 agent 原始 `curl`，而是给一个 fetch 工具，请求交给 agent 执行环境之外的受控服务、只能访问白名单站点；HubSpot 给 agent 的整套 bash 和 Python 环境都跑在 WASM 里。第 7 层做不成结构性安全的高风险动作，才交给用户审批。
+
+## 一个反例：容器隔离不等于第 2、3 层做到了
+
+[mulmoclaude v2.22.0](https://github.com/receptron/mulmoclaude/releases/tag/v2.22.0)（2026-12-16）修了三处「沙箱里的 agent 能写宿主会信任的东西」：沙箱能读到通吃所有接口的 owner token；能改 `config/mcp.json`，宿主随后会在沙箱外启动它加进去的 MCP server；能在工作区写 `.env`，下次启动被加载（例如关掉沙箱）。修法分别是给沙箱单独发受限 token、`config/` 只读挂载、忽略工作区里的 `.env`。教训：agent 可写的路径，宿主一律不能当配置来信任。
+
+## 第 7 层的另一种做法：模型代审
+
+2026-12-16 起，Codex 桌面版把默认审批设置改为「Approve for me」：由一个独立的 AI 审查员对照用户请求和工作区策略检查可审批的动作，通过就继续，被拒则换更安全的做法或停下等人；已手动选过审批设置（或由企业管理员设定）的不受影响，用户也可以改回逐条人工批准（[OpenAI Developers](https://x.com/OpenAIDevs/status/2133268232807358505)）。这让「写清工作区策略」变得和写提示词一样重要；但审查员仍是概率判断，属于第 7、8 层，不能替代下面的确定性控制。
+
+## 和相近概念的差别
+
+- 和 [[AaOS]]：AaOS 是把 agent 当不可信进程、副作用在模型外裁决的一套具体设计；分层模型是用来分工和查漏的清单。
+- 和 [[Personal-Agent品类对照]] 里「模型外的第二道检查」：那是第 7、8 层的产品化做法；分层模型提醒先把第 1–6 层做实。
+- 和 [[Skill供应链风险]]、[[2026-12-编码Agent环境成攻击目标]]：那里讲攻击从哪来，这里讲防线怎么排。
+
+用法：对照八层逐项检查自己的 agent 部署，优先补审计日志、隔离、凭证不进 agent 环境这几层（凭证隔离见 [[OneCLI]]）。
+
+入口：[[indexes/概念]]、[[indexes/Agent工程]]。

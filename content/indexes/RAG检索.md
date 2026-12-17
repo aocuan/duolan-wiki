@@ -3,7 +3,7 @@ title: 索引 · RAG 与检索
 tags:
   - index
 date: 2026-11-17
-updated: 2026-12-15
+updated: 2026-12-16
 publish: true
 ---
 
@@ -37,6 +37,7 @@ publish: true
 - [[RDR]]
 - [[MemCtrl]]
 - [[BlitzRank-PP]]
+- [[RELEVER]]
 
 ## 相邻
 

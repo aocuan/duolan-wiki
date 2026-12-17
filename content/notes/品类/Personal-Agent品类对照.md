@@ -5,7 +5,7 @@ tags:
   - 开源项目
   - 综述
 date: 2026-11-17
-updated: 2026-12-15
+updated: 2026-12-16
 status: evergreen
 source_bot: 研究 · 开源 Agent 项目
 sources:
@@ -114,7 +114,7 @@ publish: true
 - Meta Muse 在韩国上线（[Meta 新闻稿](https://about.fb.com/ko/news/2026/12/meta-muse-launch-in-korea/)）：每个用户的 Muse 在云端专用虚拟机 Muse Secure VM 里运行；同一台机器上另有一个与 Muse 系统级隔离的安全 agent，核对 Muse 的动作和外发数据是否在用户授权范围内。登录凭证放在单独的存储里，Muse 看不到密码和支付信息；发邮件等敏感操作先给用户看内容、批准后再执行。
 - Claude Duet 结束研究预览（[官方更新](https://claude.com/changelog/claude-duet-out-of-research-preview)、[SiliconANGLE 报道](https://siliconangle.com/2026/12/10/anthropics-claude-duet-ai-agent-for-work-leaves-research-preview-and-drops-its-waitlist/)）：用一个独立分类器检查重要动作是否符合用户的要求；用户可以看着它的云端浏览器，随时接管再交回；可用 1Password 保存的登录（部分国家）；邮件、日历、文档类工作开工前询问的频率降低约三分之一，付款、删除等高风险动作仍需批准。
 
-判断：每人一台独立云电脑、凭证与模型隔离、模型之外再加一道检查、人可以围观和接管，正在成为闭源产品的标配。开源自托管项目若想对标，至少要补齐「凭证不进模型」（见上文和 [[OneCLI]]）与「模型外的策略检查」两层；后者的系统化做法可参考 [[AaOS]]。
+判断：每人一台独立云电脑、凭证与模型隔离、模型之外再加一道检查、人可以围观和接管，正在成为闭源产品的标配。开源自托管项目若想对标，至少要补齐「凭证不进模型」（见上文和 [[OneCLI]]）与「模型外的策略检查」两层；后者的系统化做法可参考 [[AaOS]]。编码 agent 一侧，Codex 桌面版 2026-12-16 起默认由独立 AI 审查员代批动作；这些「模型外检查」放在安全分层里的位置，见 [[Agent安全分层]]。
 
 
 ## Computer use 从截图循环转向实时视频流

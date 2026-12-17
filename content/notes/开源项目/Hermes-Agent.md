@@ -7,23 +7,26 @@ tags:
   - 开源项目
   - 个人网关
 date: 2026-11-17
-updated: 2026-12-08
+updated: 2026-12-16
 status: evergreen
 source_bot: 监控 · Personal Agent
 sources:
   - https://github.com/NousResearch/hermes-agent
   - https://hermes-agent.nousresearch.com
   - https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.0
+  - https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.6
+  - https://www.gadgetpilipinas.net/2026/12/hermes-mobile-app-ios-android/
+  - https://x.com/alexandrekerner/status/2133288614612111532
 publish: true
 repo: https://github.com/NousResearch/hermes-agent
 license: MIT（LICENSE 追加第三方凭证说明，GitHub 识别为 NOASSERTION）
-stars: 269409
+stars: 273606
 verdict: 开源个人助手里的另一块事实底座，可完全自部署；官方托管层是另外的产品，不要默认等于开源云
 ---
 
 # Hermes Agent
 
-[Hermes Agent](https://github.com/NousResearch/hermes-agent) 是 Nous Research 的开源个人助手。官网是 [hermes-agent.nousresearch.com](https://hermes-agent.nousresearch.com)。许可证正文是 MIT。星标 269,409，统计截至 2026-12-08（太平洋时间），仓库当天仍有推送。
+[Hermes Agent](https://github.com/NousResearch/hermes-agent) 是 Nous Research 的开源个人助手。官网是 [hermes-agent.nousresearch.com](https://hermes-agent.nousresearch.com)。许可证正文是 MIT。星标 273,606，统计截至 2026-12-16（太平洋时间），仓库当天仍有推送。
 
 ## 开源范围
 
@@ -41,6 +44,14 @@ verdict: 开源个人助手里的另一块事实底座，可完全自部署；�
 - **许可证说明**：LICENSE 在 MIT 正文后追加了「第三方凭证与 fork 说明」：fork 和再分发必须自备 Google Cloud OAuth client，不能沿用 Nous Research 的；GitHub 因此把许可证识别为 NOASSERTION。二次开发时注意凭证不能照搬。
 
 判断：开源部分仍可完全自部署，云端机器是官方托管服务，发布说明没有说云端部分开源。和 [[OpenClaw]] 相比，Hermes 更强调本地、SSH、云端一体的机器管理和跨机器群聊；「无人值守回合不能推 main」这条默认值，可作为常驻 agent 的通用护栏，见 [[长时间运行Agent的可靠性]]。
+
+## Hermes Mobile 正式上架（2026-12-16）
+
+Hermes Mobile（iOS / iPadOS / Android）结束测试，上架 App Store 和 Google Play（[Gadget Pilipinas 报道](https://www.gadgetpilipinas.net/2026/12/hermes-mobile-app-ios-android/)）。功能是聊天、定时 routine、连接外部服务、在手机上切换模型供应商；Machines 页可以在不同机器上的 agent 之间切换（自己的电脑、家用服务器、Hermes Cloud）。同日的 v1.0.5 把命名的 SSH 机器作为 agent 设备并加了 `hermes machines` 命令，[v1.0.6](https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.6) 修了 Hermes Cloud 中继模式下手机推送断开的问题。
+
+架构上手机只是网关的遥控端，agent 跑在自己的网关或 Hermes Cloud 上。社区给出的自托管接法（[X 上的教程](https://x.com/alexandrekerner/status/2133288614612111532)）：宿主机装 mobile connector 插件、让网关常驻，用 Tailscale serve 这类私网隧道把网关给手机访问，不要用会把 agent 暴露到公网的 funnel。注意两点：按这份教程，自托管模式下仍要登录 Nous 账号、注册 webapp 地址；主仓库 `apps/` 下只有桌面端等，没看到手机端源码，手机 App 不要当成开源部分。
+
+判断：和 [[OpenClaw]] 一样走「自托管 agent + 官方移动端」路线，自托管用户不搬上云也能在手机上用；依赖点是账号和手机 App 由厂商控制。
 
 ## 和相邻项目的差别
 

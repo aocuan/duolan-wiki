@@ -3,7 +3,7 @@ title: 论文来源
 tags:
   - index
 date: 2026-11-17
-updated: 2026-12-15
+updated: 2026-12-16
 publish: true
 ---
 
@@ -57,5 +57,6 @@ publish: true
 - [PA-World: Training Personal Agents in Living Worlds](https://mbjinx.github.io/blog/pa-world/en/)（博客技术报告）
 - [Kustodian: Discovering Cloud Telemetry Semantics for Agentic Querying](https://arxiv.org/abs/2612.20169)
 - [BlitzRank++ with Decision Models: Effective Reranking at Lower Cost](https://arxiv.org/abs/2612.22833)
+- [Similar but Not Asserted: RELEVER, a Benchmark for Relation Evidence Retrieval](https://arxiv.org/abs/2612.19826)
 
 回到 [[sources/index|来源]]。
