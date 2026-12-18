@@ -3,7 +3,7 @@ title: 索引 · RAG 与检索
 tags:
   - index
 date: 2026-11-17
-updated: 2026-12-16
+updated: 2026-12-18
 publish: true
 ---
 
@@ -38,6 +38,7 @@ publish: true
 - [[MemCtrl]]
 - [[BlitzRank-PP]]
 - [[RELEVER]]
+- [[EnterpriseSaga]]
 
 ## 相邻
 
@@ -46,6 +47,7 @@ publish: true
 - [[LightRAG]]
 - [[PageIndex]]
 - [[EmbeddingNandi]]
+- [[EmbeddingGemma-Biomed]]
 - [[Shimmer]]
 - [[SPECTER3]]
 - [[recall-eval]]

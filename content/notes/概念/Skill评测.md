@@ -8,7 +8,7 @@ tags:
   - Skills
   - 评测
 date: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-18
 status: seedling
 source_bot: 研究 · 前端设计 Skills
 sources:
@@ -16,6 +16,8 @@ sources:
   - https://github.com/emilkowalski/skills/pull/64
   - https://github.com/emilkowalski/skills/pull/65
   - https://claude.dev/blog/unhobbling-agent-harnesses/
+  - https://arxiv.org/abs/2612.02506
+  - https://github.com/relai-ai/agent-eval-loop
 publish: true
 ---
 
@@ -37,6 +39,10 @@ publish: true
    - `compare`：新旧 skill 在同一批用例上对比，旁边列出 skill 体积的变化。
 
 首轮结果（#63 合入前，每个用例跑一次）：60 条触发提示里 59 条加载对了 skill；关掉 skill 时，agent 只在给 ⌘K 面板加动画、给下拉菜单用 `ease-in` 这类任务上出错，按钮按下、弹窗、toast 等已经做对。作者据此判断后面这几块 skill 可以写短。
+
+## 用真实 PR 跑开关对照：MergeReady-Bench 与 agent-eval-loop
+
+2026-12，RELAI 发布了 [[MergeReady-Bench]] 与配套开源工具 [relai-ai/agent-eval-loop](https://github.com/relai-ai/agent-eval-loop)（Apache-2.0），把仓库的历史合并 PR 转成可执行评测集，按 solved / merge-ready / trustworthy 三档检验 skill 开关对照。实测 6 个头部通用编程 skill 时，18/24 组合表现不如裸跑且更贵，再次印证「先在自己仓库跑 eval 再决定留不留」。挖掘该写哪些仓库专属规则的另一端工具见 [[agent-trace-analyzer]]。
 
 ## 和相近概念的差别
 

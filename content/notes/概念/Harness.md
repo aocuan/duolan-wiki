@@ -5,7 +5,7 @@ tags:
   - 概念
   - Agent工程
 date: 2026-11-17
-updated: 2026-12-10
+updated: 2026-12-18
 status: evergreen
 source_bot: 研究 · Agentic 工程实践
 sources:
@@ -15,6 +15,7 @@ sources:
   - https://arxiv.org/abs/2612.13801
   - https://github.com/MiniMax-AI/minimax-code
   - https://claude.dev/blog/unhobbling-agent-harnesses/
+  - https://www.perplexity.ai/hub/blog/intelligence-architecture
 publish: true
 ---
 
@@ -53,5 +54,13 @@ Agent 出错，多数时候不是模型笨，而是套件没配好：缺工具�
 ## 旧补丁会变成成本
 
 Anthropic 2026-12-08 的《[Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/)》列了一批为老模型加、在新模型上只加成本的结构：验证仪式、每一步都评审、强制分派子 agent、写死步骤顺序、IMPORTANT / MUST 这类加重语气。规则文件里同样的问题见 [[规则文件腐烂]]，skill 层面怎么用评测找出没用的段落见 [[Skill评测]]。
+
+## 把 Harness 当计算机体系结构来做：RISC 原语、前缀缓存与异步压缩
+
+2026-12，Perplexity Frontier Research 总结通用 agent harness 的系统工程设计（[The emerging computer architecture of intelligence](https://www.perplexity.ai/hub/blog/intelligence-architecture)），将模型类比为按上下文生成小程序交给 Code Mode 执行的编译器，工具与环境状态对应指令集和存储层次。三条可复用结论（数字为厂商博文自报）：
+
+- **RISC 回归**：工具集保持精简、可组合的基础原语，而不是堆砌庞大而脆弱的高层工具列表。
+- **上下文即缓存层次**：保持前缀稳定以拉高 Prefix Cache 命中率（博文自报 Claude / GPT 分别从 90.9% / 89.3% 提到 94.8% / 93.8%），并用异步上下文压缩（async compaction）替代同步压缩，将单次阻塞时间从 39 秒压到 2.2 秒。缓存策略另见 [[Prompt缓存TTL]]。
+- **模型无关 harness**：上下文与工作记忆留在 harness 层，任务中途可切换不同厂商模型或做异构 actor-critic 协作。
 
 相关入口：[[indexes/Agent工程]]。

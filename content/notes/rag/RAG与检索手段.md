@@ -6,7 +6,7 @@ tags:
   - 检索
   - 综述
 date: 2026-11-17
-updated: 2026-12-16
+updated: 2026-12-18
 status: evergreen
 source_bot: 监控 · RAG 检索趋势
 sources:
@@ -123,6 +123,12 @@ RAG 没有消失，但「切块 → 向量 → top-k」已经不是讨论中心�
 ## 补充：关系证据检索上 late interaction 明显领先
 
 [[RELEVER]]（EACL 2027）专测「找明确陈述了某个实体关系的段落」：18 个检索器里最好的是 2021 年的 ColBERTv2，第二名也是 late interaction 模型；RTEB 排第一的 dense 模型只排第 11，通用榜单预测不了这类任务。需要「证据确实断言了某件事」的场景，优先试多向量，并用自家任务的小样本验证，不要只看榜单选模型。
+
+## 补充：2026-12-17 三条节点（决策模型双线突破、端侧垂直多模态、12 亿 token 企业基准）
+
+- **决策模型双线突破**：Salesforce Agentforce 的 Koa Decisions (Preview) 在 AA Decision Index v2.1 以 81 分登顶；同日上海 AI Lab（InternLM）以 Apache-2.0 开源 0.8B–27B 全尺寸 Sage-Decision-1.5。详见 [[决策模型检索]]。
+- **端侧离线垂直多模态 embedding**：Google DeepMind 发布 [[EmbeddingGemma-Biomed]]，将医学影像、临床文本与单细胞基因表达压进 768 维统一空间，LiteRT-LM 版小于 200 MB，适合医院内网离线 RAG。
+- **企业演化知识消歧基准**：[[EnterpriseSaga]] 构造 12.13 亿 token、跨 12 系统、18 个月的仿真企业库，发现多跳推理与全局信息综合存在系统排名反转，且背景噪音扩大会持续拉低全库检索表现。
 
 ## 值得读的公开材料
 

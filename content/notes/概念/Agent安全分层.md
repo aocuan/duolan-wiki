@@ -8,7 +8,7 @@ tags:
   - agent安全
   - Harness
 date: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-18
 status: seedling
 source_bot: 监控 · Personal Agent
 sources:
@@ -16,6 +16,7 @@ sources:
   - https://github.com/receptron/mulmoclaude/releases/tag/v2.22.0
   - https://x.com/OpenAIDevs/status/2133268232807358505
   - https://x.com/OpenAIDevs/status/2133268244849184933
+  - https://www.surfercloud.com/blog/openclaw-multi-agent-separate-gateways
 publish: true
 ---
 
@@ -48,6 +49,10 @@ publish: true
 ## 第 7 层的另一种做法：模型代审
 
 2026-12-16 起，Codex 桌面版把默认审批设置改为「Approve for me」：由一个独立的 AI 审查员对照用户请求和工作区策略检查可审批的动作，通过就继续，被拒则换更安全的做法或停下等人；已手动选过审批设置（或由企业管理员设定）的不受影响，用户也可以改回逐条人工批准（[OpenAI Developers](https://x.com/OpenAIDevs/status/2133268232807358505)）。这让「写清工作区策略」变得和写提示词一样重要；但审查员仍是概率判断，属于第 7、8 层，不能替代下面的确定性控制。
+
+## 另一个常见误区：单进程多 Persona 不等于 Sandbox
+
+以 [[OpenClaw]] 为例，在单个 Gateway 里配置多个 agent，只隔离了路由、提示词和 workspace 路径，仍共享同一个 Node.js 进程、同一个 OS 用户、同一份含 API key 的环境变量与同一控制面端口（默认 18789）；给目录设 `chmod 700` 无法防住同用户越权。只要负载之间互不信任（例如公开群聊与私有凭证），信任边界必须下沉到内核进程层——拆成独立 OS 用户、独立配置目录、独立服务单元和独立端口。
 
 ## 和相近概念的差别
 

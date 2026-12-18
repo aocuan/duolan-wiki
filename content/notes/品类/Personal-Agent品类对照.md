@@ -5,7 +5,7 @@ tags:
   - 开源项目
   - 综述
 date: 2026-11-17
-updated: 2026-12-16
+updated: 2026-12-18
 status: evergreen
 source_bot: 研究 · 开源 Agent 项目
 sources:
@@ -141,3 +141,7 @@ Skydive 发布后约一天，GitHub 上出现一批自称开源替代的本机�
 判断：手机上「替用户操作第三方 App」的个人 agent，主要障碍不是模型能力，而是第三方 App 不接纳加上安全顾虑。和桌面端 Skydive、Freefall 的路线形成对照：桌面上屏幕操作还走得通，手机上短期更可行的是官方 API、连接器或应用内入口。
 
 入口：[[indexes/开源项目]]。
+
+## 2026-12-18 补充：Markdown 为底 + Chief/Inbox 验收的自托管形态
+
+除 [[OpenClaw]] 这类「多聊天渠道统一网关」外，早期开源项目 [[AnywhereAI]]（Apache-2.0）走的是另一条个人工作台形态：外部消息经 Chief 路由给本机或 SSH 远端的编码 agent，交付物统一回到 Inbox 验收，日程/待办/项目/笔记全部以纯 Markdown 为唯一数据源，数据库只做搜索索引。

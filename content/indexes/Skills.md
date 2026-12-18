@@ -3,7 +3,7 @@ title: 索引 · Skills
 tags:
   - index
 date: 2026-11-17
-updated: 2026-12-10
+updated: 2026-12-18
 publish: true
 ---
 
@@ -23,6 +23,8 @@ Agent Skills 的定义、取舍、前端设计串法和相关论文。
 - [[icm-architect]]
 - [[Skills团队治理]]：skill 分层发布、默认开启集要小、升级靠评测
 - [[Skill评测]]：用触发和开关对照测出 skill 哪些段落还有用
+- [[openai-plugins|openai/plugins]]：Codex 官方插件规范，把 skills、MCP、hooks 和子代理统一打包
+- [[agent-trace-analyzer]]：从编码会话轨迹反推仓库规则与 skill
 
 ## 设计与论文
 
@@ -35,5 +37,7 @@ Agent Skills 的定义、取舍、前端设计串法和相关论文。
 - [[可打断动画]]
 - [[WikiSkill]]
 - [[Skill打包注意事项]]：别放 AGENTS.md、插件目录只收纯文本
+- [[Cinetic]]：代码驱动发布视频与动效的 agent skill
+- [[MergeReady-Bench]]：实测 6 大顶流编程 skill（18/24 组合更差且更贵）
 
 相邻主题：[[indexes/Agent工程]]、[[indexes/论文]]。回到 [[indexes/index|索引]]。

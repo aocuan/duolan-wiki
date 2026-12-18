@@ -3,7 +3,7 @@ title: 索引 · Agent 工程
 tags:
   - index
 date: 2026-11-17
-updated: 2026-12-16
+updated: 2026-12-18
 publish: true
 ---
 
@@ -35,5 +35,9 @@ publish: true
 - [[MiniMax-Code]]：厂商开源的完整编码 harness，主打省 token
 - [[AaOS]]：把 agent 当不可信进程，副作用在模型外裁决
 - [[2026-12-编码Agent环境成攻击目标]]：蠕虫投毒 agent 配置、暴露的 dev server 被用来偷 AI 编码工具凭证
+- [[无编排多Agent自愈闭环]]：Block 在公开频道用三角色 agent 不写编排代码跑通修 Bug 闭环
+- [[OpenCode]]：v2.6.0 放弃 Electron 转向 Rust + Rune 原生架构，多层 Subagent 与对齐厂商的自动压缩
+- [[MergeReady-Bench]]：实测 6 大顶流编程 skill 多数让 agent 更差且更贵，先跑 eval 再留
+- [[agent-trace-analyzer]]：用轨迹模型从本地编码会话日志反推规则与 skill
 
 相邻主题：[[indexes/Skills]]、[[indexes/开源项目]]。回到 [[indexes/index|索引]]。

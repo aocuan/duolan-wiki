@@ -5,7 +5,7 @@ tags:
   - 开源项目
   - 个人网关
 date: 2026-11-17
-updated: 2026-12-13
+updated: 2026-12-18
 status: evergreen
 source_bot: 研究 · OpenClaw 生态
 sources:
@@ -18,6 +18,7 @@ sources:
   - https://docs.openclaw.ai/releases/2026.12.6
   - https://docs.openclaw.ai/releases/2026.12.9
   - https://docs.openclaw.ai/concepts/compaction
+  - https://www.surfercloud.com/blog/openclaw-multi-agent-separate-gateways
 publish: true
 repo: https://github.com/openclaw/openclaw
 license: MIT
@@ -44,6 +45,10 @@ verdict: 本地自托管个人助手网关的标杆；不要把它当成团队�
 - **2026-12-06**：腾讯在深圳 ClawCon 宣布加入 OpenClaw 基金会的捐赠方，官方称其有全职维护者，且上传到 ClawHub 的 skill 和插件会经腾讯的 AI-Infra-Guard 接入 ClawScan 扫描。仓库仍是 MIT。
 - **2026-12-06，压缩（compaction）重写合入 main**（[PR #213437](https://github.com/openclaw/openclaw/pull/213437)，截至 2026-12-07 的 v2026.12.4 发布说明里还没有这一项）。PR 列出的旧问题：摘要写完后被截到 16,000 字符，而截掉的恰好是最新的决定和待办；约一半内容是代码贴进去的遥测、ID 片段和重复的用户消息；每次压缩都是对上一次摘要再摘要，按维护者回放真实会话，第一窗口里的事实经过三次压缩后只有约 17% 还答得出；另有多条互相竞争的压缩路径。新做法：统一成固定九节的结构化检查点，保留当前目标、待办、决定、约束和精确标识符；被压缩部分里用户自己的消息原文保留；检查点末尾告诉 agent 去会话历史里查漏掉的细节；摘要写完不再截断，超预算就重生成一次，保不住时标记质量降级。代价是每次压缩约多 15 秒。启示：长期在线的 agent 里，压缩是记忆系统的隐性一环，「摘要的摘要」会让损失越滚越大，见 [[长时间运行Agent的可靠性]]。
 - **v2026.12.9**：上面的压缩重写正式发布。内置会话压缩改为就地更新一份九段式任务状态检查点，按[官方文档](https://docs.openclaw.ai/concepts/compaction)，栏位包括目标、待处理请求（逐条引用原消息）、进行中、下一步、已完成、决定、约束（附来源）、精确标识（路径、命令、URL、ID、报错等逐字复制）和未核实（没人核对过的说法和结果）；没有内容的栏位写「(none)」，不删栏位。检查点带有限长度的原文引用和指向会话历史的指针，需要细节时用历史工具回查。官方也写明模型写的状态只是尽力而为，取决于保留的历史和允许的工具；保不住细节时会在聊天、`/compact` 回复和 `/status` 里提示「降级」。旧的压缩配置项、服务商侧压缩参数和插件压缩导出被移除，升级要跑 `openclaw doctor --fix` 迁移，自己维护压缩插件的要看迁移说明。启示：长任务 agent 的压缩正在从自由摘要转向「固定栏位 + 原文回查」，自建 agent 可以直接借鉴这几个栏位，尤其是「精确标识」和「未核实」，见 [[事件日志即记忆]]。
+
+## 单机多 Agent 隔离边界：Persona 不等于 Sandbox
+
+在单个 OpenClaw Gateway 配置里加第二个 agent，只做到了工作区、模型、权限配置和渠道绑定上的路由与人设隔离，**不是安全隔离**：所有 agent 共享同一个 Node.js 进程、同一个操作系统用户、同一份含 API key 的环境变量和同一个 WebUI 控制面端口（默认 18789）。仅给目录设 `chmod 700` 挡不住同 OS 用户下的越权访问。实操分界线：只区分工作流/人设用单 Gateway；只要两个负载互不信任（如对外公开群聊与私人凭证），必须拆成独立 OS 用户、独立配置目录、独立 systemd 单元和独立监听端口（[参考说明](https://www.surfercloud.com/blog/openclaw-multi-agent-separate-gateways)）。详见 [[Agent安全分层]]。
 
 ## 和相邻项目的差别
 

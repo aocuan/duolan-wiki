@@ -6,7 +6,7 @@ tags:
   - 前端
   - 综述
 date: 2026-11-17
-updated: 2026-12-14
+updated: 2026-12-18
 status: evergreen
 source_bot: 研究 · 前端设计 Skills
 sources:
@@ -135,6 +135,11 @@ publish: true
 2026-12-10，Impeccable 作者在 X 上发布 Impeccable Loop，放进付费的 Impeccable Pro（Mac app 和 web app）；作者称 Impeccable skill 本身继续免费开源。Loop 是给多 agent 并行开发用的「人类决策台」：agent 把只有人能拍板的事做成卡片推给人，人一次看一张，拍板后再唤醒对应的 agent。同日发布的 [Loop 0.2.8](https://github.com/pbakaus/impeccable/releases/tag/loop-v0.2.8) 能唤醒 Claude desktop、Codex app 和 [[t3code|T3 Code]] 会话。
 
 判断：Impeccable 由此分成两层，开源的设计词汇和检查（skill、CLI、扩展）负责拉新，付费的人机协作编排负责变现。设计类 skill 开始从「提示词包」转向「agent 工作流产品」。值得观察的是开源 skill 后面会不会越来越多地预设 Loop 存在。
+
+## 2026-12-17 补充：向上游调研与向下游动效视频延伸
+
+- **上游调研**：`emilkowalski/skills` 新增 `/ui-research`，先拿 4–6 个跨类真实产品实测行为、样式与动效参数再拍板，可串在前端生成与打磨之前，详见 [[UI打磨工作流]]。
+- **下游动效与代码视频**：[[Cinetic]] v3（`cinetic-studio`，MIT）把「品味」类 skill 从静态页面延伸到代码驱动的发布广告、更新视频和动画 UI，适合放在页面完成后的发布表达环节。
 
 ## 使用上的硬约束
 

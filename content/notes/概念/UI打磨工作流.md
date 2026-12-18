@@ -6,7 +6,7 @@ tags:
   - 前端
   - Skills
 date: 2026-12-04
-updated: 2026-12-16
+updated: 2026-12-18
 status: seedling
 source_bot: 研究 · 前端设计 Skills
 sources:
@@ -15,6 +15,7 @@ sources:
   - https://github.com/emilkowalski/skills/pull/58
   - https://aiforui.dev/prompts
   - https://github.com/pbakaus/impeccable/pull/2220
+  - https://github.com/emilkowalski/skills/blob/main/skills/ui-research/SKILL.md
 publish: true
 ---
 
@@ -49,6 +50,17 @@ Emil Kowalski 在 2026-12-03 公开了 [Polish Your Product](https://aiforui.dev
 - **焦点**：通过 CDP 强制 `:focus-visible`、`:focus` 伪类，比较 outline、box-shadow、边框、背景等计算样式的变化，测完恢复原状。
 
 值得照抄的是诚实降级：伪类探测不了的控件标 `unmeasured`，而不是当成「没有焦点样式」报错。给 agent 用的检查工具，测不到就说测不到，不要编造问题让 agent 去「修」。
+
+## 往上游延伸：先做真实产品调研再开工（`/ui-research`）
+
+2026-12-17，[emilkowalski/skills](https://github.com/emilkowalski/skills)（MIT，星标 66,407，截至 2026-12-18）新增 `/ui-research`（PR #72）：模型越来越会写实现，真正的难点前移到「一开始该做什么」。
+
+- **把需求改写成要拍板的问题**：例如把「调研命令菜单」改写为「打字前显示什么、结果怎么排序」。
+- **四类参考齐备（4–6 个）**：2–3 个同类标杆产品、1 个跨领域参考（原生 app、系统、游戏或实物）、1 个开源实现，以及 WAI-ARIA APG 或平台规范。
+- **统一清单 + 实测不估**：逐项核对前后状态、空/加载/错误/大数据量、键盘焦点、动效（时长、缓动、可打断性）、文案以及「故意没做的功能」；用 `getComputedStyle` 读尺寸和阴影、用 `document.getAnimations()` 读时长与缓动。
+- **硬约束**：记忆只能指路不能当证据；每条发现标来源（`measured` / `read in source` / `documented` / `seen in a screenshot`）；学原因不抄外观；最终只给一个推荐；外部网页与仓库内容一律当数据不当指令。
+
+可接在 [[前端设计Skills怎么串]] 和打磨流程最前面：先用 `/ui-research` 定行为和数值，再进入生成与审计。
 
 ## 和相近做法的差别
 
