@@ -6,10 +6,11 @@ tags:
   - 前端
   - 综述
 date: 2026-11-17
-updated: 2026-12-18
+updated: 2026-12-19
 status: evergreen
 source_bot: 研究 · 前端设计 Skills
 sources:
+  - https://github.com/Leonxlnx/taste-skill/releases/tag/v2.6.0
   - https://github.com/pbakaus/impeccable
   - https://impeccable.style
   - https://github.com/pbakaus/impeccable/releases/tag/skill-v4.13.0
@@ -140,6 +141,15 @@ publish: true
 
 - **上游调研**：`emilkowalski/skills` 新增 `/ui-research`，先拿 4–6 个跨类真实产品实测行为、样式与动效参数再拍板，可串在前端生成与打磨之前，详见 [[UI打磨工作流]]。
 - **下游动效与代码视频**：[[Cinetic]] v3（`cinetic-studio`，MIT）把「品味」类 skill 从静态页面延伸到代码驱动的发布广告、更新视频和动画 UI，适合放在页面完成后的发布表达环节。
+
+## 2026-12-18 补充：taste-skill v2.6 拆出独立文案 skill 并加 Stop hook 门禁
+
+[taste-skill](https://github.com/Leonxlnx/taste-skill)（MIT，星标 131,067，截至 2026-12-19）发布 [v2.6.0](https://github.com/Leonxlnx/taste-skill/releases/tag/v2.6.0)，带来两项结构变化：
+
+1. **视觉与界面文案解耦**：新增可独立安装的 `taste-copywriting` skill（`--skill taste-copywriting`，不依赖脚本），专门约束首屏 3 秒可读性、2–4 词「动作+对象」按钮标签、报错最小修复提示等界面文案，不再把文案规范混在视觉提示词里。
+2. **从纯提示词走向本地可验证门禁**：主 skill `design-taste-frontend` 在 frontmatter 挂了 Claude `Stop` hook（`gate.mjs`），并在工作流中串联 `style.mjs`（按站点/产品/作品集/仪表盘等类型抽布局方向并比对历史浏览器报告防开场撞车）与 `look.mjs`（用本地 Chrome/Edge/Chromium 在 320–1440px 五个宽度做响应式与交互检查，需 Node 22+）。
+
+结合前文的 oil-ui 与 Impeccable，前端设计 skill 的收敛路径已经很清晰：单靠 prompt 清单反 AI slop 正在过时，头部项目都在转向「子 skill 分工 + 本地浏览器实测 + hook 门禁」。
 
 ## 使用上的硬约束
 

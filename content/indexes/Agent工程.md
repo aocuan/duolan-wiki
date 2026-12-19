@@ -3,7 +3,7 @@ title: 索引 · Agent 工程
 tags:
   - index
 date: 2026-11-17
-updated: 2026-12-18
+updated: 2026-12-19
 publish: true
 ---
 
@@ -39,5 +39,6 @@ publish: true
 - [[OpenCode]]：v2.6.0 放弃 Electron 转向 Rust + Rune 原生架构，多层 Subagent 与对齐厂商的自动压缩
 - [[MergeReady-Bench]]：实测 6 大顶流编程 skill 多数让 agent 更差且更贵，先跑 eval 再留
 - [[agent-trace-analyzer]]：用轨迹模型从本地编码会话日志反推规则与 skill
+- [[Rattle]]：Anthropic 开源的类 Rust 依赖类型语言与 AnTT 证明助手（研究预览），形式化验证只保实现符合规约
 
 相邻主题：[[indexes/Skills]]、[[indexes/开源项目]]。回到 [[indexes/index|索引]]。
