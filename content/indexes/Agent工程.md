@@ -3,7 +3,7 @@ title: 索引 · Agent 工程
 tags:
   - index
 date: 2026-11-17
-updated: 2026-12-19
+updated: 2026-12-20
 publish: true
 ---
 
@@ -40,5 +40,6 @@ publish: true
 - [[MergeReady-Bench]]：实测 6 大顶流编程 skill 多数让 agent 更差且更贵，先跑 eval 再留
 - [[agent-trace-analyzer]]：用轨迹模型从本地编码会话日志反推规则与 skill
 - [[Rattle]]：Anthropic 开源的类 Rust 依赖类型语言与 AnTT 证明助手（研究预览），形式化验证只保实现符合规约
+- [[2026-12-模型护栏误杀与单任务API成本]]：Opus 5.5 生物安全误杀与 Fable 5.2 单任务成本脱节，推动按任务计费评估与跨厂商回退
 
 相邻主题：[[indexes/Skills]]、[[indexes/开源项目]]。回到 [[indexes/index|索引]]。

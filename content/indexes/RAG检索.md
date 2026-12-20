@@ -3,7 +3,7 @@ title: 索引 · RAG 与检索
 tags:
   - index
 date: 2026-11-17
-updated: 2026-12-18
+updated: 2026-12-20
 publish: true
 ---
 
@@ -46,6 +46,7 @@ publish: true
 - [[Agent记忆与聊天记录工具]]
 - [[LightRAG]]
 - [[PageIndex]]
+- [[Knolo]]
 - [[EmbeddingNandi]]
 - [[EmbeddingGemma-Biomed]]
 - [[Shimmer]]
