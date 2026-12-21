@@ -8,7 +8,7 @@ tags:
   - agent安全
   - Harness
 date: 2026-12-16
-updated: 2026-12-18
+updated: 2026-12-21
 status: seedling
 source_bot: 监控 · Personal Agent
 sources:
@@ -17,6 +17,8 @@ sources:
   - https://x.com/OpenAIDevs/status/2133268232807358505
   - https://x.com/OpenAIDevs/status/2133268244849184933
   - https://www.surfercloud.com/blog/openclaw-multi-agent-separate-gateways
+  - https://github.com/NVIDIA/NOCA
+  - https://research.nvidia.com/ai-security/five-controls-help-keep-computer-use-agents-within-scope
 publish: true
 ---
 
@@ -63,3 +65,5 @@ publish: true
 用法：对照八层逐项检查自己的 agent 部署，优先补审计日志、隔离、凭证不进 agent 环境这几层（凭证隔离见 [[OneCLI]]）。
 
 入口：[[indexes/概念]]、[[indexes/Agent工程]]。
+
+- 桌面 / computer-use 场景的工程参考实现可见 [[NOCA]]：通过权限与凭据分离、观测绑定动作（乐观并发防 TOCTOU）、断网对账替代盲目重放、精确调用审批与证据门控完成五道模型外部控制，把安全边界下沉到确定性 harness 层。

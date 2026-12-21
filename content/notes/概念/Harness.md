@@ -5,7 +5,7 @@ tags:
   - 概念
   - Agent工程
 date: 2026-11-17
-updated: 2026-12-18
+updated: 2026-12-21
 status: evergreen
 source_bot: 研究 · Agentic 工程实践
 sources:
@@ -16,6 +16,7 @@ sources:
   - https://github.com/MiniMax-AI/minimax-code
   - https://claude.dev/blog/unhobbling-agent-harnesses/
   - https://www.perplexity.ai/hub/blog/intelligence-architecture
+  - https://github.com/google-research/harness2
 publish: true
 ---
 
@@ -62,5 +63,7 @@ Anthropic 2026-12-08 的《[Unhobbling agent harnesses](https://claude.dev/blog/
 - **RISC 回归**：工具集保持精简、可组合的基础原语，而不是堆砌庞大而脆弱的高层工具列表。
 - **上下文即缓存层次**：保持前缀稳定以拉高 Prefix Cache 命中率（博文自报 Claude / GPT 分别从 90.9% / 89.3% 提到 94.8% / 93.8%），并用异步上下文压缩（async compaction）替代同步压缩，将单次阻塞时间从 39 秒压到 2.2 秒。缓存策略另见 [[Prompt缓存TTL]]。
 - **模型无关 harness**：上下文与工作记忆留在 harness 层，任务中途可切换不同厂商模型或做异构 actor-critic 协作。
+
+- **可自动演化的 Harness**：[[Harness2|Harness²]]（Google Research）开始把 harness 本身做成可递归优化的对象，分为任务级（Propose–Probe–Compose 对比轨迹）和跨任务级（持久化改进层）两层演化。
 
 相关入口：[[indexes/Agent工程]]。

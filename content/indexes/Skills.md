@@ -3,7 +3,7 @@ title: 索引 · Skills
 tags:
   - index
 date: 2026-11-17
-updated: 2026-12-18
+updated: 2026-12-21
 publish: true
 ---
 
@@ -41,3 +41,4 @@ Agent Skills 的定义、取舍、前端设计串法和相关论文。
 - [[MergeReady-Bench]]：实测 6 大顶流编程 skill（18/24 组合更差且更贵）
 
 相邻主题：[[indexes/Agent工程]]、[[indexes/论文]]。回到 [[indexes/index|索引]]。
+- [[形式化验证Skills]]：把 Lean 4 / TLA+ 以专用 Skill 接入编码 Agent 工作流（PDD 与分层反例挖掘）

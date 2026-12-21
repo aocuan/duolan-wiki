@@ -5,7 +5,7 @@ tags:
   - 开源项目
   - 会话控制面
 date: 2026-11-17
-updated: 2026-12-06
+updated: 2026-12-21
 status: evergreen
 source_bot: 研究 · 开源 Agent 项目
 sources:
@@ -15,10 +15,14 @@ sources:
   - https://github.com/LodyAI/Lody/releases/tag/lody-cli-v0.119.0
   - https://github.com/LodyAI/Lody/releases/tag/lody-electron-v0.119.0
   - https://github.com/LodyAI/Lody/releases/tag/lody-mobile-v0.119.0
+  - https://github.com/LodyAI/Lody/releases/tag/lody-cli-v0.123.0
+  - https://github.com/LodyAI/Lody/pull/3066
+  - https://github.com/LodyAI/Lody/pull/4688
+  - https://github.com/LodyAI/Lody/pull/4784
 publish: true
 repo: https://github.com/LodyAI/Lody
 license: Apache-2.0
-stars: 1905
+stars: 1958
 verdict: 本地调度已有编码 agent 可用；团队和跨设备同步不要按完整自托管来预期
 ---
 
@@ -26,7 +30,7 @@ verdict: 本地调度已有编码 agent 可用；团队和跨设备同步不要�
 
 [Lody](https://github.com/LodyAI/Lody) 是给团队用的编码 agent 共享工作台。它不自己卖模型，而是用 ACP 把已经在跑的 Claude Code、Codex 等接到统一的会话上，再从桌面、手机、Web 或命令行去调度。可以共享对话、差异和权限审批。官网是 [lody.ai](https://lody.ai)。
 
-许可证是 Apache-2.0。星标 1,905，统计截至 2026-12-06（太平洋时间），仓库当天仍有推送。
+许可证是 Apache-2.0。星标 1,958，统计截至 2026-12-21。
 
 ## 开源范围
 
@@ -46,6 +50,13 @@ verdict: 本地调度已有编码 agent 可用；团队和跨设备同步不要�
 开源边界在这一版没有看到变化：托管同步后端和 Web 仍按闭源。
 
 因此：已经在用编码 CLI、想把多个 agent 会话收拢来的人，可以试用。若需求是团队共用会话并且完全自托管，不要按跨设备宣传来预期。
+
+
+2026-12-20 发布的 0.123.0（cli / electron / mobile 同版）带来三项架构与安全变化：
+
+- **可选 Rust CLI/daemon 运行时**：`apps/cli-rs` 合入主分支，附带跨平台 E2EE runtime 与移动端 UniFFI；默认仍关闭，桌面与 CLI 需设 `LODY_CLI_RUNTIME=rust` 启用（连续崩溃 3 次自动退回 Node CLI），移动端在开发者模式中开启。CLI/daemon 密钥不再依赖系统钥匙串，改为仅所有者可读写的文件（0700 目录 / 0600 文件，带符号链接检查；Windows 使用仅所有者 DACL）；Electron 的 safeStorage 未变。
+- **Code Collab v3 改为按需分页读取**：不再发布完整文件索引；加密工作区的远程读取改走签名 RPC，仅经认证的机器所有者可发现，回复密钥绑定目标与设备身份。
+- **收紧加密工作区的明文出口**：E2EE 下禁用工作区数据导入导出、`workflow.zip` 明文导出前要求确认、模拟器预览对只读访客关闭、远程预览隧道提示走明文中继，CLI 导出目录与文件权限收紧至 0700/0600。
 
 ## 和相邻项目的差别
 

@@ -3,7 +3,7 @@ title: 索引 · Agent 工程
 tags:
   - index
 date: 2026-11-17
-updated: 2026-12-20
+updated: 2026-12-21
 publish: true
 ---
 
@@ -43,3 +43,6 @@ publish: true
 - [[2026-12-模型护栏误杀与单任务API成本]]：Opus 5.5 生物安全误杀与 Fable 5.2 单任务成本脱节，推动按任务计费评估与跨厂商回退
 
 相邻主题：[[indexes/Skills]]、[[indexes/开源项目]]。回到 [[indexes/index|索引]]。
+- [[Harness2|Harness²]]：递归式 Agent Harness 优化框架
+- [[NOCA]]：Computer-Use Agent 五道外部确定性安全防线
+- [[形式化验证Skills]]：把 Lean 4 / TLA+ 接入编码 Agent 工作流
