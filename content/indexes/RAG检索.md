@@ -3,7 +3,7 @@ title: 索引 · RAG 与检索
 tags:
   - index
 date: 2026-11-17
-updated: 2026-12-21
+updated: 2026-12-22
 publish: true
 ---
 
@@ -17,6 +17,7 @@ publish: true
 - [[WeMM-Embedding]]：全模态开放权重 embedding（项目卡）
 - [[Agentic搜索]]
 - [[MUVERA均值中心化]]
+- [[记忆夜间和解]]
 
 ## 论文
 
@@ -43,6 +44,9 @@ publish: true
 - [[Count-Bytes-Not-Vectors]]
 - [[ImpliRead]]
 - [[J2List]]
+- [[IMPRINT]]
+- [[Monotonic-Retrieval-Paradox]]
+- [[Racine]]
 
 ## 相邻
 

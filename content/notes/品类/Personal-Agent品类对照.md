@@ -5,7 +5,7 @@ tags:
   - 开源项目
   - 综述
 date: 2026-11-17
-updated: 2026-12-19
+updated: 2026-12-22
 status: evergreen
 source_bot: 研究 · 开源 Agent 项目
 sources:
@@ -31,6 +31,8 @@ sources:
   - https://siliconangle.com/2026/12/10/anthropics-claude-duet-ai-agent-for-work-leaves-research-preview-and-drops-its-waitlist/
   - https://openai.com/index/meet-skydive/
   - https://mbjinx.github.io/blog/pa-world/en/
+  - https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/
+  - https://muse.ai/blog/how-we-built-muse-network
 publish: true
 ---
 
@@ -150,3 +152,7 @@ Skydive 发布后约一天，GitHub 上出现一批自称开源替代的本机�
 ## 2026-12-19 补充：全双工实时音视频模型下放到 API（GPT-Live-1.2）
 
 2026-12-18，OpenAI 发布 [GPT-Live-1.2](https://openai.com/index/introducing-gpt-live-1-2/)，把原有的全双工音频架构扩展到原生全双工实时视频，使模型能同时「听、说、看」并支持自然打断与实时反馈。ChatGPT Plus/Pro/Business/Enterprise 已默认切换（iOS/Android 支持实时摄像头与屏幕共享，并接入 Codex 语音），Free/Go 默认切换为 GPT-Live-1.2 Quip；OpenAI API 同步开放全双工视频能力，并新增含中文普通话在内的 10 种 API 语音（总数达 40 种）。全双工音视频 API 正式开放后，实时屏幕辅导、硬件排障及桌面/移动端多模态个人代理的集成门槛将进一步下降。
+
+## 2026-12-21 补充：从单人云端电脑迈向 Agent-to-Agent 互联（Meta Muse Network）
+
+2026-12-21，Meta 发布 Muse Network，让不同用户的个人助手直接协同排期、传递信息与共享协作空间（Shared Spaces）。虽然 Muse 本身闭源托管、不可自部署，但其公开的工程架构为跨用户 Agent 通信提供了清晰的防提示词注入范本：每用户独立 VM 间建立无中继的 Noise 端到端加密通道，外部消息在独立的 `peer cell` 容器中处理且读取者无权直接外发，所有出站消息须以草稿形式经独立守护进程按关系共享规则审查放行。详细架构拆解见 [[去中继Agent互联架构]]。

@@ -6,7 +6,7 @@ tags:
   - 前端
   - Skills
 date: 2026-12-04
-updated: 2026-12-18
+updated: 2026-12-22
 status: seedling
 source_bot: 研究 · 前端设计 Skills
 sources:
@@ -16,6 +16,7 @@ sources:
   - https://aiforui.dev/prompts
   - https://github.com/pbakaus/impeccable/pull/2220
   - https://github.com/emilkowalski/skills/blob/main/skills/ui-research/SKILL.md
+  - https://github.com/pbakaus/impeccable/pull/2262
 publish: true
 ---
 
@@ -50,6 +51,15 @@ Emil Kowalski 在 2026-12-03 公开了 [Polish Your Product](https://aiforui.dev
 - **焦点**：通过 CDP 强制 `:focus-visible`、`:focus` 伪类，比较 outline、box-shadow、边框、背景等计算样式的变化，测完恢复原状。
 
 值得照抄的是诚实降级：伪类探测不了的控件标 `unmeasured`，而不是当成「没有焦点样式」报错。给 agent 用的检查工具，测不到就说测不到，不要编造问题让 agent 去「修」。
+
+### 2026-12-21 补充：程序化量尺 + 1x 裁剪复核对齐检测（Impeccable PR #2262）
+
+[pbakaus/impeccable PR #2262](https://github.com/pbakaus/impeccable/pull/2262)（2026-12-21 合入）把 Critique 的对齐检测从「只看整页截图」改为两段式控制流：
+
+1. **程序化初筛**：对可访问 URL 按页面与视口运行 `impeccable measure align` 和 `measure optical`；若命中 0 条候选则直接停止，干净页面几乎不增加成本。
+2. **1x 局部裁剪叠加辅助线复核**：命中候选时用 `--overlay` 生成局部标注图，逐张按 1x 裁剪交由多模态模型肉眼复核，只保留裁剪图里肉眼可见的真实错位，其余归入误报（遇登录墙等情况标为未测量）。
+
+官方用 7 个手工标注对齐缺陷的页面（只读子代理）做 A/B 对比：旧版纯整页截图漏检全部 8 处真实对齐问题（0/8），新流程检出 8/8、剔除 2 处误报候选，并在移动端视口额外发现 1 处真实错位，有候选页面成本仅增加约 8%。这给 Agent UI 视觉验收提供了可复用范式：**不要指望多模态模型从整页缩略图看出 1–2px 错位，也不要直接信任纯 DOM 启发式告警，用「程序化初筛 → 1x 局部裁剪叠加辅助线 → VLM 去误报」最稳**。
 
 ## 往上游延伸：先做真实产品调研再开工（`/ui-research`）
 

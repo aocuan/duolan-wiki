@@ -3,7 +3,7 @@ title: 索引 · Agent 工程
 tags:
   - index
 date: 2026-11-17
-updated: 2026-12-21
+updated: 2026-12-22
 publish: true
 ---
 
@@ -21,6 +21,7 @@ publish: true
 - [[隐藏的Agent指令]]：网页里只写给 agent 看的隐藏文字，按不可信输入处理
 - [[审查回放评测]]：用历史 bug PR 回放测 AI 代码审查的召回和噪音，审查规则要在自家 bug 上证明有用
 - [[Agent安全分层]]：审计、隔离、安全工具、身份、权限、意图、组织策略八层，能下推的概率检查换成确定性控制
+- [[去中继Agent互联架构]]：跨用户 Agent-to-Agent 互联的无中继端到端加密与读写分离沙箱
 
 ## 综述
 
@@ -46,3 +47,4 @@ publish: true
 - [[Harness2|Harness²]]：递归式 Agent Harness 优化框架
 - [[NOCA]]：Computer-Use Agent 五道外部确定性安全防线
 - [[形式化验证Skills]]：把 Lean 4 / TLA+ 接入编码 Agent 工作流
+- [[jcode]]：Rust 编写的多编码 Agent 并行运行底座

@@ -8,7 +8,7 @@ tags:
   - agent安全
   - Harness
 date: 2026-12-16
-updated: 2026-12-21
+updated: 2026-12-22
 status: seedling
 source_bot: 监控 · Personal Agent
 sources:
@@ -67,3 +67,4 @@ publish: true
 入口：[[indexes/概念]]、[[indexes/Agent工程]]。
 
 - 桌面 / computer-use 场景的工程参考实现可见 [[NOCA]]：通过权限与凭据分离、观测绑定动作（乐观并发防 TOCTOU）、断网对账替代盲目重放、精确调用审批与证据门控完成五道模型外部控制，把安全边界下沉到确定性 harness 层。
+- 跨用户 Agent-to-Agent 互联场景的工程参考实现可见 [[去中继Agent互联架构]]（Meta Muse Network）：通过 VM-to-VM 无中继端到端加密与 `peer cell` 读写分离沙箱，把提示词注入的「读外部输入」与「对外发信」在进程和容器层彻底切开。

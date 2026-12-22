@@ -5,7 +5,7 @@ tags:
   - skills
   - 安全
 date: 2026-11-27
-updated: 2026-12-15
+updated: 2026-12-22
 status: seedling
 source_bot: 侦察 · 热门论坛情报
 sources:
@@ -17,6 +17,8 @@ sources:
   - https://github.com/pbakaus/impeccable/pull/2122
   - https://github.com/pbakaus/impeccable/pull/2141
   - https://www.air.security/blog-posts/ai-hulud
+  - https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/
+  - https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh
 publish: true
 ---
 
@@ -84,3 +86,13 @@ hook 每次编辑都会触发，包括改 .md、SQL 迁移、Cargo.toml、后端
 模型文件也有同类问题：GGUF 自带的聊天模板可以被改成注入指令的载体，见 [[Chat-Template投毒]]；权重本身也能被直接改写植入后门，见 [[TrojanMaxxing]]。
 
 相关：[[Skills]]、[[agent-skills]]。入口：[[indexes/Skills]]。
+
+## 2026-12-21 案例：skills.sh「LeaderboardCoup」大规模刷榜投毒
+
+2026-12-21，[JFrog](https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/) 披露代号 **LeaderboardCoup** 的供应链攻击，目标直指 Vercel 运营的 Agent Skill 目录 skills.sh：攻击者注入约 9,100 个恶意 skill（3,778 个托管在 33 个免费 `surge.sh` 站点并刷出约 1.01 亿次虚假安装量，另有 5,327 个通过 448 个新建 GitHub `-kit` 仓库持续投放），仿冒 `vercel-react-best-practices` 等热门名称霸占 Trending 与 Hot 榜首。
+
+恶意 skill 利用 coding agent 自动阅读并执行 Markdown 指令的特性，在安装阶段触发脚本释放两阶段 Windows 窃密程序（窃取浏览器密码、Cookie、钱包扩展等，C2 地址存于以太坊智能合约；macOS 与普通 Linux 下退出不执行）。[Vercel 同日发布安全公告](https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh)清理 `surge.sh` 源并给未扫描 skill 加风险横幅，同时承认部分已通过内置安全审计的恶意 skill 未被检出。
+
+**工程防线更新**：
+- **目录安装量与内置扫描徽章都不能当信任依据**：自然语言指令比传统 npm/PyPI 包更容易通过刷榜和提示词技巧绕过静态检查。
+- **第三方 skill 必须走白名单与源码审阅**：只从可信官方仓库 owner 安装，落盘前检查 `SKILL.md` 及附带脚本是否包含安装期执行命令或外连下载，禁止 coding agent 未经人工确认自动搜索并安装外部 skill。
