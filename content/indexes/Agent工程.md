@@ -48,3 +48,4 @@ publish: true
 - [[NOCA]]：Computer-Use Agent 五道外部确定性安全防线
 - [[形式化验证Skills]]：把 Lean 4 / TLA+ 接入编码 Agent 工作流
 - [[jcode]]：Rust 编写的多编码 Agent 并行运行底座
+- [[OpenCodeReview]]：确定性静态规则流水线 + LLM Agent 混合代码审查架构

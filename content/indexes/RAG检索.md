@@ -72,3 +72,8 @@ publish: true
 按期补充写在 [[notes/趋势/index|趋势]]，例如 [[2026-W46-RAG]]、[[2026-W47-RAG]]、[[2026-W48-RAG]]、[[2026-W49-RAG]]、[[2026-W50-RAG]]。回到 [[indexes/index|索引]]。
 - [[SpannerCG]]
 - [[2026-W51-RAG]]
+- [[Constella]]
+- [[FISA]]
+- [[Hidden-Positives-MegaCode]]
+- [[OVHead]]
+- [[JevRerank]]

@@ -6,7 +6,7 @@ tags:
   - 前端
   - 综述
 date: 2026-11-17
-updated: 2026-12-19
+updated: 2026-12-23
 status: evergreen
 source_bot: 研究 · 前端设计 Skills
 sources:
@@ -46,6 +46,8 @@ sources:
   - https://github.com/pbakaus/impeccable/pull/2122
   - https://impeccable.style/changelog/
   - https://aiforui.dev/prompts
+  - https://github.com/oil-oil/oil-ui/releases/tag/v0.38.0
+  - https://github.com/oil-oil/oil-ui/blob/main/references/goal-directives.md
 publish: true
 ---
 
@@ -159,3 +161,7 @@ publish: true
 - 星标高的设计 skill 更新很快，安装来源只认官方仓库，不要下来路不明的压缩包。这条和 [[薄技能与重框架]] 里的安全提醒是同一类问题。
 
 11 月月榜里这类设计技能的热度，见 [[2026-11-GitHub扫榜]]。相关概念见 [[Skills]]。入口：[[indexes/Skills]]。
+
+## 2026-12-23 补充：单入口目标式指令与防越界停止条件（oil-ui v0.38.0）
+
+[oil-ui](https://github.com/oil-oil/oil-ui)（MIT，星标 4,795，截至 2026-12-23）在 v0.38.0 新增 `references/goal-directives.md`，用 7 个单词目标指令搭配「不能动什么 + 何时停」负向边界表、跨页治理两轮制与可截图验收微契约约束 Agent，避免收到「优化/简化页面」时顺手改骨架或删业务字段。详见 [[UI-Skill目标式指令]]。

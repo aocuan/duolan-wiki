@@ -5,7 +5,7 @@ tags:
   - 概念
   - Agent工程
 date: 2026-11-17
-updated: 2026-12-21
+updated: 2026-12-23
 status: evergreen
 source_bot: 研究 · Agentic 工程实践
 sources:
@@ -17,6 +17,8 @@ sources:
   - https://claude.dev/blog/unhobbling-agent-harnesses/
   - https://www.perplexity.ai/hub/blog/intelligence-architecture
   - https://github.com/google-research/harness2
+  - https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/
+  - https://github.com/alibaba/open-code-review
 publish: true
 ---
 
@@ -67,3 +69,8 @@ Anthropic 2026-12-08 的《[Unhobbling agent harnesses](https://claude.dev/blog/
 - **可自动演化的 Harness**：[[Harness2|Harness²]]（Google Research）开始把 harness 本身做成可递归优化的对象，分为任务级（Propose–Probe–Compose 对比轨迹）和跨任务级（持久化改进层）两层演化。
 
 相关入口：[[indexes/Agent工程]]。
+
+## 2026-12-23 补充：极简自扩展内核与确定性前置流水线
+
+- **Coding Harness 独立成赛道**：Earendil 获 2,500 万美元种子轮并发布 [[Pi]] 生态的开源 agentic OS「Pi Roam」alpha，主张「极简内核 + 按需自扩展（tight core, you make it your own）」——不预设重型内置模式或依赖第三方 skill 市场，缺小工具时让模型现场编写并加载，减少黑盒与供应链暴露面。团队因此需要重新区分「必须沉淀为共享规约的标准 Skill」与「让 agent 按需现写的小工具」。
+- **确定性前置分工**：[[OpenCodeReview]]（Apache-2.0）在代码审查场景给出了另一条典型设计：先用静态规则做确定性拦截与派发，再把跨文件语义审查交给 LLM Agent，避免用非确定性推理替代静态检查。

@@ -6,7 +6,7 @@ tags:
   - 前端
   - Skills
 date: 2026-12-04
-updated: 2026-12-22
+updated: 2026-12-23
 status: seedling
 source_bot: 研究 · 前端设计 Skills
 sources:
@@ -79,3 +79,5 @@ Emil Kowalski 在 2026-12-03 公开了 [Polish Your Product](https://aiforui.dev
 - 每一步都要求可验证的证据，和 [[操作后状态校验]]、[[布局偏移排查]] 是同一类原则。
 
 入口：[[indexes/概念]]、[[indexes/Skills]]。
+
+若希望单入口 UI Skill 在接收「优化/简化/统一」等宽泛指令时不越界改骨架或删业务字段，可叠加 [[UI-Skill目标式指令]] 的目标词路由与负向边界表。

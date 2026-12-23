@@ -8,7 +8,7 @@ tags:
   - agent安全
   - Harness
 date: 2026-12-16
-updated: 2026-12-22
+updated: 2026-12-23
 status: seedling
 source_bot: 监控 · Personal Agent
 sources:
@@ -19,6 +19,9 @@ sources:
   - https://www.surfercloud.com/blog/openclaw-multi-agent-separate-gateways
   - https://github.com/NVIDIA/NOCA
   - https://research.nvidia.com/ai-security/five-controls-help-keep-computer-use-agents-within-scope
+  - https://www.cyera.com/research/0work-sandbox-to-host-escape-chain-in-claude-cowork
+  - https://arxiv.org/abs/2612.30341
+  - https://openrouter.ai/blog/announcements/verified-zdr/
 publish: true
 ---
 
@@ -68,3 +71,9 @@ publish: true
 
 - 桌面 / computer-use 场景的工程参考实现可见 [[NOCA]]：通过权限与凭据分离、观测绑定动作（乐观并发防 TOCTOU）、断网对账替代盲目重放、精确调用审批与证据门控完成五道模型外部控制，把安全边界下沉到确定性 harness 层。
 - 跨用户 Agent-to-Agent 互联场景的工程参考实现可见 [[去中继Agent互联架构]]（Meta Muse Network）：通过 VM-to-VM 无中继端到端加密与 `peer cell` 读写分离沙箱，把提示词注入的「读外部输入」与「对外发信」在进程和容器层彻底切开。
+
+## 2026-12-23 补充：Cyera 0Work（Claude Cowork 沙箱逃逸链）与外围防线
+
+- **VM 隔离不等于宿主机隔离（Cyera 0Work）**：2026-12-21，Cyera Research 披露 Claude Cowork macOS 桌面端的沙箱逃逸链（0Work）：攻击者无需突破 Apple Hypervisor，而是利用 Linux guest 内核提权漏洞（CVE-2026-43284）拿到沙箱 root，读取 `sdk-daemon` 内存中的用户 OAuth 凭证、对话记忆与本地代理签名密钥；随后在 guest 内伪造模型 API 响应并注入工具调用，诱导宿主机客户端把命令派发给已授权的本机 MCP（如 Desktop Commander），在宽松审批配置下实现无交互宿主机命令执行（另存在向共享输出目录写入 `.terminal` 文件的旁路）。架构教训很明确：只要模型响应通道经过沙箱内可被篡改的组件，且宿主机挂着高权限本地工具，任何一次 guest 提权都能顺着合法工具链打穿宿主机。长期解法要求模型响应在沙箱外部独立鉴权，并对宿主机本地工具保持最小权限与显式确认。
+- **停止决策也是安全面**：[[FISA]] 证明迭代/Agentic RAG 若完全由模型决定何时停止检索，可被纯查询侧攻击放缩为 DoS 资源耗尽，需要独立于模型输出的语义进展守卫与硬步数兜底。
+- **推理链路隐私层**：请求离开本地后进入外部模型网关时，合同承诺已不足以防止日志与缓存静默留存，需关注 [[可验证零数据留存]]（Verified ZDR）的季度审计与主动金丝雀探测机制。

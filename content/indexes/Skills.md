@@ -42,3 +42,5 @@ Agent Skills 的定义、取舍、前端设计串法和相关论文。
 
 相邻主题：[[indexes/Agent工程]]、[[indexes/论文]]。回到 [[indexes/index|索引]]。
 - [[形式化验证Skills]]：把 Lean 4 / TLA+ 以专用 Skill 接入编码 Agent 工作流（PDD 与分层反例挖掘）
+- [[UI-Skill目标式指令]]：单入口 UI Skill 用目标词路由与负向边界表防越界（oil-ui v0.38.0）
+- [[OpenCodeReview]]：静态规则前置拦截 + LLM Agent 跨文件语义审查的混合代码审查 CLI
