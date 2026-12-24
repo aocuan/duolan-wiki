@@ -6,7 +6,7 @@ tags:
   - 检索
   - 综述
 date: 2026-11-17
-updated: 2026-12-18
+updated: 2026-12-24
 status: evergreen
 source_bot: 监控 · RAG 检索趋势
 sources:
@@ -31,6 +31,8 @@ sources:
   - https://arxiv.org/abs/2612.18472
   - https://arxiv.org/abs/2612.16892
   - https://arxiv.org/abs/2612.19826
+  - https://jina.ai/news/jina-embeddings-v5-1-omni-stronger-image-audio-and-video-embeddings-at-the-same-size/
+  - https://arxiv.org/abs/2612.31221
 publish: true
 ---
 
@@ -144,3 +146,9 @@ RAG 没有消失，但「切块 → 向量 → top-k」已经不是讨论中心�
 概念拆解见 [[Agentic搜索]]；相关论文笔记见 [[Context-as-Infrastructure]]、[[Search-When-Needed]]。按周补充见 [[2026-W46-RAG]]、[[2026-W47-RAG]]。
 
 后续的按期补充，适合写进 `notes/趋势/`，不要覆盖这篇的主判断，除非大方向已经变了。相关入口：[[indexes/RAG检索]]。
+
+## 2026-12 进展：统一多模态嵌入、按需 GraphRAG 与百亿级评测基线
+
+- **同尺寸多模态嵌入升级（jina-embeddings-v5.1-omni）**：Jina AI 发布 `jina-embeddings-v5.1-omni-nano`（0.95B）与 `small`（1.56B）（[博客](https://jina.ai/news/jina-embeddings-v5-1-omni-stronger-image-audio-and-video-embeddings-at-the-same-size/)、[arXiv:2612.31221](https://arxiv.org/abs/2612.31221)），将文本、图像、视觉文档、视频与音频映射到同一向量空间，合并任务适配器后保持与 v5-omni 完全一致的架构与参数规模，支持 Matryoshka 截断与低比特量化。通过在视觉/音频编码器引入 LoRA 并采用文档选择性自蒸馏防遗忘，在 MTEB Multilingual v2、MIEB、MAEB、MVEB 与 MMEB-V3 五项基准均分较 v5-omni 提升 +5.3（nano）与 +3.3（small），视频检索增幅最大，同时保住多语言文本与视觉文档检索水平。
+- **按需即时建图**：[[PocketGraph]]（arXiv:2612.31845）提出免离线全量建图的 Just-in-Time GraphRAG，按查询热点增量建图并复用子图，关系存储量减少至少 71%。
+- **百亿级混合检索评测基线**：Qdrant Labs 开源 [[Supernova]] 与 FineWeb-10B 基准，补齐百亿级稠密/稀疏/多向量与带过滤检索的精确真值计算工具链。

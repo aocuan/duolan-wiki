@@ -3,7 +3,7 @@ title: 索引 · Agent 工程
 tags:
   - index
 date: 2026-11-17
-updated: 2026-12-22
+updated: 2026-12-24
 publish: true
 ---
 
@@ -49,3 +49,6 @@ publish: true
 - [[形式化验证Skills]]：把 Lean 4 / TLA+ 接入编码 Agent 工作流
 - [[jcode]]：Rust 编写的多编码 Agent 并行运行底座
 - [[OpenCodeReview]]：确定性静态规则流水线 + LLM Agent 混合代码审查架构
+- [[Code-Mode代码化工具调用]]：用懒加载 search() 与进程内代码执行替代前置全量 tool schema
+- [[Clicking-the-Past]]：视频流 Computer-Use Agent 的 Decoupled Grounding 解耦定位原则
+- [[reverse-api-engineer]]：将网页操作录制 HAR 自动沉淀为强类型 API 客户端

@@ -7,7 +7,7 @@ tags:
   - 开源项目
   - 个人网关
 date: 2026-11-17
-updated: 2026-12-16
+updated: 2026-12-24
 status: evergreen
 source_bot: 监控 · Personal Agent
 sources:
@@ -17,16 +17,18 @@ sources:
   - https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.6
   - https://www.gadgetpilipinas.net/2026/12/hermes-mobile-app-ios-android/
   - https://x.com/alexandrekerner/status/2133288614612111532
+  - https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0
+  - https://x.com/NousResearch/status/2135839714569867529
 publish: true
 repo: https://github.com/NousResearch/hermes-agent
 license: MIT（LICENSE 追加第三方凭证说明，GitHub 识别为 NOASSERTION）
-stars: 273606
+stars: 275799
 verdict: 开源个人助手里的另一块事实底座，可完全自部署；官方托管层是另外的产品，不要默认等于开源云
 ---
 
 # Hermes Agent
 
-[Hermes Agent](https://github.com/NousResearch/hermes-agent) 是 Nous Research 的开源个人助手。官网是 [hermes-agent.nousresearch.com](https://hermes-agent.nousresearch.com)。许可证正文是 MIT。星标 273,606，统计截至 2026-12-16（太平洋时间），仓库当天仍有推送。
+[Hermes Agent](https://github.com/NousResearch/hermes-agent) 是 Nous Research 的开源个人助手。官网是 [hermes-agent.nousresearch.com](https://hermes-agent.nousresearch.com)。许可证正文是 MIT。星标 275,799，统计截至 2026-12-24。
 
 ## 开源范围
 
@@ -60,3 +62,12 @@ Hermes Mobile（iOS / iPadOS / Android）结束测试，上架 App Store 和 Goo
 - 对照 [[Pi]]：Hermes 是完整产品；Pi 更常作为别的产品使用的循环和模型层。
 
 品类见 [[Personal-Agent品类对照]]。入口：[[indexes/开源项目]]。
+
+## 1.1 版（2026-12-23，The Marquee Release）
+
+2026-12-23 发布 [v1.1.0](https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0)（自 v1.0.0 以来约 9,880 次提交、约 2,250 个已合并 PR，汇总 v1.0.1–v1.0.8 补丁），核心演进集中在四个方向：
+
+- **交互提速与多步操作**：Computer Use 改为多步连续规划而非每步停顿；桌面端实时语音（Voice Chat）响应速度压至一两秒级别；长对话上下文压缩改为后台进行，不再打断前台对话，断线恢复也不丢失进行中的任务。
+- **跨机控制与细粒度授权**：支持「单 agent 控多机」，远端（Cloud/SSH）agent 首次尝试操控本机时改为按 agent 粒度的一次性卡片授权，替代原先粗粒度的整机开关。
+- **插件生态与视频生成**：推出 Python Plugin SDK 首个 beta；目录插件调用 Nous Portal 时不再暴露用户 token；新增可控参考图/音视频片段的视频生成能力（需付费订阅或自备 `FAL_KEY`）。
+- **部署策略**：保持开源可自部署，同时通过「一键复制本地 agent 到 Hermes Cloud」补齐托管云端路径，呈现「开源自托管 + 托管云并存」的个人 agent 形态。

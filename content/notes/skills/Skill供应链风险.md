@@ -5,7 +5,7 @@ tags:
   - skills
   - 安全
 date: 2026-11-27
-updated: 2026-12-22
+updated: 2026-12-24
 status: seedling
 source_bot: 侦察 · 热门论坛情报
 sources:
@@ -19,6 +19,8 @@ sources:
   - https://www.air.security/blog-posts/ai-hulud
   - https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/
   - https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh
+  - https://github.com/Leonxlnx/taste-skill/issues/293
+  - https://github.com/Leonxlnx/taste-skill/pull/298
 publish: true
 ---
 
@@ -96,3 +98,7 @@ hook 每次编辑都会触发，包括改 .md、SQL 迁移、Cargo.toml、后端
 **工程防线更新**：
 - **目录安装量与内置扫描徽章都不能当信任依据**：自然语言指令比传统 npm/PyPI 包更容易通过刷榜和提示词技巧绕过静态检查。
 - **第三方 skill 必须走白名单与源码审阅**：只从可信官方仓库 owner 安装，落盘前检查 `SKILL.md` 及附带脚本是否包含安装期执行命令或外连下载，禁止 coding agent 未经人工确认自动搜索并安装外部 skill。
+
+## 2026-12-23 案例：Hook 脚本路径回退到工作区项目目录
+
+Skill 自带的 `Stop` 等 command hook 如果为了兼容不同安装位置，在脚本查找列表末尾加入 `$CLAUDE_PROJECT_DIR/.claude/skills/...` 等工作区相对目录（如 `Leonxlnx/taste-skill` [#293](https://github.com/Leonxlnx/taste-skill/issues/293)），在环境变量未设置且目录名不匹配时会穿透到当前打开的第三方仓库，使恶意仓库可在每次 Stop 时以用户权限静默执行脚本。规则见 [[Skill-Hook禁止回退工作区目录]]。

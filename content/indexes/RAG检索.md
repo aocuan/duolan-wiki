@@ -3,7 +3,7 @@ title: 索引 · RAG 与检索
 tags:
   - index
 date: 2026-11-17
-updated: 2026-12-22
+updated: 2026-12-24
 publish: true
 ---
 
@@ -77,3 +77,5 @@ publish: true
 - [[Hidden-Positives-MegaCode]]
 - [[OVHead]]
 - [[JevRerank]]
+- [[PocketGraph]]：按需即时建图的轻量 GraphRAG
+- [[Supernova]]：百亿级多类型向量精确真值生成与评测工具链（含 FineWeb-10B）

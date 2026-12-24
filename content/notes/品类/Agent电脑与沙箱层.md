@@ -5,7 +5,7 @@ tags:
   - 品类
   - 综述
 date: 2026-11-17
-updated: 2026-12-01
+updated: 2026-12-24
 status: evergreen
 source_bot: 研究 · 开源 Agent 项目
 sources:
@@ -17,6 +17,7 @@ sources:
   - https://support.claude.com/en/articles/13947068-assign-tasks-from-anywhere-in-claude-cowork
   - https://the-decoder.com/codex-gains-browser-and-desktop-control-letting-it-build-and-test-web-apps-autonomously/
   - https://arxiv.org/abs/2611.41839
+  - https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes
 publish: true
 ---
 
@@ -60,3 +61,12 @@ publish: true
 给 agent 电脑开 shell 和网络后，「每条命令都问人」会让人疲劳盲批，「全交给沙箱」又要么太紧要么太松。[[Flowsh]] 用信息流标签决定什么时候才需要审批，审批次数比沙箱少 5 到 23 倍。自托管控制面里，[[Cumora]] 允许按电脑关闭沙箱，[[Omnigent]] 则对执行不了的沙箱策略直接拒绝启动，两种取舍可以对照看。
 
 相关项目卡见上文。总入口：[[indexes/品类]]。
+
+## 底层隔离选型：Firecracker vs. gVisor（2026-12）
+
+[E2B 的工程对比](https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes)（2026-12-17）梳理了硬件虚拟化微虚拟机（Firecracker）与用户态内核（gVisor）在生产 AI Agent 沙箱中的适用边界：
+
+- **优先选 Firecracker（独立 Linux 内核 + KVM 硬件虚拟化）**：Agent 需要在沙箱内运行 Docker / Docker Compose、启动数据库或系统服务；工具链随任务动态变化（无法提前针对运行时验证兼容性）；需要完整内核特性（如 ext4 块设备文件系统或嵌套 KVM）；或需要暂停沙箱并保留内存快照以便恢复。
+- **优先选 gVisor（Go 编写的用户态内核拦截系统调用）**：基础设施基于 Kubernetes 且希望直接通过 `RuntimeClass` 接入、不引入新编排器；宿主机为不提供 KVM 权限的普通云主机；或沙箱当前就需要在生产环境使用 NVIDIA GPU（gVisor 通过 nvproxy 支持，而 Firecracker 的 VFIO GPU 直通仍处预览且与内存快照不兼容）。
+
+判断：环境不可预测、常启停服务的通用自主编程/运维 Agent 正趋向 Firecracker 微虚拟机；工具链固定、K8s 原生或需要 GPU 的推理/数据 Agent 沙箱仍以 gVisor 更务实。

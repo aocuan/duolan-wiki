@@ -5,22 +5,24 @@ tags:
   - 开源项目
   - Agent工程
 date: 2026-12-18
-updated: 2026-12-18
+updated: 2026-12-24
 status: seedling
 source_bot: 侦察 · 热门论坛情报
 sources:
   - https://github.com/anomalyco/opencode
   - https://opencode.ai/changelog/v2.6.0
+  - https://anoma.ly/notes/codemode
+  - https://x.com/opencode/status/2135839794999496852
 publish: true
 repo: https://github.com/anomalyco/opencode
 license: MIT
-stars: 233964
+stars: 235725
 verdict: 头部开源 AI 编码客户端；v2.6.0 放弃 Electron 转向 Rust + Rune 原生架构，并把多层 Subagent 和轻量脚本插件做成标配
 ---
 
 # OpenCode
 
-[OpenCode](https://github.com/anomalyco/opencode) 是开源 AI 编码 agent 与桌面/终端客户端（MIT 许可，星标 233,964，截至 2026-12-18）。
+[OpenCode](https://github.com/anomalyco/opencode) 是开源 AI 编码 agent 与桌面/终端客户端（MIT 许可，星标 235,725，截至 2026-12-24）。
 
 ## 2026-12-17：v2.6.0 放弃 Electron，转向 Rust + Rune
 
@@ -30,6 +32,10 @@ verdict: 头部开源 AI 编码客户端；v2.6.0 放弃 Electron 转向 Rust + 
 - **零构建 GUI 插件**：引入实验性 Psychoscript GUI 插件系统，用纯 JavaScript（`.js` + `plugin.toml`）扩展桌面界面并支持热重载（`--plugin-hot`），复用内置浏览器、终端和审阅插件的同一套契约。
 - **多层 Subagent 编排**：默认支持两层嵌套 Subagent，且本地会话可直接创建与通信，多层级派活成为编码客户端标配。
 - **自动压缩对齐厂商默认策略**：自动上下文压缩阈值主动对齐模型厂商官方默认策略（例如 1M 上下文 Claude 在约 367k token 触发压缩而非撑到 850k），减少长会话后期的推理变慢与成本失控。压缩机制可对照 [[OpenClaw]]、[[事件日志即记忆]]。
+
+## 2026-12-23：转向 Code Mode 默认工具调用与 PsychoScript 虚拟机
+
+OpenCode 宣布即将把 **Code Mode** 设为默认交互方式，并用自研进程内轻量 JS 字节码虚拟机 **PsychoScript** 执行工具脚本：不再前置塞入全部工具与 MCP schema，而是仅暴露 `execute` 与 `search()`，让模型按需检索工具并用一段 JS 连续调用多个工具。在 DeepSWE 113 个真实仓库任务（跨 Kimi 3.1 pro、DeepSeek 4.1 flash、GLM 5.3）上，Code Mode 在保持通过率持平的前提下平均减少约 15% 执行步数与约 18% 读取 token。详见 [[Code-Mode代码化工具调用]]。
 
 ## 判断
 
