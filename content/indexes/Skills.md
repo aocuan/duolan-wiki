@@ -3,7 +3,7 @@ title: 索引 · Skills
 tags:
   - index
 date: 2026-11-17
-updated: 2026-12-24
+updated: 2026-12-25
 publish: true
 ---
 
@@ -45,3 +45,6 @@ Agent Skills 的定义、取舍、前端设计串法和相关论文。
 - [[UI-Skill目标式指令]]：单入口 UI Skill 用目标词路由与负向边界表防越界（oil-ui v0.38.0）
 - [[OpenCodeReview]]：静态规则前置拦截 + LLM Agent 跨文件语义审查的混合代码审查 CLI
 - [[Skill-Hook禁止回退工作区目录]]：command hook 只能从受信任安装路径解析，禁止向工作区目录回退
+- [[nanolize]]：用硬约束控制编码 Agent「轮数 × 上下文体积」与按需加载 references/ 的工程 Skill 套件
+- [[sandbox-runtime]]：面向本地编码 Agent 与第三方 MCP/Skill 的无容器 OS 级隔离层
+- [[Surface-Engine表面模型]]：写进设计 Skill 的可计算表面角色设计系统

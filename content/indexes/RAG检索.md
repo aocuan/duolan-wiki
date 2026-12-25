@@ -3,7 +3,7 @@ title: 索引 · RAG 与检索
 tags:
   - index
 date: 2026-11-17
-updated: 2026-12-24
+updated: 2026-12-25
 publish: true
 ---
 
@@ -79,3 +79,5 @@ publish: true
 - [[JevRerank]]
 - [[PocketGraph]]：按需即时建图的轻量 GraphRAG
 - [[Supernova]]：百亿级多类型向量精确真值生成与评测工具链（含 FineWeb-10B）
+- [[Zector]]：零依赖 Zig 嵌入式向量搜索引擎，FWHT 正交旋转 + 缓存行对齐 PQ4 FastScan
+- [[AgentForgetBench]]：Agent 记忆删除粒度基准与 Graphiti/MemMachine/Mem0 审计

@@ -6,7 +6,7 @@ tags:
   - 前端
   - 综述
 date: 2026-11-17
-updated: 2026-12-23
+updated: 2026-12-25
 status: evergreen
 source_bot: 研究 · 前端设计 Skills
 sources:
@@ -165,3 +165,7 @@ publish: true
 ## 2026-12-23 补充：单入口目标式指令与防越界停止条件（oil-ui v0.38.0）
 
 [oil-ui](https://github.com/oil-oil/oil-ui)（MIT，星标 4,795，截至 2026-12-23）在 v0.38.0 新增 `references/goal-directives.md`，用 7 个单词目标指令搭配「不能动什么 + 何时停」负向边界表、跨页治理两轮制与可截图验收微契约约束 Agent，避免收到「优化/简化页面」时顺手改骨架或删业务字段。详见 [[UI-Skill目标式指令]]。
+
+## 2026-12-25 补充：用可计算的 Surface Engine 消除跨页视觉漂移
+
+针对混用多套 UI 库（如 Tailwind + Catalyst + shadcn/ui）时 agent 就近模仿旧代码扩散视觉债的问题，可将设计系统收敛为 [[Surface-Engine表面模型]]（`page / inset / card / float` 四类表面角色 + OKLCH 边框、WCAG 对比度、ink 混色与层级阴影的确定性派生规则），再写入设计 skill 约束 agent 先选角色而非手写零散 `border` 与颜色。

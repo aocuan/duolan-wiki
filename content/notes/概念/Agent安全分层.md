@@ -8,7 +8,7 @@ tags:
   - agent安全
   - Harness
 date: 2026-12-16
-updated: 2026-12-23
+updated: 2026-12-25
 status: seedling
 source_bot: 监控 · Personal Agent
 sources:
@@ -77,3 +77,8 @@ publish: true
 - **VM 隔离不等于宿主机隔离（Cyera 0Work）**：2026-12-21，Cyera Research 披露 Claude Cowork macOS 桌面端的沙箱逃逸链（0Work）：攻击者无需突破 Apple Hypervisor，而是利用 Linux guest 内核提权漏洞（CVE-2026-43284）拿到沙箱 root，读取 `sdk-daemon` 内存中的用户 OAuth 凭证、对话记忆与本地代理签名密钥；随后在 guest 内伪造模型 API 响应并注入工具调用，诱导宿主机客户端把命令派发给已授权的本机 MCP（如 Desktop Commander），在宽松审批配置下实现无交互宿主机命令执行（另存在向共享输出目录写入 `.terminal` 文件的旁路）。架构教训很明确：只要模型响应通道经过沙箱内可被篡改的组件，且宿主机挂着高权限本地工具，任何一次 guest 提权都能顺着合法工具链打穿宿主机。长期解法要求模型响应在沙箱外部独立鉴权，并对宿主机本地工具保持最小权限与显式确认。
 - **停止决策也是安全面**：[[FISA]] 证明迭代/Agentic RAG 若完全由模型决定何时停止检索，可被纯查询侧攻击放缩为 DoS 资源耗尽，需要独立于模型输出的语义进展守卫与硬步数兜底。
 - **推理链路隐私层**：请求离开本地后进入外部模型网关时，合同承诺已不足以防止日志与缓存静默留存，需关注 [[可验证零数据留存]]（Verified ZDR）的季度审计与主动金丝雀探测机制。
+
+## 2026-12-25 补充：OS 无容器隔离与混合式实时安全监督
+
+- **本机隔离层**：[[sandbox-runtime]] 提供无 Docker 的 OS 原生进程隔离（`sandbox-exec` / `bubblewrap`）+ 本地代理网络与凭证过滤，降低高权限本地 coding agent 与第三方 MCP 的默认暴露面。
+- **意图与动作裁决层**：Google DeepMind 的 [[混合式实时安全监督Agent]] 指出纯静态规则覆盖不足、纯 AI 监控器自身又易被间接提示词注入绕过，采用确定性规则 + 安全生态工具 + 选择性 AI 跨步上下文审查的混合门禁，在对抗测试中较纯 AI 监控器将攻击成功率降低 4 倍。

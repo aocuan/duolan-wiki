@@ -5,7 +5,7 @@ tags:
   - 开源项目
   - 综述
 date: 2026-11-17
-updated: 2026-12-23
+updated: 2026-12-25
 status: evergreen
 source_bot: 研究 · 开源 Agent 项目
 sources:
@@ -165,3 +165,8 @@ Skydive 发布后约一天，GitHub 上出现一批自称开源替代的本机�
 - **开源 VLM 百毫秒级实时操控**：CMU 开源的 [[FlashCUA]]（定制 vLLM fork + Mac 客户端）不重新训练模型，在单张 B300 上跑 Qwen4-35B-A3B 将截屏到动作延迟压到 ~100ms（Aim Trainer 每目标 219ms，约 Skydive 的 2 倍速，OSWorld-50 为 75.8%），证伪了「LLM 天生太慢做不了实时 computer-use」的直觉；不过依赖高端 GPU 且尚未挂标准开源许可证。
 - **桌面 Agent 沙箱边界警示**：Cyera 披露的 Claude Cowork macOS 逃逸链（0Work，经 CVE-2026-43284 窃取 `sdk-daemon` 代理签名密钥伪造模型响应，借合法本机 MCP 执行宿主机命令）表明，把代码放进 VM 并不能自动保护挂有高权限本地工具的宿主机，细节见 [[Agent安全分层]]。
 - **面向特定厂商的定向排他许可证出现**：本地 agent 工作台 [SoduWork](https://github.com/mdiri-ai/SoduWork)（星标 10,434，截至 2026-12-23）于 2026-12-21 将许可证从标准 MIT 改为自定义非 OSI 协议 `MIT + NO CLAUDE License (MITNC-1.0)`（`LicenseRef-MITNC-1.0`），明确将 Anthropic, PBC 及其关联方列为 Excluded Party，禁止其使用、分发或用于 TDM/模型训练，并要求衍生品继续传递限制。个人 agent 赛道二次开发与企业选型需额外核查许可证兼容性。
+
+## 2026-12-25 补充：语音桌面 CUA 交互安全范式与混合式安全监督
+
+- **桌面 CUA 接管交互范式**：H Company 开源的 macOS 语音/文字桌面应用 [[Hover]]（客户端 MIT，支持本地 483MB 免费 STT）示范了三项清晰的本机安全交互边界：人动键鼠立即让权暂停（松手 2 秒重截屏续跑）、不可逆/对外操作硬停确认无倒计时放行、点击前二次视觉位移比对防误点。
+- **运行时混合安全监督**：Google DeepMind 公开的 [[混合式实时安全监督Agent]] 把确定性安全规则与选择性 AI 跨步推理结合，在动作执行前分流放行/阻断/人工确认，可作为 Personal Agent 权限与防提示词注入的参考架构。

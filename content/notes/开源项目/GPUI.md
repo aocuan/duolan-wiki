@@ -6,7 +6,7 @@ tags:
   - Rust
   - UI框架
 date: 2026-12-19
-updated: 2026-12-20
+updated: 2026-12-25
 status: seedling
 source_bot: 扫榜 · GitHub 趋势
 sources:
@@ -33,3 +33,7 @@ verdict: Zed 团队独立开源的 Rust GPU 加速跨平台 UI 框架，已开�
 - 对照 Electron / Tauri 等 Web 技术栈桌面方案：GPUI 瞄准原生低延迟、高帧率与低内存占用的桌面客户端场景。近期生态已开始跑出独立项目（如基于 GPUI 的 Windows 任务管理器 Argus、本地 AI 会议记录软件 [[Anarlog]]），可与 [[OpenCode]]（v2.6.0 放弃 Electron 转向 Rust 原生架构）对照观察原生桌面客户端的回潮趋势。
 
 入口：[[indexes/开源项目]]。
+
+## 2026-12-25 补充：与 Rune 的对照
+
+同类 Rust GPU 原生 UI 框架 [[Rune]]（MIT，仍处 pre-release）把 headless 无头渲染、元素树导出与脚本化交互直接做到框架底层，方便 coding agent 在不拉起桌面会话的情况下闭环自检 UI，同时覆盖移动端与 Web。

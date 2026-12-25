@@ -3,7 +3,7 @@ title: 索引 · Agent 工程
 tags:
   - index
 date: 2026-11-17
-updated: 2026-12-24
+updated: 2026-12-25
 publish: true
 ---
 
@@ -52,3 +52,8 @@ publish: true
 - [[Code-Mode代码化工具调用]]：用懒加载 search() 与进程内代码执行替代前置全量 tool schema
 - [[Clicking-the-Past]]：视频流 Computer-Use Agent 的 Decoupled Grounding 解耦定位原则
 - [[reverse-api-engineer]]：将网页操作录制 HAR 自动沉淀为强类型 API 客户端
+- [[sandbox-runtime]]：无容器 OS 级进程与本地 MCP 沙箱（sandbox-exec / bubblewrap）
+- [[Monty]]：Rust 亚毫秒级默认零权限 Python 沙箱
+- [[nanolize]]：从文件数、检查轮次与按需加载控制多轮编码 Agent 成本的 Skill 套件
+- [[Rune]]：内置无头渲染与交互自检能力的 Rust 跨平台 GPU UI 框架
+- [[混合式实时安全监督Agent]]：确定性规则 + 选择性 AI 跨步上下文审查的运行时安全监督门禁

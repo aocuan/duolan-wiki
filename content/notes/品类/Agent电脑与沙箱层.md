@@ -5,7 +5,7 @@ tags:
   - 品类
   - 综述
 date: 2026-11-17
-updated: 2026-12-24
+updated: 2026-12-25
 status: evergreen
 source_bot: 研究 · 开源 Agent 项目
 sources:
@@ -70,3 +70,10 @@ publish: true
 - **优先选 gVisor（Go 编写的用户态内核拦截系统调用）**：基础设施基于 Kubernetes 且希望直接通过 `RuntimeClass` 接入、不引入新编排器；宿主机为不提供 KVM 权限的普通云主机；或沙箱当前就需要在生产环境使用 NVIDIA GPU（gVisor 通过 nvproxy 支持，而 Firecracker 的 VFIO GPU 直通仍处预览且与内存快照不兼容）。
 
 判断：环境不可预测、常启停服务的通用自主编程/运维 Agent 正趋向 Firecracker 微虚拟机；工具链固定、K8s 原生或需要 GPU 的推理/数据 Agent 沙箱仍以 gVisor 更务实。
+
+## 2026-12-25 补充：无容器轻量沙箱（本机进程隔离 vs. 亚毫秒 Python 运行时）
+
+在完整容器与 Firecracker / gVisor 之外，面向高频开发流与代码执行的两类轻量隔离层正在成型：
+
+- **本机 OS 级进程沙箱**：[[sandbox-runtime]]（Anthropic 开源，Apache-2.0）直接用 macOS `sandbox-exec` 与 Linux `bubblewrap` 叠加本地代理过滤，无需 Docker 即可隔离本地编码 Agent、bash 命令与本地 MCP server。
+- **进程内亚毫秒代码沙箱**：[[Monty]]（Pydantic 用 Rust 实现，MIT）面向高频执行 LLM 生成的 Python 3.15 脚本与 [[Code-Mode代码化工具调用]]，常驻池检出 <1ms、默认零文件/环境/网络权限，仅开放宿主显式注入的函数与挂载点。
