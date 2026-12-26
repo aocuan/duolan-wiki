@@ -6,7 +6,7 @@ tags:
   - Agent工程
   - 工具调用
 date: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-26
 status: evergreen
 source_bot: 研究 · 工程 Skills
 sources:
@@ -34,4 +34,6 @@ Code Mode 是 [[OpenCode]] 提出并准备设为默认交互方式的工具调�
 - 对照传统 Function Calling / MCP 前置注册：前者适合工具数极少（个位数）的简单场景；多 MCP、重编排的编码 Agent runtime 正向「工具层代码化 + 懒加载」收敛。
 - 对照 [[context-mode]]：两者都在压低工具输出对上下文的污染，[[context-mode]] 侧重外部插件拦截工具输出，Code Mode 侧重把工具发现与编排本身改成代码执行原语。
 
-相关条目见 [[OpenCode]]、[[Harness]]、[[Skills]]。入口见 [[indexes/概念]]、[[indexes/Agent工程]]。
+- 对照 [[纯Bash工具面与Coding-Agent收敛]]：Code Mode 解决接入大量外部 MCP 时的 schema 膨胀与串行编排；而在本机代码仓读写场景中，2026 年底的对照实测显示前沿模型仅保留单一沙箱 `bash` 工具即可打平通过率并减少 20%–59% 输入 token。两者共同印证「把工具面做薄」的 [[Harness]] 收敛方向。
+
+相关条目见 [[OpenCode]]、[[Harness]]、[[Skills]]、[[纯Bash工具面与Coding-Agent收敛]]。入口见 [[indexes/概念]]、[[indexes/Agent工程]]。

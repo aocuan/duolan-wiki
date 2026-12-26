@@ -3,7 +3,7 @@ title: 索引 · Agent 工程
 tags:
   - index
 date: 2026-11-17
-updated: 2026-12-25
+updated: 2026-12-26
 publish: true
 ---
 
@@ -57,3 +57,6 @@ publish: true
 - [[nanolize]]：从文件数、检查轮次与按需加载控制多轮编码 Agent 成本的 Skill 套件
 - [[Rune]]：内置无头渲染与交互自检能力的 Rust 跨平台 GPU UI 框架
 - [[混合式实时安全监督Agent]]：确定性规则 + 选择性 AI 跨步上下文审查的运行时安全监督门禁
+- [[纯Bash工具面与Coding-Agent收敛]]：前沿编码模型仅用沙箱 Bash 工具即可打平通过率并减少 20%–59% 输入 token 的实测与 Harness 收敛原则
+- [[DSH-Go]]：跨手机与桌面六端遥控并编排多台机器 Coding Agent 的统一客户端
+- [[oMLX]]：带 SSD 持久化 KV Cache 的 Apple Silicon 本地长上下文 Agent 推理底座

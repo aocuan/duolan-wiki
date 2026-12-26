@@ -7,11 +7,12 @@ tags:
   - RAG
   - 评测基准
 date: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-26
 status: evergreen
 source_bot: 监控 · RAG 检索趋势
 sources:
   - https://arxiv.org/abs/2612.33038
+  - https://github.com/QCLyu/agentforgetbench
   - https://x.com/HEI/status/2136113592625745969
 publish: true
 ---
@@ -32,8 +33,14 @@ AgentForgetBench（[arXiv:2612.33038](https://arxiv.org/abs/2612.33038)）聚焦
 2. **多事实条目的 LLM 就地编辑容易崩溃**：用 LLM 编辑 [[Mem0]] 的多事实条目时，默认 prompt 连续更新 3 次以上就容易破坏未变更事实，必须显式加入「只修改变化事实」的约束才能保住完整性；
 3. **删除粒度比删除策略更关键**：在合成环境测试中，删除粒度对结果的影响大于删除策略本身，甚至会翻转不同方法的排名，且不存在放之四海而皆准的单一最优粒度。
 
+## 有没有代码
+
+有。评测基准代码公开在 [QCLyu/agentforgetbench](https://github.com/QCLyu/agentforgetbench)（Python，MIT 许可）。
+
 ## 可借鉴的点
 
 评估和选型 Agent 记忆库时，不能只测「记得准不准」，还必须把 **可溯源摘要（保留原始证据链）** 与 **自适应删除粒度** 当作一等设计目标。与 [[Losing-Track-of-Sources]]、[[Monotonic-Retrieval-Paradox]]、[[Privacy-Cost-of-Forgetting]] 共同构成了 Agent 记忆失效与遗忘治理的四块拼图。
 
-入口：[[indexes/论文]]、[[indexes/RAG检索]]。
+在企业知识库落地层面，这份结果与 [[Losing-Track-of-Sources]] 互相印证了「只读文档 RAG」与「可读写 Agent 记忆层」必须分层：记忆层适合存会话偏好和短期上下文，但不适合充当企业正式文档知识库；凡是需要合规撤回、精确纠错、按文档版本失效的知识，仍应以文档级索引和可追溯来源为主（见 [[企业知识库开源选型]]）。
+
+入口：[[indexes/论文]]、[[indexes/RAG检索]]、[[indexes/企业知识与本体]]。

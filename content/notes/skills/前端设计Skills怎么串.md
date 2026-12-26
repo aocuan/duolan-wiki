@@ -6,7 +6,7 @@ tags:
   - 前端
   - 综述
 date: 2026-11-17
-updated: 2026-12-25
+updated: 2026-12-26
 status: evergreen
 source_bot: 研究 · 前端设计 Skills
 sources:
@@ -48,6 +48,7 @@ sources:
   - https://aiforui.dev/prompts
   - https://github.com/oil-oil/oil-ui/releases/tag/v0.38.0
   - https://github.com/oil-oil/oil-ui/blob/main/references/goal-directives.md
+  - https://github.com/erkamyaman/unslop-anything
 publish: true
 ---
 
@@ -169,3 +170,7 @@ publish: true
 ## 2026-12-25 补充：用可计算的 Surface Engine 消除跨页视觉漂移
 
 针对混用多套 UI 库（如 Tailwind + Catalyst + shadcn/ui）时 agent 就近模仿旧代码扩散视觉债的问题，可将设计系统收敛为 [[Surface-Engine表面模型]]（`page / inset / card / float` 四类表面角色 + OKLCH 边框、WCAG 对比度、ink 混色与层级阴影的确定性派生规则），再写入设计 skill 约束 agent 先选角色而非手写零散 `border` 与颜色。
+
+## 2026-12-26 补充：Web 与移动端全栈静态扫雷 + 去 AI 味闭环（unslop-anything）
+
+[[unslop-anything]]（MIT，星标 5,249，截至 2026-12-26）与 `impeccable` 同属「审查与控制层」，区别在于同时覆盖 Web 与移动端原生/跨端框架（SwiftUI / Jetpack Compose / React Native / Flutter），并用内置静态代码扫描器配合 `review / treat / style / scan / chart / follow-up` 六命令闭环，优先拦截慢列表、布局抖动、乱跳按钮等真实交互硬伤，再治理视觉模板与「slop 漂移」。适合已有产品或多端仓库作为迭代前后的自动质检层。

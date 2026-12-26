@@ -3,7 +3,7 @@ title: 索引 · Skills
 tags:
   - index
 date: 2026-11-17
-updated: 2026-12-25
+updated: 2026-12-26
 publish: true
 ---
 
@@ -48,3 +48,4 @@ Agent Skills 的定义、取舍、前端设计串法和相关论文。
 - [[nanolize]]：用硬约束控制编码 Agent「轮数 × 上下文体积」与按需加载 references/ 的工程 Skill 套件
 - [[sandbox-runtime]]：面向本地编码 Agent 与第三方 MCP/Skill 的无容器 OS 级隔离层
 - [[Surface-Engine表面模型]]：写进设计 Skill 的可计算表面角色设计系统
+- [[unslop-anything]]：跨 Web 与移动端的确定性静态扫雷 + 六命令 UI/UX 质检修复 Skill（MIT）
