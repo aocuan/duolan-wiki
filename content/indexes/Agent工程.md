@@ -3,7 +3,7 @@ title: 索引 · Agent 工程
 tags:
   - index
 date: 2026-11-17
-updated: 2026-12-26
+updated: 2026-12-27
 publish: true
 ---
 
@@ -60,3 +60,5 @@ publish: true
 - [[纯Bash工具面与Coding-Agent收敛]]：前沿编码模型仅用沙箱 Bash 工具即可打平通过率并减少 20%–59% 输入 token 的实测与 Harness 收敛原则
 - [[DSH-Go]]：跨手机与桌面六端遥控并编排多台机器 Coding Agent 的统一客户端
 - [[oMLX]]：带 SSD 持久化 KV Cache 的 Apple Silicon 本地长上下文 Agent 推理底座
+- [[future-agi]]：LLM / Agent 追踪、评测、仿真、网关与护栏一体化平台
+- [[2026-12-开放权重模型]]：补充笔记本级开放权重模型约 11 个月追平前沿（Epoch AI）

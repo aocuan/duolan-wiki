@@ -6,7 +6,7 @@ tags:
   - 前端
   - 综述
 date: 2026-11-17
-updated: 2026-12-26
+updated: 2026-12-27
 status: evergreen
 source_bot: 研究 · 前端设计 Skills
 sources:
@@ -174,3 +174,7 @@ publish: true
 ## 2026-12-26 补充：Web 与移动端全栈静态扫雷 + 去 AI 味闭环（unslop-anything）
 
 [[unslop-anything]]（MIT，星标 5,249，截至 2026-12-26）与 `impeccable` 同属「审查与控制层」，区别在于同时覆盖 Web 与移动端原生/跨端框架（SwiftUI / Jetpack Compose / React Native / Flutter），并用内置静态代码扫描器配合 `review / treat / style / scan / chart / follow-up` 六命令闭环，优先拦截慢列表、布局抖动、乱跳按钮等真实交互硬伤，再治理视觉模板与「slop 漂移」。适合已有产品或多端仓库作为迭代前后的自动质检层。
+
+## 2026-12-27 补充：面向 agent 的组件实现层（Astryx）
+
+Meta 开源的 [[Astryx]]（MIT，Beta，React 19+）是一套明确为人和 coding agent 共用而设计的设计系统，CLI 的 `init` 会把使用指南写进项目的 `AGENTS.md` / `CLAUDE.md`。和以提示词、检查规则为主的设计 skill 不同，它提供的是 agent 可直接调用的组件实现，可以看作设计 skill 之上的组件底座候选。

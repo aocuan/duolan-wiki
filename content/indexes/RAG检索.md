@@ -3,7 +3,7 @@ title: 索引 · RAG 与检索
 tags:
   - index
 date: 2026-11-17
-updated: 2026-12-25
+updated: 2026-12-27
 publish: true
 ---
 
@@ -81,3 +81,4 @@ publish: true
 - [[Supernova]]：百亿级多类型向量精确真值生成与评测工具链（含 FineWeb-10B）
 - [[Zector]]：零依赖 Zig 嵌入式向量搜索引擎，FWHT 正交旋转 + 缓存行对齐 PQ4 FastScan
 - [[AgentForgetBench]]：Agent 记忆删除粒度基准与 Graphiti/MemMachine/Mem0 审计
+- [[What-Did-You-Retrieve]]：共享向量索引页的缓存侧信道泄露 ANN 检索路由
