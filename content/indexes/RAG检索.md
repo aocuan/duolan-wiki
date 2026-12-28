@@ -3,7 +3,7 @@ title: 索引 · RAG 与检索
 tags:
   - index
 date: 2026-11-17
-updated: 2026-12-27
+updated: 2026-12-28
 publish: true
 ---
 
@@ -82,3 +82,10 @@ publish: true
 - [[Zector]]：零依赖 Zig 嵌入式向量搜索引擎，FWHT 正交旋转 + 缓存行对齐 PQ4 FastScan
 - [[AgentForgetBench]]：Agent 记忆删除粒度基准与 Graphiti/MemMachine/Mem0 审计
 - [[What-Did-You-Retrieve]]：共享向量索引页的缓存侧信道泄露 ANN 检索路由
+- [[2026-W52-RAG]]
+- [[GraphRAG三元组副索引]]：把 LLM 抽出的三元组作为文本搜索引擎的第二索引，不上图数据库也能拿到 GraphRAG 式收益
+- [[MAG]]：一个 4B 模型按层深分别做检索、过滤、重排与搜索规划；重排时带上当前子查询
+- [[MemAP]]：把 agent 记忆交给可执行程序，用来约束动作、给动作打分，而不是放进上下文供参考
+- [[多跳RAG基准审计]]：多跳 RAG 常用的五个问答基准大多已测不出检索改进
+- [[Remnant]]：把删除请求后的残留拆成副本、血缘、推断三类，留存记录可推断出被删事实
+- [[Auth2State]]：评测记忆是否被允许保留、保留多久，默认写入比显式授权决定更不合规

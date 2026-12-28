@@ -5,7 +5,7 @@ tags:
   - 开源项目
   - 会话控制面
 date: 2026-11-17
-updated: 2026-12-21
+updated: 2026-12-28
 status: evergreen
 source_bot: 研究 · 开源 Agent 项目
 sources:
@@ -19,10 +19,15 @@ sources:
   - https://github.com/LodyAI/Lody/pull/3066
   - https://github.com/LodyAI/Lody/pull/4688
   - https://github.com/LodyAI/Lody/pull/4784
+  - https://github.com/LodyAI/Lody/releases/tag/lody-cli-v0.125.0
+  - https://github.com/LodyAI/Lody/releases/tag/lody-electron-v0.125.0
+  - https://github.com/LodyAI/Lody/releases/tag/lody-cli-v0.125.1
+  - https://github.com/LodyAI/Lody/pull/5130
+  - https://github.com/LodyAI/Lody/commit/6db3084dbb
 publish: true
 repo: https://github.com/LodyAI/Lody
 license: Apache-2.0
-stars: 1958
+stars: 2232
 verdict: 本地调度已有编码 agent 可用；团队和跨设备同步不要按完整自托管来预期
 ---
 
@@ -30,7 +35,7 @@ verdict: 本地调度已有编码 agent 可用；团队和跨设备同步不要�
 
 [Lody](https://github.com/LodyAI/Lody) 是给团队用的编码 agent 共享工作台。它不自己卖模型，而是用 ACP 把已经在跑的 Claude Code、Codex 等接到统一的会话上，再从桌面、手机、Web 或命令行去调度。可以共享对话、差异和权限审批。官网是 [lody.ai](https://lody.ai)。
 
-许可证是 Apache-2.0。星标 1,958，统计截至 2026-12-21。
+许可证是 Apache-2.0。星标 2,232，统计截至 2026-12-28。
 
 ## 开源范围
 
@@ -57,6 +62,16 @@ verdict: 本地调度已有编码 agent 可用；团队和跨设备同步不要�
 - **可选 Rust CLI/daemon 运行时**：`apps/cli-rs` 合入主分支，附带跨平台 E2EE runtime 与移动端 UniFFI；默认仍关闭，桌面与 CLI 需设 `LODY_CLI_RUNTIME=rust` 启用（连续崩溃 3 次自动退回 Node CLI），移动端在开发者模式中开启。CLI/daemon 密钥不再依赖系统钥匙串，改为仅所有者可读写的文件（0700 目录 / 0600 文件，带符号链接检查；Windows 使用仅所有者 DACL）；Electron 的 safeStorage 未变。
 - **Code Collab v3 改为按需分页读取**：不再发布完整文件索引；加密工作区的远程读取改走签名 RPC，仅经认证的机器所有者可发现，回复密钥绑定目标与设备身份。
 - **收紧加密工作区的明文出口**：E2EE 下禁用工作区数据导入导出、`workflow.zip` 明文导出前要求确认、模拟器预览对只读访客关闭、远程预览隧道提示走明文中继，CLI 导出目录与文件权限收紧至 0700/0600。
+
+2026-12-25 发布的 0.125.0（cli / electron / mobile 同版）把 0.123.0 里可选的 Rust 引擎又往前推了一步：
+
+- **桌面和 CLI 继续切到 Rust**：桌面端在 Nightly 的开发者选项里，用一个开关就能把整个桌面 UI 切到 Rust 引擎；开关关闭时，稳定版桌面不变（[PR #5130](https://github.com/LodyAI/Lody/pull/5130)）。CLI 会把本地工作区的 session 和 project 命令转给 Rust daemon；Rust 模式也能运行插件和工作流，并在加密工作区里托管插件身份。
+- **私有加密会话**：私有加密会话在 Rust 和 TypeScript 两侧都能用，并会在已配对机器和原生客户端上保持同步。Roost 写入 turn 时改用公开的 owner ID，不再用签名种子。
+- **兼容性**：仍停在 Roost 0.4.0 的客户端，包括当时的 iOS 和 Android 应用，在升级前会显示不完整的 v2 会话。
+
+同日的 0.125.1 在 cli 和 electron 上加固了 ACP/MCP 相关的安全处理。
+
+2026-12-26，main 新增公开包 `packages/cloudfs`（Apache-2.0）：一套与 Lody 业务解耦的 Rust 文件系统基础，用同一套接口覆盖纯本地目录和托管的 TiDB Cloud Filesystem，并支持本地与云之间按需迁移。配套规格 `specs/cloudfs-foundation.md` 仍标为草稿，列出的目标场景包括跨机器的 Bot Memory、不绑定单台机器的项目，以及工作区产物。开源边界的规则没有变化，托管同步后端和私有 Web 仍未开源。
 
 ## 和相邻项目的差别
 

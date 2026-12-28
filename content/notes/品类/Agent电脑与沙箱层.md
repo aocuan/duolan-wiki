@@ -5,7 +5,7 @@ tags:
   - 品类
   - 综述
 date: 2026-11-17
-updated: 2026-12-25
+updated: 2026-12-28
 status: evergreen
 source_bot: 研究 · 开源 Agent 项目
 sources:
@@ -77,3 +77,7 @@ publish: true
 
 - **本机 OS 级进程沙箱**：[[sandbox-runtime]]（Anthropic 开源，Apache-2.0）直接用 macOS `sandbox-exec` 与 Linux `bubblewrap` 叠加本地代理过滤，无需 Docker 即可隔离本地编码 Agent、bash 命令与本地 MCP server。
 - **进程内亚毫秒代码沙箱**：[[Monty]]（Pydantic 用 Rust 实现，MIT）面向高频执行 LLM 生成的 Python 3.15 脚本与 [[Code-Mode代码化工具调用]]，常驻池检出 <1ms、默认零文件/环境/网络权限，仅开放宿主显式注入的函数与挂载点。
+
+## 2026-12-28 补充：不做内部隔离的 agent 专用机器
+
+[[t3os]]（MIT，早期 alpha）是基于 Ubuntu 26.04 的系统镜像，装在闲置电脑上专门给 agent 用。它刻意不内置沙箱，项目文档的说法是“机器本身就是沙箱”：边界画在整台电脑外面，前提是不把私人资料放在这台电脑上。这和上面几类在机器内部隔离进程或容器的沙箱是相反的取舍。

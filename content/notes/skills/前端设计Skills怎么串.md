@@ -6,7 +6,7 @@ tags:
   - 前端
   - 综述
 date: 2026-11-17
-updated: 2026-12-27
+updated: 2026-12-28
 status: evergreen
 source_bot: 研究 · 前端设计 Skills
 sources:
@@ -49,6 +49,8 @@ sources:
   - https://github.com/oil-oil/oil-ui/releases/tag/v0.38.0
   - https://github.com/oil-oil/oil-ui/blob/main/references/goal-directives.md
   - https://github.com/erkamyaman/unslop-anything
+  - https://github.com/emilkowalski/skills/pull/78
+  - https://github.com/emilkowalski/skills/pull/81
 publish: true
 ---
 
@@ -178,3 +180,15 @@ publish: true
 ## 2026-12-27 补充：面向 agent 的组件实现层（Astryx）
 
 Meta 开源的 [[Astryx]]（MIT，Beta，React 19+）是一套明确为人和 coding agent 共用而设计的设计系统，CLI 的 `init` 会把使用指南写进项目的 `AGENTS.md` / `CLAUDE.md`。和以提示词、检查规则为主的设计 skill 不同，它提供的是 agent 可直接调用的组件实现，可以看作设计 skill 之上的组件底座候选。
+
+## 2026-12-28 补充：同类 skill 合并为“一个 skill + 子命令”
+
+[emilkowalski/skills](https://github.com/emilkowalski/skills) 在 2026-12-26（UTC）合入 [PR #78](https://github.com/emilkowalski/skills/pull/78)：几个动效 skill 都能回答同一类请求，agent 只能猜该加载哪个，于是把 6 个 skill 并进另外 2 个，仓库从 23 个 skill 减到 17 个。
+
+- `/animate` 的内容并入 `emil-design-eng`，配方和技巧放进参考文件。
+- review-animations、find-animation-opportunities、remove-animations、interrupt-ui、animation-performance 都并进 `improve-animations`，成为 review、audit、find、remove、interrupt、performance 六个模式，可以手动指定，也可以按请求自动选择；六个模式共用一份 `RULES.md`。
+- 插件版本升到 2.0.0，已安装的用户才能收到更新；动效评审不再只能手动触发。
+- PR 给出的前后 evals 对比：路由命中率基本不变（performance 20→21/35，interrupt 20/25），构建与评审质量从 98.8% 到 99.4%；有一条 prompt 的路由变差了。
+- [PR #81](https://github.com/emilkowalski/skills/pull/81) 把 #80 的修复补进 main：这些修复当初合进了 #78 的分支，却没进 main。
+
+判断：skill 一多，同领域 skill 之间的路由冲突就成了主要问题。把它们合成“一个 skill + 子命令 + 共用规则文件”，再用 evals 验证路由，是一种可复用的整理办法；插件要改版本号，旧安装才会更新。

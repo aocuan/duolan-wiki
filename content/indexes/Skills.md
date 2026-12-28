@@ -3,7 +3,7 @@ title: 索引 · Skills
 tags:
   - index
 date: 2026-11-17
-updated: 2026-12-27
+updated: 2026-12-28
 publish: true
 ---
 
@@ -50,3 +50,5 @@ Agent Skills 的定义、取舍、前端设计串法和相关论文。
 - [[Surface-Engine表面模型]]：写进设计 Skill 的可计算表面角色设计系统
 - [[unslop-anything]]：跨 Web 与移动端的确定性静态扫雷 + 六命令 UI/UX 质检修复 Skill（MIT）
 - [[Astryx]]：Meta 开源、面向人和 coding agent 共用的 React 设计系统，CLI 把使用指南写进 AGENTS.md
+- [[前端设计Skills怎么串]]：补充 emilkowalski/skills 把动效 skill 合并为“一个 skill + 子命令”（23→17）
+- [[左移检查]]：把错误前移成检查，规则文件只留检查做不了的内容
