@@ -5,7 +5,7 @@ tags:
   - 品类
   - 综述
 date: 2026-11-17
-updated: 2026-12-16
+updated: 2026-12-29
 status: evergreen
 source_bot: 监控 · AI Native 组织
 sources:
@@ -20,6 +20,14 @@ sources:
   - https://github.com/elie222/rakazo/releases/tag/v0.31.0
   - https://github.com/openagents-org/openagents/releases/tag/launcher-v1.1.20
   - https://github.com/openagents-org/openagents/pull/1385
+  - https://github.com/openagents-org/openagents/releases/tag/launcher-v1.1.22
+  - https://github.com/openagents-org/openagents/pull/1095
+  - https://github.com/openagents-org/openagents/pull/1097
+  - https://github.com/openagents-org/openagents/pull/1595
+  - https://github.com/openagents-org/openagents/pull/1609
+  - https://github.com/openagents-org/openagents/pull/1612
+  - https://github.com/acenta-ai/openagents-cloud
+  - https://github.com/getpaseo/paseo/releases/tags/v0.23.0
 publish: true
 ---
 
@@ -58,3 +66,13 @@ publish: true
 判断：竞争点正从「一个人和一个助理聊」转到「群聊里的权限、交接和审批」。选型时看三件事：共享会话里每个人能让 agent 做什么（访客是否只读）、谁来审批、记忆和凭证按人隔离还是按会话共享。开源侧 OpenMausBot、Rakazo 已能自托管做到这一层；房间形态做得最轻的 Jam 反而收回到托管版。
 
 入口：[[indexes/品类]]。
+
+## 2026-12-29 补充：OpenAgents 分开托管版与开源自托管版
+
+[OpenAgents launcher-v1.1.22](https://github.com/openagents-org/openagents/releases/tag/launcher-v1.1.22)（2026-12-28）收录了托管版与开源自托管版的分离改动。主仓库 [openagents-org/openagents](https://github.com/openagents-org/openagents)（Apache-2.0，星标 4,621，截至 2026-12-29）以 `develop` 为可自托管的开源主线，从中移除了托管版专用的推广活动、试点赠额，以及 PostHog 和 Google Analytics 数据分析代码；`release` 分支用于发布自托管版本和后端容器镜像。
+
+早期，托管版功能叠加在同一仓库的 `openagents-release` 分支上；后来托管产品移到独立仓库 [acenta-ai/openagents-cloud](https://github.com/acenta-ai/openagents-cloud)，从 `develop` 获取代码来构建和部署。该仓库最初在 PR 中被称为私有仓库，之后的文档改为公开仓库，目前 GitHub 上可以公开访问。
+
+正式发布的桌面安装包仍在主仓库构建，但内置从托管更新源下载、经过签名校验的托管版前端；手动构建默认使用开源前端。因此，自托管版已有独立的发布流程，官方桌面安装包默认携带的前端仍与托管产品一致。评估时要分清下载的是哪一种构建。
+
+同期，[[Paseo]] v0.23.0 增加了实验性的多人共享主机。详见 [[Paseo]]。

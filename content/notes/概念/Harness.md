@@ -5,7 +5,7 @@ tags:
   - 概念
   - Agent工程
 date: 2026-11-17
-updated: 2026-12-23
+updated: 2026-12-29
 status: evergreen
 source_bot: 研究 · Agentic 工程实践
 sources:
@@ -19,6 +19,9 @@ sources:
   - https://github.com/google-research/harness2
   - https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/
   - https://github.com/alibaba/open-code-review
+  - https://github.com/QwenLM/qwen-code/pull/18314
+  - https://github.com/QwenLM/qwen-code/pull/18351
+  - https://github.com/QwenLM/qwen-code/blob/main/packages/harness/README.md
 publish: true
 ---
 
@@ -74,3 +77,7 @@ Anthropic 2026-12-08 的《[Unhobbling agent harnesses](https://claude.dev/blog/
 
 - **Coding Harness 独立成赛道**：Earendil 获 2,500 万美元种子轮并发布 [[Pi]] 生态的开源 agentic OS「Pi Roam」alpha，主张「极简内核 + 按需自扩展（tight core, you make it your own）」——不预设重型内置模式或依赖第三方 skill 市场，缺小工具时让模型现场编写并加载，减少黑盒与供应链暴露面。团队因此需要重新区分「必须沉淀为共享规约的标准 Skill」与「让 agent 按需现写的小工具」。
 - **确定性前置分工**：[[OpenCodeReview]]（Apache-2.0）在代码审查场景给出了另一条典型设计：先用静态规则做确定性拦截与派发，再把跨文件语义审查交给 LLM Agent，避免用非确定性推理替代静态检查。
+
+## 2026-12-29 补充：Qwen Code 把内核与产品层分开
+
+[QwenLM/qwen-code](https://github.com/QwenLM/qwen-code) 在 2026 年 11 月下旬导入了从上游同步的共享 Harness 内核，并在其上新增一个 CLI 产品包 `@qwen-code/qwen-code-next`。按 [PR #18351](https://github.com/QwenLM/qwen-code/pull/18351) 的说明，内核提供 agent 循环、终端界面、无界面模式和 [[ACP]] 等入口；新产品包不改内核，只设置开源产品自己的默认配置，并与原有 CLI 并存。这是「共享内核 + 薄产品层」的一个例子。

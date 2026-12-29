@@ -6,7 +6,7 @@ tags:
   - 检索
   - 综述
 date: 2026-11-17
-updated: 2026-12-25
+updated: 2026-12-29
 status: evergreen
 source_bot: 监控 · RAG 检索趋势
 sources:
@@ -33,6 +33,7 @@ sources:
   - https://arxiv.org/abs/2612.19826
   - https://jina.ai/news/jina-embeddings-v5-1-omni-stronger-image-audio-and-video-embeddings-at-the-same-size/
   - https://arxiv.org/abs/2612.31221
+  - https://arxiv.org/abs/2612.40372
 publish: true
 ---
 
@@ -158,3 +159,7 @@ RAG 没有消失，但「切块 → 向量 → top-k」已经不是讨论中心�
 - **零依赖嵌入式本地检索引擎**：[[Zector]]（Zig，Apache-2.0）通过 2 轮 FWHT 正交旋转 + 缓存行对齐 4-bit PQ4 FastScan + 两阶段重排，面向本地 RAG 与工作区记忆提供进程内高吞吐检索备选。
 - **记忆更新与遗忘粒度**：[[AgentForgetBench]] 审计 [[Graphiti]]、MemMachine、[[Mem0]] 后指出，删除粒度对有效记忆误伤与目标清除的影响大于删除策略本身，且提前摘要压缩存在不可逆检索损失。
 - **测试时生成检索算法**：Hatchery 探索用递归语言模型（RLM）在有状态 REPL 中现场编写检索脚本查询原始日志，详情并入 [[事件日志即记忆]]。
+
+## 2026-12-29 补充：统计类问题先离线结构化，再精确计算
+
+[[离线结构化抽取企业分析]]（arXiv:2612.40372）面对对话记录加业务元数据的企业数据，离线用 LLM 按 schema 抽取结构化字段，查询时由数据引擎计算统计量，LLM 只负责叙述。作者还说明，论文没有评估离线抽取本身的准确性。聚合类问题适合走这样的单独路径，同时要另外检查抽取质量。

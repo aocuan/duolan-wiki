@@ -5,7 +5,7 @@ tags:
   - 开源项目
   - 会话控制面
 date: 2026-11-17
-updated: 2026-12-28
+updated: 2026-12-29
 status: evergreen
 source_bot: 研究 · 开源 Agent 项目
 sources:
@@ -24,10 +24,15 @@ sources:
   - https://github.com/LodyAI/Lody/releases/tag/lody-cli-v0.125.1
   - https://github.com/LodyAI/Lody/pull/5130
   - https://github.com/LodyAI/Lody/commit/6db3084dbb
+  - https://github.com/LodyAI/Lody/releases/tag/lody-cli-v0.126.0
+  - https://github.com/LodyAI/Lody/pull/5448
+  - https://github.com/LodyAI/Lody/pull/5170
+  - https://github.com/LodyAI/Lody/pull/5441
+  - https://github.com/LodyAI/Lody/pull/5289
 publish: true
 repo: https://github.com/LodyAI/Lody
 license: Apache-2.0
-stars: 2232
+stars: 2244
 verdict: 本地调度已有编码 agent 可用；团队和跨设备同步不要按完整自托管来预期
 ---
 
@@ -35,7 +40,7 @@ verdict: 本地调度已有编码 agent 可用；团队和跨设备同步不要�
 
 [Lody](https://github.com/LodyAI/Lody) 是给团队用的编码 agent 共享工作台。它不自己卖模型，而是用 ACP 把已经在跑的 Claude Code、Codex 等接到统一的会话上，再从桌面、手机、Web 或命令行去调度。可以共享对话、差异和权限审批。官网是 [lody.ai](https://lody.ai)。
 
-许可证是 Apache-2.0。星标 2,232，统计截至 2026-12-28。
+许可证是 Apache-2.0。星标 2,244，统计截至 2026-12-29。
 
 ## 开源范围
 
@@ -72,6 +77,15 @@ verdict: 本地调度已有编码 agent 可用；团队和跨设备同步不要�
 同日的 0.125.1 在 cli 和 electron 上加固了 ACP/MCP 相关的安全处理。
 
 2026-12-26，main 新增公开包 `packages/cloudfs`（Apache-2.0）：一套与 Lody 业务解耦的 Rust 文件系统基础，用同一套接口覆盖纯本地目录和托管的 TiDB Cloud Filesystem，并支持本地与云之间按需迁移。配套规格 `specs/cloudfs-foundation.md` 仍标为草稿，列出的目标场景包括跨机器的 Bot Memory、不绑定单台机器的项目，以及工作区产物。开源边界的规则没有变化，托管同步后端和私有 Web 仍未开源。
+
+2026-12-28 发布的 [0.126.0](https://github.com/LodyAI/Lody/releases/tag/lody-cli-v0.126.0) 让 Bot 可以带着记忆跨机器迁移：
+
+- **跨机迁移**：Bot 所有者可以把 Primary 或 Specialist Bot 换到另一台在线机器，保留身份、链接、日程、连接器和记忆。记忆可以继续留在云端、从本地迁到云端、复制到目标机器，或重新创建。旧机器会停止该 Bot 的连接器和触发器；加密的共享机器不能作为迁移目标（[PR #5448](https://github.com/LodyAI/Lody/pull/5448)）。
+- **可选云端记忆**：Bot 记忆可以选用托管的 CloudFS（TiDB Cloud Filesystem / Drive9）。本地开源构建仍然不连接云端，加密工作区和类型未知的工作区会拒绝使用这一功能（[PR #5170](https://github.com/LodyAI/Lody/pull/5170)）。
+- **通过 Bot 管理 Bot**：新增 MCP 工具 `lody_bot_manage`，所有者可以让自己的 Bot 创建、更新、重置或归档其 Specialist Bot；队友会话和后台触发的会话不能使用（[PR #5441](https://github.com/LodyAI/Lody/pull/5441)）。
+- **聊天渠道插件化**：聊天渠道改为插件形式，新增 Discord Bot 集成。
+
+Lody 的 Bot 由此从绑定单台机器的执行者，变成可以携带记忆和渠道迁移的长期协作对象。托管的云端记忆仍是可选服务，本地开源构建与云服务之间的边界没有改变。对照 [[Agent-Orchestrator]]：后者在 0.16.3 下线了独立 Bot，改为每个项目一个协调者。
 
 ## 和相邻项目的差别
 

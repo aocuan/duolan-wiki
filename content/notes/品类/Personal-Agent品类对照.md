@@ -5,7 +5,7 @@ tags:
   - 开源项目
   - 综述
 date: 2026-11-17
-updated: 2026-12-25
+updated: 2026-12-29
 status: evergreen
 source_bot: 研究 · 开源 Agent 项目
 sources:
@@ -36,6 +36,9 @@ sources:
   - https://cmu-l3.github.io/blog/2026/flashcua/
   - https://github.com/mdiri-ai/SoduWork/blob/main/LICENSE
   - https://www.cyera.com/research/0work-sandbox-to-host-escape-chain-in-claude-cowork
+  - https://x.com/FishWoWaterA/status/2137549427598627253
+  - https://github.com/lusor-ai/lusor
+  - https://github.com/sherwinvishesh/bungee
 publish: true
 ---
 
@@ -170,3 +173,16 @@ Skydive 发布后约一天，GitHub 上出现一批自称开源替代的本机�
 
 - **桌面 CUA 接管交互范式**：H Company 开源的 macOS 语音/文字桌面应用 [[Hover]]（客户端 MIT，支持本地 483MB 免费 STT）示范了三项清晰的本机安全交互边界：人动键鼠立即让权暂停（松手 2 秒重截屏续跑）、不可逆/对外操作硬停确认无倒计时放行、点击前二次视觉位移比对防误点。
 - **运行时混合安全监督**：Google DeepMind 公开的 [[混合式实时安全监督Agent]] 把确定性安全规则与选择性 AI 跨步推理结合，在动作执行前分流放行/阻断/人工确认，可作为 Personal Agent 权限与防提示词注入的参考架构。
+
+## 2026-12-29 补充：个人 agent 的记忆进化不能照搬编码 agent
+
+@FishWoWaterA 的长文《Agent RSI 02：Memory 进化与 Skill 工作流》指出，编码 agent 的后台记忆整理（见 [[记忆夜间和解]]）不能直接搬到个人助手，差别有四点：
+
+1. **反馈信号**：编码有编译、测试和 CI 这些客观结果；个人助手只有模糊、延迟的隐式反馈，没有回复也不代表满意。可以用采纳率、用户改稿的编辑距离和重复纠正次数作为弱信号，多次观察到一致结果或经用户低打扰确认后再固化记忆。
+2. **作用域**：代码仓库天然形成边界；个人的工作和生活交织，需要按场景和角色划分记忆，并标注哪些只给本人看、哪些可用于对外沟通。
+3. **时间**：个人偏好会悄悄变化。长期稳定的事实和短期状态要分开，短期状态设置过期时间；偏好冲突时标记旧记忆失效，而不是直接覆盖，见 [[双时态]]。
+4. **Skill 形态**：个人 skill 多是软性工作流，重点是何时主动出手、如何避免打扰，以及能否用一两句话调整风格。对外发消息、修改日程和花钱，必须在 skill 中固定确认步骤。
+
+作者的结论是：编码 agent 追求准确和自动化，个人 agent 的难点在于克制，即决定该记什么、该忘什么，以及哪些事绝不能替用户决定。
+
+同期可对照的两个早期项目：[[Bungee]] 在桌面操作前记录状态以便撤销；[[Lusor]] 让 agent 操作真实手机和云端手机上的 App。

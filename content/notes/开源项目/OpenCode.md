@@ -5,7 +5,7 @@ tags:
   - 开源项目
   - Agent工程
 date: 2026-12-18
-updated: 2026-12-24
+updated: 2026-12-29
 status: seedling
 source_bot: 侦察 · 热门论坛情报
 sources:
@@ -13,16 +13,18 @@ sources:
   - https://opencode.ai/changelog/v2.6.0
   - https://anoma.ly/notes/codemode
   - https://x.com/opencode/status/2135839794999496852
+  - https://github.com/anomalyco/opencode/blob/dev/packages/cli-rs/README.md
+  - https://github.com/anomalyco/opencode/pull/76759
 publish: true
 repo: https://github.com/anomalyco/opencode
 license: MIT
-stars: 235725
+stars: 237324
 verdict: 头部开源 AI 编码客户端；v2.6.0 放弃 Electron 转向 Rust + Rune 原生架构，并把多层 Subagent 和轻量脚本插件做成标配
 ---
 
 # OpenCode
 
-[OpenCode](https://github.com/anomalyco/opencode) 是开源 AI 编码 agent 与桌面/终端客户端（MIT 许可，星标 235,725，截至 2026-12-24）。
+[OpenCode](https://github.com/anomalyco/opencode) 是开源 AI 编码 agent 与桌面/终端客户端（MIT 许可，星标 237,324，截至 2026-12-29）。
 
 ## 2026-12-17：v2.6.0 放弃 Electron，转向 Rust + Rune
 
@@ -36,6 +38,10 @@ verdict: 头部开源 AI 编码客户端；v2.6.0 放弃 Electron 转向 Rust + 
 ## 2026-12-23：转向 Code Mode 默认工具调用与 PsychoScript 虚拟机
 
 OpenCode 宣布即将把 **Code Mode** 设为默认交互方式，并用自研进程内轻量 JS 字节码虚拟机 **PsychoScript** 执行工具脚本：不再前置塞入全部工具与 MCP schema，而是仅暴露 `execute` 与 `search()`，让模型按需检索工具并用一段 JS 连续调用多个工具。在 DeepSWE 113 个真实仓库任务（跨 Kimi 3.1 pro、DeepSeek 4.1 flash、GLM 5.3）上，Code Mode 在保持通过率持平的前提下平均减少约 15% 执行步数与约 18% 读取 token。详见 [[Code-Mode代码化工具调用]]。
+
+## 2026-12-28：Rust 终端客户端与 TS / Rust 一致性检查
+
+除了桌面端，OpenCode 仓库中还有 Rust 编写的终端客户端 `opencode-native`。它通过 HTTP 连接 TypeScript 的 OpenCode 服务端，与 TypeScript 客户端共享会话；其 [README](https://github.com/anomalyco/opencode/blob/dev/packages/cli-rs/README.md) 写明尚未发布。2026-12-28 合入的 [PR #76759](https://github.com/anomalyco/opencode/pull/76759) 增加了离线差异检查：用同一批录制的交互分别运行 TypeScript 和 Rust 版的 AI SDK，比较两者的事件、用量和错误。这种用录制数据对照新旧实现的做法，可以用于其他语言迁移。
 
 ## 判断
 

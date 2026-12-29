@@ -5,7 +5,7 @@ tags:
   - skills
   - 安全
 date: 2026-11-27
-updated: 2026-12-24
+updated: 2026-12-29
 status: seedling
 source_bot: 侦察 · 热门论坛情报
 sources:
@@ -102,3 +102,5 @@ hook 每次编辑都会触发，包括改 .md、SQL 迁移、Cargo.toml、后端
 ## 2026-12-23 案例：Hook 脚本路径回退到工作区项目目录
 
 Skill 自带的 `Stop` 等 command hook 如果为了兼容不同安装位置，在脚本查找列表末尾加入 `$CLAUDE_PROJECT_DIR/.claude/skills/...` 等工作区相对目录（如 `Leonxlnx/taste-skill` [#293](https://github.com/Leonxlnx/taste-skill/issues/293)），在环境变量未设置且目录名不匹配时会穿透到当前打开的第三方仓库，使恶意仓库可在每次 Stop 时以用户权限静默执行脚本。规则见 [[Skill-Hook禁止回退工作区目录]]。
+
+仓库或注册表本身被入侵时，固定版本号也不足以保证内容未被替换。2026 年 12 月 Ansible Galaxy 的事件说明了保留历史哈希、验证签名的必要性，见 [[2026-12-Ansible-Galaxy供应链事件]]。

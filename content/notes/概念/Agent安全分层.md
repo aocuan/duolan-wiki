@@ -8,7 +8,7 @@ tags:
   - agent安全
   - Harness
 date: 2026-12-16
-updated: 2026-12-25
+updated: 2026-12-29
 status: seedling
 source_bot: 监控 · Personal Agent
 sources:
@@ -22,6 +22,9 @@ sources:
   - https://www.cyera.com/research/0work-sandbox-to-host-escape-chain-in-claude-cowork
   - https://arxiv.org/abs/2612.30341
   - https://openrouter.ai/blog/announcements/verified-zdr/
+  - https://x.com/addyosmani/status/2137276318526148657
+  - https://github.com/LayoutXML/Umber-Finch-check
+  - https://news.ycombinator.com/item?id=51080837
 publish: true
 ---
 
@@ -82,3 +85,9 @@ publish: true
 
 - **本机隔离层**：[[sandbox-runtime]] 提供无 Docker 的 OS 原生进程隔离（`sandbox-exec` / `bubblewrap`）+ 本地代理网络与凭证过滤，降低高权限本地 coding agent 与第三方 MCP 的默认暴露面。
 - **意图与动作裁决层**：Google DeepMind 的 [[混合式实时安全监督Agent]] 指出纯静态规则覆盖不足、纯 AI 监控器自身又易被间接提示词注入绕过，采用确定性规则 + 安全生态工具 + 选择性 AI 跨步上下文审查的混合门禁，在对抗测试中较纯 AI 监控器将攻击成功率降低 4 倍。
+
+## 2026-12-29 补充：桌面 AI 客户端可由服务端远程启用功能
+
+2026 年 12 月下旬，社区发现 Claude Desktop 内置了一个加密的设备检查模块 Umber Finch，用户登录后，Anthropic 的服务器可以启用它并收集计算机信息。Addy Osmani 在 X 上[回应](https://x.com/addyosmani/status/2137276318526148657)：这是针对部分 Claude Desktop 用户、用于发现滥用行为的测试，没有读取聊天内容，测试已经关闭。第三方的 [Umber-Finch-check](https://github.com/LayoutXML/Umber-Finch-check) 称后续版本已移除该模块，这个第三方脚本本身只读取本地记录。
+
+这一事件说明，桌面 AI 客户端不必更新版本，也可能由服务端开启新的行为。企业评估这类客户端时，除了检查固定版本，还应了解客户端能收集哪些数据、是否会远程启用功能、能否关闭相应遥测，并结合隔离环境和运行时监控来保护敏感资料。

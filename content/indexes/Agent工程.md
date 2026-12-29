@@ -3,7 +3,7 @@ title: 索引 · Agent 工程
 tags:
   - index
 date: 2026-11-17
-updated: 2026-12-28
+updated: 2026-12-29
 publish: true
 ---
 
@@ -63,3 +63,5 @@ publish: true
 - [[future-agi]]：LLM / Agent 追踪、评测、仿真、网关与护栏一体化平台
 - [[2026-12-开放权重模型]]：补充笔记本级开放权重模型约 11 个月追平前沿（Epoch AI）
 - [[左移检查]]：把 agent 犯过的错前移成类型、lint 或 CI 检查，而不是写进规则文件
+- [[2026-12-Ansible-Galaxy供应链事件]]：官方注册表被入侵时，只锁定版本不够，还要核对历史哈希或签名
+- [[Lusor]]：agent 操作真实手机 App 的运行层
