@@ -3,7 +3,7 @@ title: 索引 · Skills
 tags:
   - index
 date: 2026-11-17
-updated: 2026-12-29
+updated: 2026-12-30
 publish: true
 ---
 
@@ -53,3 +53,5 @@ Agent Skills 的定义、取舍、前端设计串法和相关论文。
 - [[前端设计Skills怎么串]]：补充 emilkowalski/skills 把动效 skill 合并为“一个 skill + 子命令”（23→17）
 - [[左移检查]]：把错误前移成检查，规则文件只留检查做不了的内容
 - [[元技能]]：Lauren Tan 提出的原则、目标与实证研究三个基础 skill
+- [[元技能]]：补充社区实现 elemental-agent-skills（MIT）
+- [[raea]]：附带 skill 的代码即视频/游戏渲染引擎，和 Cinetic、Remotion 同路

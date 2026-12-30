@@ -3,7 +3,7 @@ title: 索引 · Agent 工程
 tags:
   - index
 date: 2026-11-17
-updated: 2026-12-29
+updated: 2026-12-30
 publish: true
 ---
 
@@ -65,3 +65,5 @@ publish: true
 - [[左移检查]]：把 agent 犯过的错前移成类型、lint 或 CI 检查，而不是写进规则文件
 - [[2026-12-Ansible-Galaxy供应链事件]]：官方注册表被入侵时，只锁定版本不够，还要核对历史哈希或签名
 - [[Lusor]]：agent 操作真实手机 App 的运行层
+- [[无人值守Agent权限边界]]：无凭证隔离容器、宿主机外执行器和资金上限，控制常驻 agent 的爆炸半径
+- [[左移检查]]：补充 2026 年末“轻 skill + 机械门禁”的收敛趋势
