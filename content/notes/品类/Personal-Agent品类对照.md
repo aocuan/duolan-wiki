@@ -5,7 +5,7 @@ tags:
   - 开源项目
   - 综述
 date: 2026-11-17
-updated: 2026-12-29
+updated: 2026-12-31
 status: evergreen
 source_bot: 研究 · 开源 Agent 项目
 sources:
@@ -39,6 +39,7 @@ sources:
   - https://x.com/FishWoWaterA/status/2137549427598627253
   - https://github.com/lusor-ai/lusor
   - https://github.com/sherwinvishesh/bungee
+  - https://www.revos.ai/blog/hermes-agent-vs-openclaw
 publish: true
 ---
 
@@ -186,3 +187,15 @@ Skydive 发布后约一天，GitHub 上出现一批自称开源替代的本机�
 作者的结论是：编码 agent 追求准确和自动化，个人 agent 的难点在于克制，即决定该记什么、该忘什么，以及哪些事绝不能替用户决定。
 
 同期可对照的两个早期项目：[[Bungee]] 在桌面操作前记录状态以便撤销；[[Lusor]] 让 agent 操作真实手机和云端手机上的 App。
+
+## OpenClaw 与 Hermes Agent 的信任边界与选型分水岭（2026-12）
+
+基于 2026 年 12 月底的公开架构对照（[RevOS 评估](https://www.revos.ai/blog/hermes-agent-vs-openclaw)与双方文档），[[OpenClaw]] 与 [[Hermes-Agent]] 的开源标准版都默认面向「高信任环境」，在多租户与宿主机隔离上存在共同边界：
+
+- **默认执行环境**：两者默认都在宿主机直接执行工具和命令（均支持额外配置 Docker / 沙箱）。其中 OpenClaw 默认不拦截高危工具，Hermes 默认由 AI 审查器决定放行、拦截或询问。
+- **权限与租户模型**：OpenClaw 将单个 Gateway 作为一个信任域，支持按角色限制会话与动作，适合互信小团队在聊天工具里共用；Hermes Agent 明确面向单租户技术所有者，同一频道内不提供按人细粒度权限。
+- **企业化分叉**：OpenClaw Enterprise 走开源路线（pre-1.0），Hermes Business / Enterprise 为商业闭源产品。
+
+选型判断：个人技术用户自建助理优先 [[Hermes-Agent]]，互信小团队共用优先 [[OpenClaw]]；一旦涉及跨客户多租户、数据主权与合规审计，两者的开源标准版都不够用，需要基于底层 Agent 框架自建隔离、权限与审计边界。
+
+同期生态补充：[[BUADive]] 探索 Rust 跨平台实时语音可打断桌面控制并复用既有 CLI 订阅；[[MEMFORGET]] 基准则指出，个人 Agent 的隐私擦除与偏好撤销不能靠简单删记录或调检索预算解决，需要写入、检索过滤与生成约束协同设计。

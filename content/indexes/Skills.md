@@ -3,7 +3,7 @@ title: 索引 · Skills
 tags:
   - index
 date: 2026-11-17
-updated: 2026-12-30
+updated: 2026-12-31
 publish: true
 ---
 
@@ -55,3 +55,5 @@ Agent Skills 的定义、取舍、前端设计串法和相关论文。
 - [[元技能]]：Lauren Tan 提出的原则、目标与实证研究三个基础 skill
 - [[元技能]]：补充社区实现 elemental-agent-skills（MIT）
 - [[raea]]：附带 skill 的代码即视频/游戏渲染引擎，和 Cinetic、Remotion 同路
+- [[Skill列表上下文预算截断]]：已安装 skill 过多触及 1% 上下文预算时 description 被静默裁掉，需定期剪枝与禁用闲置插件
+- [[Solo-or-Spawn]]：把 subagent 派发固化进 skill 前应按真实工作负载与并发预算做对照测量

@@ -3,7 +3,7 @@ title: 索引 · Agent 工程
 tags:
   - index
 date: 2026-11-17
-updated: 2026-12-30
+updated: 2026-12-31
 publish: true
 ---
 
@@ -67,3 +67,4 @@ publish: true
 - [[Lusor]]：agent 操作真实手机 App 的运行层
 - [[无人值守Agent权限边界]]：无凭证隔离容器、宿主机外执行器和资金上限，控制常驻 agent 的爆炸半径
 - [[左移检查]]：补充 2026 年末“轻 skill + 机械门禁”的收敛趋势
+- [[Solo-or-Spawn]]：CI 修复任务实测显示编码 Agent 自主派发 subagent 未必更快更省，盲目并行易付协调税
