@@ -6,7 +6,7 @@ tags:
   - 记忆
   - 综述
 date: 2026-11-17
-updated: 2026-12-25
+updated: 2027-01-01
 status: evergreen
 source_bot: 研究 · 企业知识库
 sources:
@@ -15,6 +15,7 @@ sources:
   - https://github.com/getzep/graphiti
   - https://github.com/nowledge-co/nowledge-mem
   - https://github.com/basicmachines-co/basic-memory
+  - https://www.doit.com/blog/why-i-unplugged-every-memory-plugin-on-all-our-hermes-bots
 publish: true
 ---
 
@@ -46,3 +47,14 @@ publish: true
 
 - **删除粒度优先于策略**：[[AgentForgetBench]] 实测 [[Graphiti]]、MemMachine 与 [[Mem0]] 发现，单条事实 / 消息 / 分组的删除粒度选择会直接翻转方法排名；编辑多事实条目时需显式约束「只改变化事实」以防连续更新崩溃。
 - **清空记忆的隐私反作用**：[[Privacy-Cost-of-Forgetting]] 证明在跨会话可按账号关联的外部服务上，彻底抹除记忆会重置选择一致性状态、反而暴露更多用户可接受选项；隐私清理应删个人数据但保留与用户无关的秘密随机种子。
+
+## 2027-01-01 补充：生产实测里外置记忆插件反而拖后腿
+
+DoiT 的 Zaar Hai 在[一篇实测文章](https://www.doit.com/blog/why-i-unplugged-every-memory-plugin-on-all-our-hermes-bots)（2026-12-30）里，记录了在 19 台 [[Hermes-Agent]] 机器上先后使用 Honcho、[[Hindsight]]、[[Mem0]] 三套外置记忆引擎数月后，全部拔掉、退回 Hermes 自带的 2 KB `MEMORY.md` 加本地 SQLite 会话检索的过程（以下均为作者自报）：
+
+- **日常对话税**：Mem0 仅写入多轮 Slack 线程就约 110 美元 / 千会话，接近原生 Hermes 的 3 倍；在 76% 根本不需要记忆的普通回合里也触发向量检索，回复慢 14 秒（43%）。真正需要记忆时，agent 仍会回到全文检索去核对原线程。
+- **冗余**：Hindsight 存的 21,049 条记忆里，99% 本来就在本地 SQLite 会话库中（94% 在前 10 条命中里）。
+- **拔掉之后**：在 822 个真实 Slack 线程（1,834 轮人类对话）上做盲测前后对比，SQLite 检索零失败，过时召回从 4 次降到 0，prompt 缓存命中率升 4 个百分点到 89%。
+- **概率记忆管不住硬约束**：一条「不要动开发机」的禁令，在之后 77 个无关回合里只被语义召回 2 次（2.6%）；后台整理还把它改写成了陈述句，并行任务照样重建了开发机。作者随后改用确定性的生命周期 hook 强制执行这类禁令。
+
+判断：先把原生会话日志加全文检索当基线（见 [[事件日志即记忆]]），外置记忆层要证明自己在总成本和延迟上划算；硬性约束不要交给概率记忆，要落成确定性检查，思路同 [[左移检查]]。

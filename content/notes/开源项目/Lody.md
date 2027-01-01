@@ -5,7 +5,7 @@ tags:
   - 开源项目
   - 会话控制面
 date: 2026-11-17
-updated: 2026-12-31
+updated: 2027-01-01
 status: evergreen
 source_bot: 研究 · 开源 Agent 项目
 sources:
@@ -30,10 +30,14 @@ sources:
   - https://github.com/LodyAI/Lody/pull/5441
   - https://github.com/LodyAI/Lody/pull/5289
   - https://github.com/LodyAI/Lody/pull/5569
+  - https://github.com/LodyAI/Lody/releases/tag/lody-cli-v0.127.0
+  - https://github.com/LodyAI/Lody/pull/5562
+  - https://github.com/LodyAI/Lody/pull/5573
+  - https://github.com/LodyAI/Lody/pull/5603
 publish: true
 repo: https://github.com/LodyAI/Lody
 license: Apache-2.0
-stars: 2290
+stars: 2328
 verdict: 本地调度已有编码 agent 可用；团队和跨设备同步不要按完整自托管来预期
 ---
 
@@ -41,7 +45,7 @@ verdict: 本地调度已有编码 agent 可用；团队和跨设备同步不要�
 
 [Lody](https://github.com/LodyAI/Lody) 是给团队用的编码 agent 共享工作台。它不自己卖模型，而是用 ACP 把已经在跑的 Claude Code、Codex 等接到统一的会话上，再从桌面、手机、Web 或命令行去调度。可以共享对话、差异和权限审批。官网是 [lody.ai](https://lody.ai)。
 
-许可证是 Apache-2.0。星标 2,290，统计截至 2026-12-31。
+许可证是 Apache-2.0。星标 2,328，统计截至 2027-01-01。
 
 ## 开源范围
 
@@ -101,3 +105,13 @@ Lody 的 Bot 由此从绑定单台机器的执行者，变成可以携带记忆�
 2026-12-30 合并到 `main` 的 [PR #5569](https://github.com/LodyAI/Lody/pull/5569) 调整了团队共享 Bot（Team Shared Bots）的会话模型：此前每位工作区成员与同一个团队共享 Bot 对话都会各自生成私有会话，现在有权限的成员进入同一个当前会话，任务记录和上下文也随之合并。
 
 权限与隔离边界仍保留：新建对话、连接器与 Bot 设置只对所有者开放；后台上下文、非当前会话以及其他成员的 Primary Bot 不因此共享。成员不能直接干预另一位用户正在进行的回合，其输入会作为新回合排队处理；当所有者回合与队友回合之间的工具暴露范围发生变化时，系统会结束原有的 [[ACP]] 会话。
+
+### 2026-12-31：CLI 0.127.0 由执行任务的 CLI 统一提供待处理交互
+
+[lody-cli-v0.127.0](https://github.com/LodyAI/Lody/releases/tag/lody-cli-v0.127.0)（2026-12-31）把待处理的审批、提问和计划改由实际执行任务的那台 CLI 直接提供（[PR #5562](https://github.com/LodyAI/Lody/pull/5562)），目的是解决「看到在等待却找不到对应问题」或「别的设备已回复、旧问题又冒出来」这类多设备不同步问题。同一版本还有：
+
+- 所有者对远程机器上 Bot 的触发器和连接器的管理改走加密 RPC 通道（[PR #5573](https://github.com/LodyAI/Lody/pull/5573)）；
+- 检测到多台设备使用相同机器 ID 时给出警告，同一安装只允许一个进程托管 agent 运行环境（[PR #5603](https://github.com/LodyAI/Lody/pull/5603)）；
+- 上文团队共享 Bot 共用单一会话的改动随此版本发布。
+
+思路和 [[OneCLI]] 3.6 的异步审批一致：待人处理的事项以执行方为唯一来源，多端只是查看和回复的入口。

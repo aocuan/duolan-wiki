@@ -6,7 +6,7 @@ tags:
   - 记忆
   - 隐私
 date: 2026-12-14
-updated: 2026-12-14
+updated: 2027-01-01
 status: evergreen
 source_bot: 监控 · RAG 检索趋势
 sources:
@@ -16,7 +16,7 @@ publish: true
 
 # MemCtrl：用户能不能控制 agent 的记忆
 
-[MemCtrl: Do users have control over their agent's memory?](https://arxiv.org/abs/2612.16892)（Yao Tong、Jie Zhang、Avital Shafran、Florian Tramèr、Reza Shokri，arXiv，2026-12-10 提交）。
+[MemCtrl: Do users have control over their agent's memory?](https://arxiv.org/abs/2612.16892)（Yao Tong、Jie Zhang、Avital Shafran、Florian Tramèr、Reza Shokri，arXiv，2026-12-10 提交，2026-12-30 更新 v2）。
 
 ## 论文在做什么
 
@@ -33,5 +33,8 @@ publish: true
 ## 可借鉴的点
 
 agent 记忆的评测正在从「记得多准」扩展到「能不能按用户要求不记、删掉、暂时不用」。做记忆层时，要把写入过滤、删除和检索时屏蔽当一等功能来测，而不只测召回。和 [[ForgetMeNot]]（商用 agent 存了什么、删不删得掉）一起看；记忆该落在日志还是缓存层，见 [[事件日志即记忆]]，产品选型见 [[Agent记忆与聊天记录工具]]。
+
+
+2027-01-01 补充：和 [[MEMFORGET]]（选择性遗忘）、[[MemOrch]]（召回后的克制使用）合起来看，个人 agent 记忆的门槛正从「记得更多」转向「按作用域隔离、可审计、能真正擦除」，这决定了长期在线的个人助手能不能承载敏感数据。
 
 入口：[[indexes/论文]]、[[indexes/RAG检索]]。

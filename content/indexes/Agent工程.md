@@ -68,3 +68,5 @@ publish: true
 - [[无人值守Agent权限边界]]：无凭证隔离容器、宿主机外执行器和资金上限，控制常驻 agent 的爆炸半径
 - [[左移检查]]：补充 2026 年末“轻 skill + 机械门禁”的收敛趋势
 - [[Solo-or-Spawn]]：CI 修复任务实测显示编码 Agent 自主派发 subagent 未必更快更省，盲目并行易付协调税
+- [[RSIBench]]：评测 agent 自我改进 harness 的收益能否泛化到留出任务
+- [[DeerFlow]]：字节跳动开源的长任务 agent 运行框架，子 agent、记忆、沙箱一体（MIT）
