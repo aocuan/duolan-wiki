@@ -3,7 +3,7 @@ title: 索引 · RAG 与检索
 tags:
   - index
 date: 2026-11-17
-updated: 2026-12-31
+updated: 2027-01-02
 publish: true
 ---
 
@@ -99,3 +99,4 @@ publish: true
 - [[MemOrch]]：召回之后的记忆利用层，降低过度个性化和安全失败
 - [[Piika-V-SPLADE]]：agentic 搜索 + 轻量稀疏倒排索引从文本延伸到页面图像
 - [[Agent记忆与聊天记录工具]]：补充 Hermes 生产实测，外置记忆插件不如原生会话日志 + 全文检索
+- [[MnemBound]]：多租户记忆跨边界检索时，模型会把真实碎片拼成不存在的事件

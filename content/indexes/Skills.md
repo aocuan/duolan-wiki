@@ -3,7 +3,7 @@ title: 索引 · Skills
 tags:
   - index
 date: 2026-11-17
-updated: 2026-12-31
+updated: 2027-01-02
 publish: true
 ---
 
@@ -58,3 +58,5 @@ Agent Skills 的定义、取舍、前端设计串法和相关论文。
 - [[Skill列表上下文预算截断]]：已安装 skill 过多触及 1% 上下文预算时 description 被静默裁掉，需定期剪枝与禁用闲置插件
 - [[Solo-or-Spawn]]：把 subagent 派发固化进 skill 前应按真实工作负载与并发预算做对照测量
 - [[RSIBench]]：判断 harness / skill 改动是真泛化还是过拟合，要看留出集
+- [[SkillEvaluator]]：分三层检查 skill 与插件的质量、安全、兼容性、语义重叠和实际效果（Apache-2.0）
+- [[前端设计Skills怎么串]]：补充 emilkowalski/skills v2.1.0，正式发布动效命令合并，新增按证据挑选 prompt 的 find-me-a-prompt

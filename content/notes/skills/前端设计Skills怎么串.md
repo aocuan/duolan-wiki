@@ -6,7 +6,7 @@ tags:
   - 前端
   - 综述
 date: 2026-11-17
-updated: 2026-12-28
+updated: 2027-01-02
 status: evergreen
 source_bot: 研究 · 前端设计 Skills
 sources:
@@ -51,6 +51,9 @@ sources:
   - https://github.com/erkamyaman/unslop-anything
   - https://github.com/emilkowalski/skills/pull/78
   - https://github.com/emilkowalski/skills/pull/81
+  - https://github.com/emilkowalski/skills/releases/tag/v2.1.0
+  - https://github.com/emilkowalski/skills/blob/v2.1.0/skills/find-me-a-prompt/SKILL.md
+  - https://github.com/emilkowalski/skills/blob/v2.1.0/skills/find-me-a-prompt/PROMPTS.md
 publish: true
 ---
 
@@ -192,3 +195,16 @@ Meta 开源的 [[Astryx]]（MIT，Beta，React 19+）是一套明确为人和 co
 - [PR #81](https://github.com/emilkowalski/skills/pull/81) 把 #80 的修复补进 main：这些修复当初合进了 #78 的分支，却没进 main。
 
 判断：skill 一多，同领域 skill 之间的路由冲突就成了主要问题。把它们合成“一个 skill + 子命令 + 共用规则文件”，再用 evals 验证路由，是一种可复用的整理办法；插件要改版本号，旧安装才会更新。
+
+## 2027-01-02 补充：v2.1.0 与按证据挑选 prompt 的 find-me-a-prompt
+
+[emilkowalski/skills v2.1.0](https://github.com/emilkowalski/skills/releases/tag/v2.1.0) 于 2027-01-01（UTC）发布，是该仓库在 GitHub 上发布的第一个 release，汇总了 1.0.0 以来的变化。仓库许可证 MIT，星标 69,969（截至 2027-01-02）。
+
+- **合并后的命令进入正式版**：上面记录的六个动效 skill 合并随这一版正式发布。`/animate` 并入 `/emil-design-eng`；review、find、remove、interrupt、performance 成为 `/improve-animations` 的子命令，原来的 `/improve-animations` 改为 `/improve-animations audit`。通过 `npx skills` 安装的用户，更新后还要手动删除六个旧 skill。
+- **新增 `/find-me-a-prompt`**：设置了 `disable-model-invocation`，只能由用户手动输入运行。18 条精选 UI prompt 原文保存在 `PROMPTS.md`。agent 先看 `package.json`、路由、`git status` 和最近两周的 `git log`，对照每条 prompt 的适用和不适用条件来挑选。
+  - 每条推荐都必须给出项目里的证据：文件和行号、计数、提交或用户原话。
+  - 默认最多推荐 3 条，按问题给使用者造成的影响排序：先是会损坏功能的问题，然后是性能、外观，最后是只有开发者会注意到的代码杂乱。都不适用就直接说明，不硬凑。
+  - 用户选定前只读不改。推荐时展示完整 prompt，运行时逐字使用原文；需要指定目标时另起一行说明。涉及代码修改前，会先检查是否有未提交的改动。
+- **`/ui-research` 一并进入正式版**：构建 UI 前先调研优秀产品如何解决同类问题，再给出一个带具体数值的建议，见 [[UI打磨工作流]]。
+
+判断：把 prompt 库和「证据路由」分开，比一次性塞入大型设计规则更容易控制上下文，也有助于减少不论项目情况都给建议的泛化输出；每条 prompt 同时写明适用和不适用条件，这点和 [[UI-Skill目标式指令]] 的负向边界相近。skill 包变大时，则可以按用户意图而不是按功能点来划分，减少同一类请求触发多个 skill 的情况。

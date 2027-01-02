@@ -3,7 +3,7 @@ title: 索引 · Agent 工程
 tags:
   - index
 date: 2026-11-17
-updated: 2026-12-31
+updated: 2027-01-02
 publish: true
 ---
 
@@ -70,3 +70,4 @@ publish: true
 - [[Solo-or-Spawn]]：CI 修复任务实测显示编码 Agent 自主派发 subagent 未必更快更省，盲目并行易付协调税
 - [[RSIBench]]：评测 agent 自我改进 harness 的收益能否泛化到留出任务
 - [[DeerFlow]]：字节跳动开源的长任务 agent 运行框架，子 agent、记忆、沙箱一体（MIT）
+- [[Hatchet]]：为长任务和 AI agent 提供排队、重试与持久化工作流（MIT）
